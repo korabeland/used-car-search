@@ -1,5 +1,5 @@
 {
- "note": "Invented cars, dealers, prices, web addresses and phone numbers for python3 service/server.py --demo. The VINs cannot exist: a real one never has an N in ninth place. Each hours_ago becomes a real time when the demo starts.",
+ "note": "Invented cars, dealers, prices, web addresses and phone numbers for python3 service/server.py --demo. No car sold in North America has these VINs: a real one there never has an N in ninth place. Each hours_ago becomes a real time when the demo starts.",
  "config": {
   "preferred_powertrain": "Hybrid",
   "must_haves": [

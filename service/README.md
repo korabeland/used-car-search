@@ -28,7 +28,7 @@ Research requests are saved as `queued_manual`, with a copyable task prompt; the
                 {"field": "heated_seats", "label": "Heated seats"}]}
 ```
 
-The last two lines are an example. The file ships without them, because they come from your brief.
+`preferred_powertrain` and `must_haves` are examples here. The file ships without them, because they come from your brief.
 
 - `weights`: non-empty object of positive numbers. Keys are the rubric categories; the total possible score is their sum, so it need not be 100. `fit` is the use-case fit category. Keep these in step with the scoring choices in `search-brief.md`.
 - `critical_fields`: vehicle fields whose value must never be silently overwritten (see conflict handling below).
