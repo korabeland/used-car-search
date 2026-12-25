@@ -50,8 +50,8 @@ ROUTINE_FIELDS = {'last_confirmed_active_at', 'asking_price_at', 'estimated_otd_
 QUEUE_BATCH = 8
 TEXT_FIELDS = {
     'vehicles': ('year', 'make', 'model', 'trim', 'powertrain', 'stage', 'status', 'summary', 'key_concern', 'confidence',
-                 'dealer_id', 'dealer_name', 'rejected_reason', 'listing_first_seen_source', 'estimated_otd_basis'),
-    'dealers': ('name', 'phone'), 'evidence': ('source', 'claim', 'status'), 'observations': ('dealer_id',)}
+                 'dealer_id', 'dealer_name', 'rejected_reason', 'listing_first_seen_source', 'estimated_otd_basis', 'stock_number'),
+    'dealers': ('name', 'phone', 'dealer_type'), 'evidence': ('source', 'claim', 'status'), 'observations': ('dealer_id',)}
 
 
 def moment(value):
@@ -487,7 +487,8 @@ def describe(car, state, config, rows, dealer, now):
     return dict(
         vin=vin, name=car_name(car), trim=car.get('trim'), powertrain=car.get('powertrain'), make_model=' '.join(
             str(car[key]) for key in ('make', 'model') if car.get(key)) or None,
-        mileage=amount(car.get('mileage')), owners=amount(car.get('owners')), group=group,
+        stock_number=car.get('stock_number'), mileage=amount(car.get('mileage')), owners=amount(car.get('owners')), group=group,
+        gone=is_gone(car),
         step=dict(key=step, **STEP_TEXT[step]), blocks=blocks, can_approve=not blocks,
         tags=tags(car, group, answer, failed, conflicts, seen), summary=car.get('summary'), key_concern=car.get('key_concern'),
         score=car.get('score'), score_problem=car.get('score_problem'),
@@ -508,9 +509,9 @@ def describe(car, state, config, rows, dealer, now):
                         for item in car['negotiation_evidence'] if isinstance(item, dict)],
         listing_url=web_link(car.get('listing_url')), history_url=web_link(car.get('carfax_url')),
         listing_age=listing_age(car, state['observations'], now), seen=seen, sources=source_links(rows, now),
-        dealer=dict(name=dealer.get('name') or car.get('dealer_name'), phone=dealer.get('phone'),
+        dealer=dict(id=car.get('dealer_id'), name=dealer.get('name') or car.get('dealer_name'), phone=dealer.get('phone'),
                     phone_url=phone_link(dealer.get('phone')), phone_source=web_link(dealer.get('phone_source_url')),
-                    minutes=amount(dealer.get('drive_time_minutes'))),
+                    minutes=amount(dealer.get('drive_time_minutes')), miles=amount(dealer.get('distance_miles'))),
         answer=answer and dict(decision=answer['word'], at=answer['timestamp'], step=answer.get('gate')),
         notes=[row for row in state['notes'] if row.get('entity_id') == vin][::-1],
         decisions=[history_line(row, config) for row in reversed(history)])

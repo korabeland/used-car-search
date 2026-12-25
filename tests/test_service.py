@@ -1,4 +1,6 @@
+import csv
 import importlib.util
+import io
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import re
@@ -126,6 +128,48 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(len(self.store.state()['observations']), 1)
         result = self.store.request({'scope': 'Approved dealer refresh'})
         self.assertEqual(result['status'], 'queued_manual')
+
+    def test_every_table_downloads_as_a_spreadsheet_safe_file(self):
+        # The approved plan: every table exports, listing observations and research requests included.
+        self.store.import_batch({
+            'vehicles': [dict(vin=VIN, asking_price=24000, trim='=HYPERLINK("https://bad.example")', mileage=None, **{'=1+1': 'x'})],
+            'dealers': [dict(id='a', name='Caf\u00e9 Autos')], 'evidence': [dict(id='e', vin=VIN, supports=['price'])],
+            'observations': [dict(id='first', vin=VIN, asking_price=24500), dict(id='second', vin=VIN, asking_price=24000)]})
+        self.store.decision(dict(entity_id=VIN, decision='hold', gate='deeper-checks'))
+        self.store.note(dict(entity_id=VIN, note='-2 keys'))
+        self.store.request(dict(scope='Find the service records'))
+        server = service.ThreadingHTTPServer(('127.0.0.1', 0), service.Handler)
+        server.store = self.store
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        connection = http.client.HTTPConnection('127.0.0.1', server.server_port)
+        def download(table):
+            connection.request('GET', '/api/export?table=' + table)
+            response = connection.getresponse()
+            return response, response.read()
+        try:
+            files = {}
+            for table in self.store.view()['tables']:
+                with self.subTest(table['key']):
+                    response, body = download(table['key'])
+                    self.assertEqual(response.status, 200)
+                    files[table['key']] = list(csv.DictReader(io.StringIO(body.decode('utf-8-sig'))))
+                    self.assertEqual(len(files[table['key']]), table['count'])
+            self.assertEqual({table: len(rows) for table, rows in files.items()}, dict(
+                vehicles=1, dealers=1, evidence=1, observations=2, decisions=1, changes=8, research_requests=1, notes=1))
+            self.assertEqual([row['asking_price'] for row in files['observations']], ['24500', '24000'])
+            self.assertEqual(files['research_requests'][0]['scope'], 'Find the service records')
+            car = files['vehicles'][0]
+            self.assertEqual((car['mileage'], car['trim'], car["'=1+1"]), ('', '\'=HYPERLINK("https://bad.example")', 'x'))
+            self.assertEqual(files['notes'][0]['note'], "'-2 keys")
+            # Excel guesses the wrong alphabet without this mark, and would show the accent as two odd letters.
+            self.assertTrue(download('dealers')[1].startswith(b'\xef\xbb\xbf'))
+            self.assertEqual(download('nothing')[0].status, 400)
+        finally:
+            connection.close()
+            server.shutdown()
+            server.server_close()
+            thread.join()
 
     def test_http_origin_and_path_guards(self):
         static = Path(self.temp.name) / 'static'
@@ -285,7 +329,7 @@ class ConfigTests(unittest.TestCase):
         self.assertFalse(database.exists())
 
 class CarsTests(unittest.TestCase):
-    """The approved dashboard plan says what the service must work out for the Cars screen. The page only draws it."""
+    """The approved dashboard plan says what the service must work out for each tab. The page only draws it."""
     CONFIG = dict(service.DEFAULT_CONFIG, preferred_powertrain='Hybrid', must_haves=[
         {'field': 'drivetrain', 'label': 'All-wheel drive', 'pass': ['AWD', '4WD'], 'fail': ['FWD', 'RWD']},
         {'field': 'reverse_camera', 'label': 'Reverse camera'}])
@@ -420,7 +464,9 @@ class CarsTests(unittest.TestCase):
                     self.assertEqual(self.asked(), [] if due else [('step', VIN)])
         self.store.import_batch({'dealers': [dict(id='a', inventory_last_checked_at=hours_ago(71)),
                                              dict(id='b', inventory_last_checked_at=hours_ago(73)), dict(id='c')]})
-        self.assertEqual(self.store.view()['dealers'], dict(total=3, checked=2, due=1))
+        view = self.store.view()
+        self.assertEqual(view['dealers'], dict(total=3, checked=2, due=1))
+        self.assertEqual({dealer['id']: dealer['due'] for dealer in view['dealer_rows']}, dict(a=False, b=True, c=False))
 
     def test_listing_age_is_a_minimum_unless_the_dealer_gives_the_date(self):
         self.save_good()
@@ -439,7 +485,10 @@ class CarsTests(unittest.TestCase):
         car = self.car()
         self.assertEqual((car['group'], [(tag['text'], tag['note']) for tag in car['tags']]),
                          ('aside', [('Listing gone', 'Not proof it sold')]))
-        self.assertEqual([item['kind'] for item in self.store.view()['since']['changes']], ['gone', 'new_car'])
+        view = self.store.view()
+        self.assertEqual([item['kind'] for item in view['since']['changes']], ['gone', 'new_car'])
+        self.assertEqual([view['log'][0][part] for part in ('what', 'after', 'note')],
+                         ['Listing gone', 'Status unconfirmed', 'Not proof it sold'])
 
     def test_the_three_prices_stay_apart_and_a_missing_one_stays_missing(self):
         self.save_good(asking_price=24000, estimated_otd=26100)
@@ -449,6 +498,89 @@ class CarsTests(unittest.TestCase):
         self.assertEqual([(change['previous'], change['current']) for change in prices['changes']], [(24000, 22800)])
         self.save(asking_price=0)
         self.assertIsNone(self.car()['prices']['asking']['value'])
+
+    def test_compare_words_every_missing_fact(self):
+        # The approved plan: a missing fact reads "Not checked", "Not quoted yet" or "No price listed", never blank, zero or No.
+        zeros = dict(asking_price=0, estimated_otd=0, written_otd=0, mileage=0, owners=0, scores=dict(service=None, history=None))
+        for known in ({}, zeros):
+            with self.subTest(known=known):
+                self.save(**known)
+                car = self.car()
+                missing = {fact['key']: fact['text'] for fact in car['facts'] if fact['missing']}
+                self.assertEqual(missing, dict(
+                    dict.fromkeys(('estimated', 'score', 'powertrain', 'mileage', 'owners', 'service', 'history', 'condition',
+                                   'concern', 'listed', 'seen', 'drive'), 'Not checked'),
+                    asking='No price listed', written='Not quoted yet'))
+                self.assertEqual({fact['key']: fact['text'] for fact in car['facts'] if not fact['missing']},
+                                 dict(must_haves='All-wheel drive, reverse camera not confirmed', stage='Found, waiting for deeper checks'))
+
+    def test_a_call_sheet_lists_what_is_still_open(self):
+        # The approved plan: each call sheet carries the car's open facts, so the call can settle them.
+        self.save_good(asking_price=24000, mileage=48200, owners=1, fact_source=dict(name='Dealer listing'), **self.CLEAN,
+                       scores={key: 1 for key in service.DEFAULT_CONFIG['weights'] if key != 'service'})
+        self.save(drivetrain='FWD', fact_source=dict(name='Window sticker'))
+        self.assertEqual(self.car()['open_facts'], [
+            'All-wheel drive: Dealer listing says AWD, Window sticker says FWD',
+            'Independent inspection allowed: not checked', 'Service records: not checked'])
+
+    def test_every_dealer_stays_listed_with_matches_counted_from_the_cars(self):
+        # The approved plan: every dealer checked is shown, one with no match included, and no count is typed in.
+        checked = dict(inventory_last_checked_at=hours_ago(1), matches=9)
+        self.store.import_batch({'dealers': [dict(id='none', name='No match', drive_time_minutes=5, **checked),
+                                             dict(id='two', name='Two cars', drive_time_minutes=50, **checked),
+                                             dict(id='new', name='Never checked', drive_time_minutes=1)]})
+        self.save_good(dealer_id='two')
+        self.save_good(OTHER_VIN, dealer_id='two', stage='rejected')
+        def listed():
+            return [(dealer['name'], dealer['matches'], dealer['aside']) for dealer in self.store.view()['dealer_rows']]
+        self.assertEqual(listed(), [('Two cars', 2, 1), ('No match', 0, 0), ('Never checked', None, 0)])
+        self.save(OTHER_VIN, dealer_id='none')
+        self.assertEqual(listed(), [('No match', 1, 1), ('Two cars', 1, 0), ('Never checked', None, 0)])
+
+    def test_the_change_log_gives_before_after_and_source_newest_first(self):
+        # The approved plan: Changes reads the service's own log, newest first, and holds no typed-in rows.
+        self.assertEqual(self.store.view()['log'], [])
+        listing, sticker = (dict(name=name, url=f'https://dealer.example/{page}')
+                            for name, page in (('Dealer listing', 'car'), ('Window sticker', 'sticker')))
+        steps = (
+            lambda: self.save_good(asking_price=24000, mileage=48200, stage='discovery', fact_source=listing),
+            lambda: self.save(asking_price=22800, fact_source=listing),
+            lambda: self.save(drivetrain='FWD', fact_source=sticker),
+            lambda: self.store.settle(dict(entity_id=VIN, field='drivetrain', value='AWD', origin='chat')),
+            lambda: self.store.decision(dict(entity_id=VIN, decision='hold', gate='deeper-checks', origin='chat')),
+            lambda: self.store.decision(dict(entity_id=VIN, decision='reject', gate='deeper-checks', origin='chat')),
+            lambda: self.store.note(dict(entity_id=VIN, note='Ask about the second key')),
+            lambda: self.save(stage='verified', fact_source=dict(name='History report')),
+            lambda: self.store.request(dict(scope='Find the service records')))
+        for index, step in enumerate(steps):
+            self.store.clock = lambda stamp=hours_ago(20 - index): stamp
+            step()
+        log = self.store.view()['log']
+        self.assertEqual([(row['what'], row['before'], row['after'], [source['name'] for source in row['sources']]) for row in log], [
+            ('Research request saved', 'Not on record', 'Find the service records', ['Saved request']),
+            ('Stage changed', 'Found', 'History check done', ['History report']),
+            ('Note added', 'Not on record', 'Ask about the second key', ['Your note']),
+            ('You rejected a car', 'On hold', 'Rejected', ['Your decision, from chat']),
+            ('You put a car on hold', 'No answer yet', 'On hold', ['Your decision, from chat']),
+            ('You settled a disagreement', 'AWD (Dealer listing), FWD (Window sticker)', 'AWD', ['Your decision, from chat']),
+            ('Sources disagree', 'AWD, Dealer listing', 'FWD, Window sticker', ['Window sticker']),
+            ('Price cut', '$24,000', '$22,800', ['Dealer listing']),
+            ('New car', 'Not on record', '$24,000, 48,200 miles', ['Dealer listing'])])
+        self.assertEqual([row['sources'][0]['url'] for row in log[-2:]], ['https://dealer.example/car'] * 2)
+        self.assertEqual([row['ago'] for row in log[:1] + log[-1:]], ['12 hours ago', '20 hours ago'])
+
+    def test_a_change_names_only_evidence_saved_with_it(self):
+        # An older report cannot be where a newer value came from, so the log must not credit it.
+        self.store.clock = lambda stamp=hours_ago(30): stamp
+        self.store.import_batch({'vehicles': [dict(vin=VIN, title_status='Clean')],
+                                 'evidence': [dict(id='old', vin=VIN, source='History report', supports=['title', 'mileage'])]})
+        self.store.clock = lambda stamp=hours_ago(3): stamp
+        self.save(mileage=48200)
+        self.store.clock = lambda stamp=hours_ago(2): stamp
+        self.store.import_batch({'vehicles': [dict(vin=VIN, owners=1)],
+                                 'evidence': [dict(id='new', vin=VIN, source='Registration', supports=['owners'])]})
+        named = {row['what']: [source['name'] for source in row['sources']] for row in self.store.view()['log']}
+        self.assertEqual((named['Mileage added'], named['Owners added']), ([], ['Registration']))
 
     def test_changes_are_counted_from_the_last_visit(self):
         for hours, price in ((24 * 9, 24000), (50, 23000), (3, 22000)):
@@ -584,6 +716,11 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(sum(bool(car['prices']['changes']) for car in cars), 1)
         self.assertEqual(sum(car['prices']['asking']['value'] is None for car in cars), 1)
         self.assertEqual({item['kind'] for item in view['queue']}, {'conflict', 'step'})
+        self.assertEqual([len(car['questions']) for car in cars], [3] * 7, 'every call sheet carries three questions')
+        dealers = view['dealer_rows']
+        self.assertEqual((len(dealers), sum(dealer['matches'] == 0 for dealer in dealers), sum(dealer['due'] for dealer in dealers)), (6, 2, 1))
+        self.assertEqual([row['what'] for row in view['log'] if not row['sources'] and not row['routine']], [],
+                         'every change in the demo must name its source')
         unlinked = [(car['name'], category['label']) for car in cars for category in car['categories']
                     if category['points'] is not None and not category['evidence']]
         self.assertEqual(unlinked, [], 'every score in the demo must link to its evidence')
