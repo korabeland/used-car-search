@@ -20,6 +20,14 @@ const CHANGE_WORDS = {
 };
 const TABS = { cars: 'Cars', compare: 'Compare', dealers: 'Dealers', changes: 'Changes' };
 const MARKS = { pass: ['✓', 'ok'], fail: ['✗', 'warn'], open: ['?', 'warn'], unknown: ['?', 'warn'], disputed: ['?', 'warn'] };
+const DEMO_FILE = (document.querySelector('meta[name="car-search-demo"]') || {}).content || '';
+const DEMO_ACTIONS_KEY = 'demo-actions';
+const DECISION_LOG_TEXT = {
+  approve: ['You approved a car', 'Approved'],
+  hold: ['You put a car on hold', 'On hold'],
+  reject: ['You rejected a car', 'Rejected'],
+  more_evidence: ['You asked for more evidence', 'More evidence asked for'],
+};
 
 let view = null;
 let allQuestions = false;
@@ -52,11 +60,161 @@ const day = (value) => new Date(value).toLocaleDateString('en-US', { month: 'sho
 const outside = (url, text) => el('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, text);
 
 // Browser storage can be blocked or full. The page then works the same, but forgets its filters and last visit.
+// On the static public demo, every write stays in sessionStorage so nothing leaves this browser tab.
+const storageArea = () => (DEMO_FILE ? sessionStorage : localStorage);
 function remembered(key) {
-  try { return JSON.parse(localStorage.getItem('car-search:' + key)) || {}; } catch (error) { return {}; }
+  try { return JSON.parse(storageArea().getItem('car-search:' + key)) || {}; } catch (error) { return {}; }
 }
 function remember(key, value) {
-  try { localStorage.setItem('car-search:' + key, JSON.stringify(value)); } catch (error) { /* see above */ }
+  try { storageArea().setItem('car-search:' + key, JSON.stringify(value)); } catch (error) { /* see above */ }
+}
+
+function demoActions() {
+  const saved = remembered(DEMO_ACTIONS_KEY);
+  return Array.isArray(saved.items) ? saved.items : [];
+}
+
+function saveDemoAction(action) {
+  remember(DEMO_ACTIONS_KEY, { items: [...demoActions(), action] });
+}
+
+function bumpTable(data, key) {
+  const row = (data.tables || []).find((one) => one.key === key);
+  if (row) row.count += 1;
+}
+
+function applyDemoActions(base) {
+  const data = JSON.parse(JSON.stringify(base));
+  for (const action of demoActions()) {
+    const { kind, body, at } = action;
+    const car = data.cars.find((one) => one.vin === body.entity_id);
+    if (!car) continue;
+    if (kind === 'decision') {
+      const before = car.answer ? (DECISION_LOG_TEXT[car.answer.decision] || ['', 'No answer yet'])[1] : 'No answer yet';
+      const [what, after] = DECISION_LOG_TEXT[body.decision] || ['Decision saved', body.decision];
+      car.answer = { decision: body.decision, gate: body.gate, at, note: body.note || '', origin: 'browser tab' };
+      car.decisions.unshift({ text: `${after} (${car.step.label.toLowerCase()})`, detail: '', note: body.note || '', at, origin: 'browser tab' });
+      data.queue = data.queue.filter((item) => !(item.vin === car.vin && (item.kind === 'step' || item.field === String(body.gate).replace(/^conflict:/, ''))));
+      data.log.unshift({
+        what, before, after, note: body.note || null, at, ago: 'just now', name: car.name, vin: car.vin,
+        sources: [{ name: 'Your decision, in this browser tab', url: null }], routine: false,
+      });
+      bumpTable(data, 'decisions');
+      bumpTable(data, 'changes');
+      if (body.decision === 'more_evidence') bumpTable(data, 'research_requests');
+    } else if (kind === 'settle') {
+      const conflict = car.conflicts.find((one) => one.field === body.field);
+      const chosen = conflict && conflict.options.find((opt) => opt.value === body.value);
+      if (!conflict || !chosen) continue;
+      const before = conflict.options.map((opt) => `${opt.text} (${opt.source || 'Unnamed source'})`).join(', ');
+      car.conflicts = car.conflicts.filter((one) => one.field !== body.field);
+      car.tags = car.tags.filter((tag) => tag.text !== 'Sources disagree');
+      const check = car.must_haves.find((item) => item.field === body.field);
+      if (check) {
+        const val = String(chosen.value).toUpperCase();
+        check.result = val === 'AWD' || val === '4WD' ? 'pass' : val === 'FWD' || val === 'RWD' ? 'fail' : 'unknown';
+      }
+      const own = car.must_haves.filter((item) => item.own);
+      const failed = own.filter((item) => item.result === 'fail');
+      const open = own.filter((item) => item.result !== 'pass' && item.result !== 'fail');
+      if (failed.length) {
+        car.must_have_line = { tone: 'fail', text: failed[0].bad };
+        car.blocks = [`It fails a must-have: ${failed[0].label}.`];
+        car.can_approve = false;
+      } else if (open.length) {
+        car.must_have_line = { tone: 'open', text: `${open[0].label} not confirmed` };
+        car.blocks = [`Not confirmed yet: ${open[0].label}.`];
+        car.can_approve = false;
+      } else {
+        car.must_have_line = { tone: 'pass', text: own.length === 1 ? own[0].label : 'All must-haves pass' };
+        car.blocks = car.blocks.filter((text) => !text.startsWith('Sources disagree about:'));
+        car.can_approve = car.blocks.length === 0 && !car.gone && car.group !== 'aside';
+      }
+      car.open_facts = car.open_facts.filter((text) => !text.startsWith(conflict.label + ':'));
+      const factRow = car.facts.find((one) => one.key === 'must_haves');
+      if (factRow && car.must_have_line) {
+        factRow.text = car.must_have_line.text;
+        factRow.tone = car.must_have_line.tone;
+        factRow.missing = false;
+      }
+      data.queue = data.queue.filter((item) => !(item.vin === car.vin && item.kind === 'conflict' && item.field === body.field));
+      if (!car.conflicts.length && car.can_approve && !car.seen.due && car.group !== 'aside' && !car.answer) {
+        data.queue.push({
+          vin: car.vin, name: car.name, kind: 'step', step: car.step.key,
+          question: car.step.question, why: car.summary || '',
+        });
+      }
+      car.decisions.unshift({
+        text: `You settled ${conflict.label.toLowerCase()}`, detail: `${before} -> ${chosen.text}`, note: '', at, origin: 'browser tab',
+      });
+      data.log.unshift({
+        what: 'You settled a disagreement', before, after: chosen.text, note: null, at, ago: 'just now',
+        name: car.name, vin: car.vin, sources: [{ name: 'Your decision, in this browser tab', url: null }], routine: false,
+      });
+      bumpTable(data, 'decisions');
+      bumpTable(data, 'changes');
+    } else if (kind === 'note') {
+      const text = String(body.note || '').trim();
+      if (!text) continue;
+      car.notes.unshift({ note: text, timestamp: at, origin: 'browser tab' });
+      data.log.unshift({
+        what: 'Note added', before: 'Not on record', after: text, note: null, at, ago: 'just now',
+        name: car.name, vin: car.vin, sources: [{ name: 'Your note', url: null }], routine: false,
+      });
+      bumpTable(data, 'notes');
+      bumpTable(data, 'changes');
+    }
+  }
+  if (!data.queue.length && !data.queue_empty) {
+    data.queue_empty = 'Every waiting question is answered in this browser tab.';
+  }
+  return data;
+}
+
+function demoPrompt(car, note) {
+  const scope = `${car.name} (${car.vin})${note ? ': ' + note : ''}`;
+  return `Refresh car research for: ${scope}. Read the saved workflow and current database; `
+    + 'respect approved gates, research changed evidence only, retain source links and timestamps, '
+    + 'and import verified findings. This saved request has not started any agents.';
+}
+
+async function askStaticDemo(path, body) {
+  if (!body) {
+    let reply;
+    try {
+      reply = await fetch(DEMO_FILE, { cache: 'no-store' });
+    } catch (error) {
+      throw new Error('Could not load the saved demo copy. Reload the page to try again.');
+    }
+    if (!reply.ok) throw new Error('Could not load the saved demo copy.');
+    return applyDemoActions(await reply.json());
+  }
+  const at = new Date().toISOString();
+  const route = path.split('?')[0];
+  const car = view && view.cars.find((one) => one.vin === body.entity_id);
+  if (!car) throw new Error('No saved car has this VIN.');
+  if (route === '/api/decision') {
+    if (body.decision === 'approve' && (!car.can_approve || car.blocks.length)) {
+      throw new Error('Not approved. ' + car.blocks.join(' '));
+    }
+    saveDemoAction({ kind: 'decision', body, at });
+    if (body.decision === 'more_evidence') {
+      return { ...body, timestamp: at, request: { prompt: demoPrompt(car, body.note || '') } };
+    }
+    return { ...body, timestamp: at };
+  }
+  if (route === '/api/settle') {
+    const conflict = car.conflicts.find((one) => one.field === body.field);
+    if (!conflict) throw new Error('There is no open disagreement about ' + body.field + ' for this car');
+    saveDemoAction({ kind: 'settle', body, at });
+    return { ...body, timestamp: at };
+  }
+  if (route === '/api/note') {
+    if (!String(body.note || '').trim()) throw new Error('Write a note before saving.');
+    saveDemoAction({ kind: 'note', body, at });
+    return { ...body, timestamp: at };
+  }
+  throw new Error('This action is not available in the public demo.');
 }
 
 // The demo and a real search share one address, so each keeps its own filters, and a new demo starts clean.
@@ -66,6 +224,7 @@ function saveFilters() {
 }
 
 async function ask(path, body) {
+  if (DEMO_FILE) return askStaticDemo(path, body);
   const options = body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
   let reply;
   try {
@@ -119,9 +278,11 @@ function reload() {
     said = null;
     await load();
     const changes = view.since_load || [];
-    const text = changes.length ? `Since ${clock(before)}: ${summarize(changes)}. ` + changes.map(changeText).join('. ') + '.'
+    const text = DEMO_FILE
+      ? 'This public demo uses a saved copy of the invented cars. Your clicks stay only in this browser tab.'
+      : changes.length ? `Since ${clock(before)}: ${summarize(changes)}. ` + changes.map(changeText).join('. ') + '.'
       : before ? `Nothing new was saved since ${clock(before)}.` : '';
-    $('said').replaceChildren(text ? el('div', { class: 'saved' }, el('p', {}, `Reloaded at ${clock(view.now)}. ${text}`),
+    $('said').replaceChildren(text ? el('div', { class: 'saved' }, el('p', {}, DEMO_FILE ? `Reloaded. ${text}` : `Reloaded at ${clock(view.now)}. ${text}`),
       el('p', { class: 'mut' }, 'Reload shows saved findings only. It does not search for new ones.')) : '');
   });
 }
@@ -212,6 +373,9 @@ function draw() {
   const unfolded = [...document.querySelectorAll('details[open] > summary[data-key]')].map((node) => node.dataset.key);
 
   $('demo').hidden = !view.demo;
+  if (DEMO_FILE) {
+    $('demo').replaceChildren(el('b', {}, 'Demo.'), ' Every car, dealer, price and link here is invented. Clicks stay only in this browser tab.');
+  }
   document.documentElement.style.setProperty('--banner', $('demo').offsetHeight + 'px');
   $('times').replaceChildren(view.last_research_at
     ? el('time', { datetime: view.last_research_at, title: exact(view.last_research_at) }, `Findings from ${view.last_research_ago}`)

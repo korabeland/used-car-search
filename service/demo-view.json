@@ -1,0 +1,5346 @@
+{
+  "cars": [
+    {
+      "answer": null,
+      "blocks": [],
+      "can_approve": true,
+      "categories": [
+        {
+          "evidence": [
+            "demo-1-history"
+          ],
+          "key": "history",
+          "label": "Title and accidents",
+          "max": 18,
+          "points": 18,
+          "reason": "Clean title, no accidents, mileage adds up"
+        },
+        {
+          "evidence": [
+            "demo-1-history"
+          ],
+          "key": "service",
+          "label": "Service records",
+          "max": 22,
+          "points": 20,
+          "reason": "9 dated visits; the brake fluid change due at 45,000 miles is not shown"
+        },
+        {
+          "evidence": [
+            "demo-1-listing"
+          ],
+          "key": "price",
+          "label": "Price",
+          "max": 15,
+          "points": 15,
+          "reason": "$23,900 is under your $24,000 target"
+        },
+        {
+          "evidence": [
+            "demo-1-listing"
+          ],
+          "key": "mileage",
+          "label": "Mileage and age",
+          "max": 10,
+          "points": 10,
+          "reason": "Under 60,000 miles"
+        },
+        {
+          "evidence": [
+            "demo-1-listing"
+          ],
+          "key": "powertrain",
+          "label": "Powertrain",
+          "max": 10,
+          "points": 10,
+          "reason": "Hybrid, your preference"
+        },
+        {
+          "evidence": [
+            "demo-1-history"
+          ],
+          "key": "ownership",
+          "label": "Ownership",
+          "max": 5,
+          "points": 5,
+          "reason": "One owner"
+        },
+        {
+          "evidence": [],
+          "key": "condition",
+          "label": "Condition",
+          "max": 10,
+          "points": null,
+          "reason": "Needs an inspection"
+        },
+        {
+          "evidence": [
+            "demo-1-sticker"
+          ],
+          "key": "fit",
+          "label": "Fits your use",
+          "max": 7,
+          "points": 6,
+          "reason": "Fits two child seats; small cargo area"
+        },
+        {
+          "evidence": [
+            "demo-1-listing"
+          ],
+          "key": "dealer",
+          "label": "Dealer",
+          "max": 3,
+          "points": 3,
+          "reason": "Franchise dealer, 18 minutes away"
+        }
+      ],
+      "changed": false,
+      "confidence": {
+        "grade": "B",
+        "means": "full history checked, inspection still to come"
+      },
+      "conflicts": [],
+      "dealer": {
+        "id": "larkfield-harbor-falls",
+        "miles": 12,
+        "minutes": 18,
+        "name": "Larkfield of Harbor Falls",
+        "phone": "(202) 555-0111",
+        "phone_source": "https://larkfield-harbor-falls.example/contact",
+        "phone_url": "tel:+12025550111"
+      },
+      "decisions": [],
+      "facts": [
+        {
+          "at": "2026-12-25T14:00:00+00:00",
+          "key": "asking",
+          "label": "Asking price",
+          "missing": false,
+          "note": null,
+          "text": "$23,900"
+        },
+        {
+          "at": "2026-12-24T21:00:00+00:00",
+          "key": "estimated",
+          "label": "Estimated with fees",
+          "missing": false,
+          "note": "Assumes 6% tax and $556 in title and dealer fees",
+          "text": "$25,890"
+        },
+        {
+          "at": "2026-12-25T12:00:00+00:00",
+          "key": "written",
+          "label": "Written price with fees",
+          "missing": false,
+          "note": null,
+          "text": "$25,610"
+        },
+        {
+          "key": "score",
+          "label": "Score",
+          "missing": false,
+          "note": null,
+          "text": "87 of 90"
+        },
+        {
+          "key": "must_haves",
+          "label": "Must-haves",
+          "missing": false,
+          "note": null,
+          "text": "All 3 must-haves",
+          "tone": "pass"
+        },
+        {
+          "key": "powertrain",
+          "label": "Powertrain",
+          "missing": false,
+          "text": "Hybrid"
+        },
+        {
+          "key": "mileage",
+          "label": "Mileage",
+          "missing": false,
+          "text": "48,200"
+        },
+        {
+          "key": "owners",
+          "label": "Owners",
+          "missing": false,
+          "text": "1"
+        },
+        {
+          "key": "service",
+          "label": "Service records",
+          "missing": false,
+          "text": "9 dated visits; the brake fluid change due at 45,000 miles is not shown"
+        },
+        {
+          "key": "history",
+          "label": "Title and accidents",
+          "missing": false,
+          "text": "Clean title, no accidents, mileage adds up"
+        },
+        {
+          "key": "condition",
+          "label": "Condition",
+          "missing": true,
+          "note": "Needs an inspection",
+          "text": "Not checked"
+        },
+        {
+          "key": "concern",
+          "label": "Main concern",
+          "missing": false,
+          "text": "The tires are original at 48,200 miles"
+        },
+        {
+          "key": "listed",
+          "label": "Listed for",
+          "missing": false,
+          "text": "19 days"
+        },
+        {
+          "at": "2026-12-25T14:00:00+00:00",
+          "key": "seen",
+          "label": "Last seen listed",
+          "missing": false,
+          "note": null,
+          "text": "3 hours ago"
+        },
+        {
+          "key": "drive",
+          "label": "Drive",
+          "missing": false,
+          "note": "Larkfield of Harbor Falls, 12 miles",
+          "text": "18 min"
+        },
+        {
+          "key": "stage",
+          "label": "Stage",
+          "missing": false,
+          "note": "Next: finalist, ask for documents",
+          "text": "Ready for documents"
+        }
+      ],
+      "gone": false,
+      "group": "ready",
+      "history_url": "https://history-reports.example/DEMXCARZN00000001",
+      "key_concern": "The tires are original at 48,200 miles",
+      "listing_age": {
+        "at_least": false,
+        "band": "established",
+        "days": 19,
+        "since": "2026-12-06T17:00:00+00:00",
+        "source": "the dealer's own date"
+      },
+      "listing_url": "https://larkfield-harbor-falls.example/used/1",
+      "make_model": "Larkfield Ridge",
+      "mileage": 48200,
+      "must_have_line": {
+        "text": "All 3 must-haves",
+        "tone": "pass"
+      },
+      "must_haves": [
+        {
+          "bad": "Fails: all-wheel drive",
+          "evidence": [
+            "demo-1-sticker"
+          ],
+          "field": "drivetrain",
+          "label": "All-wheel drive",
+          "own": true,
+          "result": "pass",
+          "since": "deeper-checks",
+          "sourced": true,
+          "value": "AWD"
+        },
+        {
+          "bad": "Fails: reverse camera",
+          "evidence": [
+            "demo-1-sticker"
+          ],
+          "field": "reverse_camera",
+          "label": "Reverse camera",
+          "own": true,
+          "result": "pass",
+          "since": "deeper-checks",
+          "sourced": true,
+          "value": "Yes"
+        },
+        {
+          "bad": "Fails: heated seats",
+          "evidence": [
+            "demo-1-sticker"
+          ],
+          "field": "heated_seats",
+          "label": "Heated seats",
+          "own": true,
+          "result": "pass",
+          "since": "deeper-checks",
+          "sourced": true,
+          "value": "Yes"
+        },
+        {
+          "bad": "Title is not clean",
+          "evidence": [
+            "demo-1-history"
+          ],
+          "field": "title_status",
+          "label": "Clean title",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "clean"
+        },
+        {
+          "bad": "Structural damage",
+          "evidence": [
+            "demo-1-history"
+          ],
+          "field": "structural_damage",
+          "label": "No structural damage",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "No"
+        },
+        {
+          "bad": "Flood damage",
+          "evidence": [
+            "demo-1-history"
+          ],
+          "field": "flood",
+          "label": "No flood damage",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "No"
+        },
+        {
+          "bad": "Mileage records conflict",
+          "evidence": [
+            "demo-1-history"
+          ],
+          "field": "odometer_conflict",
+          "label": "Mileage adds up",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "No"
+        },
+        {
+          "bad": "Theft record",
+          "evidence": [
+            "demo-1-recall"
+          ],
+          "field": "theft_record",
+          "label": "No theft record",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "No"
+        },
+        {
+          "bad": "A document shows another VIN",
+          "evidence": [
+            "demo-1-history"
+          ],
+          "field": "vin_matches",
+          "label": "VIN matches on every document",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "Yes"
+        },
+        {
+          "bad": "",
+          "evidence": [
+            "demo-1-history"
+          ],
+          "field": "history_reviewed",
+          "label": "Full history report read",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "Yes"
+        },
+        {
+          "bad": "Dealer refuses an inspection",
+          "evidence": [],
+          "field": "inspection_allowed",
+          "label": "Independent inspection allowed",
+          "own": false,
+          "result": "unknown",
+          "since": "visit",
+          "sourced": false,
+          "value": null
+        }
+      ],
+      "name": "2021 Larkfield Ridge Hybrid",
+      "notes": [],
+      "open_facts": [
+        "Independent inspection allowed: not checked",
+        "Condition: not checked"
+      ],
+      "owners": 1,
+      "powertrain": "Hybrid",
+      "price_evidence": [
+        {
+          "limitations": null,
+          "strength": "Strong",
+          "summary": "The same model with 6,000 fewer miles is listed at $23,400, 140 miles away",
+          "url": "https://faraway-larkfield.example/used/901"
+        }
+      ],
+      "prices": {
+        "asking": {
+          "at": "2026-12-25T14:00:00+00:00",
+          "value": 23900
+        },
+        "changes": [],
+        "estimated": {
+          "at": "2026-12-24T21:00:00+00:00",
+          "basis": "Assumes 6% tax and $556 in title and dealer fees",
+          "value": 25890
+        },
+        "evidence": [
+          "demo-1-listing"
+        ],
+        "written": {
+          "at": "2026-12-25T12:00:00+00:00",
+          "value": 25610
+        }
+      },
+      "questions": [
+        "Was the brake fluid changed at 45,000 miles? Please send the repair order.",
+        "What is the tread depth on all four tires?",
+        "Do you allow an independent inspection before a deposit?"
+      ],
+      "score": {
+        "checkable": 90,
+        "coverage": 90,
+        "earned": 87,
+        "max": 97
+      },
+      "score_problem": null,
+      "seen": {
+        "ago": "3 hours ago",
+        "at": "2026-12-25T14:00:00+00:00",
+        "due": false,
+        "limit": 24
+      },
+      "sources": [
+        {
+          "checked_ago": "3 hours ago",
+          "checked_at": "2026-12-25T14:00:00+00:00",
+          "claim": "Price, mileage and equipment as listed",
+          "file": false,
+          "id": "demo-1-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://larkfield-harbor-falls.example/used/1"
+        },
+        {
+          "checked_ago": "5 hours ago",
+          "checked_at": "2026-12-25T12:00:00+00:00",
+          "claim": "$25,610 with tax, title and dealer fees",
+          "file": false,
+          "id": "demo-1-quote",
+          "label": "Dealer claimed",
+          "name": "Dealer's written quote",
+          "url": "https://larkfield-harbor-falls.example/quotes/1"
+        },
+        {
+          "checked_ago": "4 hours ago",
+          "checked_at": "2026-12-25T13:00:00+00:00",
+          "claim": "Clean title, one owner, nine service visits, no accidents",
+          "file": false,
+          "id": "demo-1-history",
+          "label": "Verified",
+          "name": "History report",
+          "url": "https://history-reports.example/DEMXCARZN00000001"
+        },
+        {
+          "checked_ago": "4 hours ago",
+          "checked_at": "2026-12-25T13:00:00+00:00",
+          "claim": "Factory equipment: all-wheel drive, reverse camera, heated seats",
+          "file": false,
+          "id": "demo-1-sticker",
+          "label": "Verified",
+          "name": "Window sticker",
+          "url": "https://window-stickers.example/DEMXCARZN00000001"
+        },
+        {
+          "checked_ago": "4 hours ago",
+          "checked_at": "2026-12-25T13:00:00+00:00",
+          "claim": "No theft record and no open recall",
+          "file": false,
+          "id": "demo-1-recall",
+          "label": "Verified",
+          "name": "Theft and recall lookup",
+          "url": "https://recall-lookup.example/DEMXCARZN00000001"
+        }
+      ],
+      "step": {
+        "key": "documents",
+        "label": "Finalist, ask for documents",
+        "next": "The next step is asking the dealer for documents.",
+        "question": "Make this a finalist?"
+      },
+      "stock_number": "HF-2107",
+      "summary": "One owner, serviced at a dealer every year, and priced under your target. Nothing in the history needs explaining. Only an inspection is missing.",
+      "tags": [],
+      "trim": "Touring",
+      "vin": "DEMXCARZN00000001"
+    },
+    {
+      "answer": null,
+      "blocks": [],
+      "can_approve": true,
+      "categories": [
+        {
+          "evidence": [
+            "demo-2-history"
+          ],
+          "key": "history",
+          "label": "Title and accidents",
+          "max": 18,
+          "points": 14,
+          "reason": "Minor rear damage in May 2023; clean title"
+        },
+        {
+          "evidence": [],
+          "key": "service",
+          "label": "Service records",
+          "max": 22,
+          "points": null,
+          "reason": null
+        },
+        {
+          "evidence": [
+            "demo-2-listing"
+          ],
+          "key": "price",
+          "label": "Price",
+          "max": 15,
+          "points": 15,
+          "reason": "$22,450 is under your $24,000 target"
+        },
+        {
+          "evidence": [
+            "demo-2-listing"
+          ],
+          "key": "mileage",
+          "label": "Mileage and age",
+          "max": 10,
+          "points": 9,
+          "reason": "60,000 to 80,000 miles"
+        },
+        {
+          "evidence": [
+            "demo-2-listing"
+          ],
+          "key": "powertrain",
+          "label": "Powertrain",
+          "max": 10,
+          "points": 10,
+          "reason": "Hybrid, your preference"
+        },
+        {
+          "evidence": [
+            "demo-2-history"
+          ],
+          "key": "ownership",
+          "label": "Ownership",
+          "max": 5,
+          "points": 3,
+          "reason": "Two owners, each for more than two years"
+        },
+        {
+          "evidence": [],
+          "key": "condition",
+          "label": "Condition",
+          "max": 10,
+          "points": null,
+          "reason": null
+        },
+        {
+          "evidence": [
+            "demo-2-listing"
+          ],
+          "key": "fit",
+          "label": "Fits your use",
+          "max": 7,
+          "points": 6,
+          "reason": "Large cargo area, fits two child seats"
+        },
+        {
+          "evidence": [
+            "demo-2-listing"
+          ],
+          "key": "dealer",
+          "label": "Dealer",
+          "max": 3,
+          "points": 2,
+          "reason": "Franchise dealer, 40 minutes away"
+        }
+      ],
+      "changed": true,
+      "confidence": {
+        "grade": "C",
+        "means": "a direct listing, history not fully checked"
+      },
+      "conflicts": [],
+      "dealer": {
+        "id": "millbrook-ostrander",
+        "miles": 31,
+        "minutes": 40,
+        "name": "Millbrook Ostrander",
+        "phone": "(202) 555-0127",
+        "phone_source": "https://millbrook-ostrander.example/contact",
+        "phone_url": "tel:+12025550127"
+      },
+      "decisions": [],
+      "facts": [
+        {
+          "at": "2026-12-25T11:00:00+00:00",
+          "key": "asking",
+          "label": "Asking price",
+          "missing": false,
+          "note": "Was $23,650",
+          "text": "$22,450"
+        },
+        {
+          "key": "estimated",
+          "label": "Estimated with fees",
+          "missing": true,
+          "text": "Not checked"
+        },
+        {
+          "key": "written",
+          "label": "Written price with fees",
+          "missing": true,
+          "text": "Not quoted yet"
+        },
+        {
+          "key": "score",
+          "label": "Score",
+          "missing": false,
+          "note": null,
+          "text": "59 of 68"
+        },
+        {
+          "key": "must_haves",
+          "label": "Must-haves",
+          "missing": false,
+          "note": null,
+          "text": "All 3 must-haves",
+          "tone": "pass"
+        },
+        {
+          "key": "powertrain",
+          "label": "Powertrain",
+          "missing": false,
+          "text": "Hybrid"
+        },
+        {
+          "key": "mileage",
+          "label": "Mileage",
+          "missing": false,
+          "text": "71,300"
+        },
+        {
+          "key": "owners",
+          "label": "Owners",
+          "missing": false,
+          "text": "2"
+        },
+        {
+          "key": "service",
+          "label": "Service records",
+          "missing": true,
+          "note": null,
+          "text": "Not checked"
+        },
+        {
+          "key": "history",
+          "label": "Title and accidents",
+          "missing": false,
+          "text": "Minor rear damage in May 2023; clean title"
+        },
+        {
+          "key": "condition",
+          "label": "Condition",
+          "missing": true,
+          "note": null,
+          "text": "Not checked"
+        },
+        {
+          "key": "concern",
+          "label": "Main concern",
+          "missing": false,
+          "text": "The May 2023 rear damage has no repair invoice"
+        },
+        {
+          "key": "listed",
+          "label": "Listed for",
+          "missing": false,
+          "text": "At least 37 days"
+        },
+        {
+          "at": "2026-12-25T11:00:00+00:00",
+          "key": "seen",
+          "label": "Last seen listed",
+          "missing": false,
+          "note": null,
+          "text": "6 hours ago"
+        },
+        {
+          "key": "drive",
+          "label": "Drive",
+          "missing": false,
+          "note": "Millbrook Ostrander, 31 miles",
+          "text": "40 min"
+        },
+        {
+          "key": "stage",
+          "label": "Stage",
+          "missing": false,
+          "note": "Next: deeper checks",
+          "text": "Found, waiting for deeper checks"
+        }
+      ],
+      "gone": false,
+      "group": "found",
+      "history_url": "https://history-reports.example/DEMXCARZN00000002",
+      "key_concern": "The May 2023 rear damage has no repair invoice",
+      "listing_age": {
+        "at_least": true,
+        "band": "aging or longer",
+        "days": 37,
+        "since": "2026-11-18T17:00:00+00:00",
+        "source": "our first sighting"
+      },
+      "listing_url": "https://millbrook-ostrander.example/used/2",
+      "make_model": "Ostrander Heron",
+      "mileage": 71300,
+      "must_have_line": {
+        "text": "All 3 must-haves",
+        "tone": "pass"
+      },
+      "must_haves": [
+        {
+          "bad": "Fails: all-wheel drive",
+          "evidence": [
+            "demo-2-listing"
+          ],
+          "field": "drivetrain",
+          "label": "All-wheel drive",
+          "own": true,
+          "result": "pass",
+          "since": "deeper-checks",
+          "sourced": true,
+          "value": "AWD"
+        },
+        {
+          "bad": "Fails: reverse camera",
+          "evidence": [
+            "demo-2-listing"
+          ],
+          "field": "reverse_camera",
+          "label": "Reverse camera",
+          "own": true,
+          "result": "pass",
+          "since": "deeper-checks",
+          "sourced": true,
+          "value": "Yes"
+        },
+        {
+          "bad": "Fails: heated seats",
+          "evidence": [
+            "demo-2-listing"
+          ],
+          "field": "heated_seats",
+          "label": "Heated seats",
+          "own": true,
+          "result": "pass",
+          "since": "deeper-checks",
+          "sourced": true,
+          "value": "Yes"
+        },
+        {
+          "bad": "Title is not clean",
+          "evidence": [
+            "demo-2-history"
+          ],
+          "field": "title_status",
+          "label": "Clean title",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "clean"
+        },
+        {
+          "bad": "Structural damage",
+          "evidence": [
+            "demo-2-history"
+          ],
+          "field": "structural_damage",
+          "label": "No structural damage",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "No"
+        },
+        {
+          "bad": "Flood damage",
+          "evidence": [
+            "demo-2-history"
+          ],
+          "field": "flood",
+          "label": "No flood damage",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "No"
+        },
+        {
+          "bad": "Mileage records conflict",
+          "evidence": [
+            "demo-2-history"
+          ],
+          "field": "odometer_conflict",
+          "label": "Mileage adds up",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "No"
+        },
+        {
+          "bad": "Theft record",
+          "evidence": [],
+          "field": "theft_record",
+          "label": "No theft record",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "A document shows another VIN",
+          "evidence": [],
+          "field": "vin_matches",
+          "label": "VIN matches on every document",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "",
+          "evidence": [],
+          "field": "history_reviewed",
+          "label": "Full history report read",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "Dealer refuses an inspection",
+          "evidence": [],
+          "field": "inspection_allowed",
+          "label": "Independent inspection allowed",
+          "own": false,
+          "result": "unknown",
+          "since": "visit",
+          "sourced": false,
+          "value": null
+        }
+      ],
+      "name": "2020 Ostrander Heron Hybrid",
+      "notes": [],
+      "open_facts": [
+        "No theft record: not checked",
+        "VIN matches on every document: not checked",
+        "Full history report read: not checked",
+        "Independent inspection allowed: not checked",
+        "Service records: not checked",
+        "Condition: not checked"
+      ],
+      "owners": 2,
+      "powertrain": "Hybrid",
+      "price_evidence": [
+        {
+          "limitations": null,
+          "strength": "Moderate",
+          "summary": "The dealer cut the price by $1,200 after more than a month on the lot",
+          "url": "https://millbrook-ostrander.example/used/2"
+        }
+      ],
+      "prices": {
+        "asking": {
+          "at": "2026-12-25T11:00:00+00:00",
+          "value": 22450
+        },
+        "changes": [
+          {
+            "at": "2026-12-25T11:00:00+00:00",
+            "current": 22450,
+            "previous": 23650
+          }
+        ],
+        "estimated": {
+          "at": null,
+          "basis": null,
+          "value": null
+        },
+        "evidence": [
+          "demo-2-listing"
+        ],
+        "written": {
+          "at": null,
+          "value": null
+        }
+      },
+      "questions": [
+        "Do you have the repair invoice for the May 2023 rear damage?",
+        "Can you send the service records from the first owner?",
+        "Is this car on the lot today, and what is the itemized price with fees?"
+      ],
+      "score": {
+        "checkable": 68,
+        "coverage": 68,
+        "earned": 59,
+        "max": 91
+      },
+      "score_problem": null,
+      "seen": {
+        "ago": "6 hours ago",
+        "at": "2026-12-25T11:00:00+00:00",
+        "due": false,
+        "limit": 48
+      },
+      "sources": [
+        {
+          "checked_ago": "6 hours ago",
+          "checked_at": "2026-12-25T11:00:00+00:00",
+          "claim": "Price, mileage and equipment as listed",
+          "file": false,
+          "id": "demo-2-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://millbrook-ostrander.example/used/2"
+        },
+        {
+          "checked_ago": "7 hours ago",
+          "checked_at": "2026-12-25T10:00:00+00:00",
+          "claim": "Clean title, two owners, minor rear damage in May 2023",
+          "file": false,
+          "id": "demo-2-history",
+          "label": "Verified",
+          "name": "History report",
+          "url": "https://history-reports.example/DEMXCARZN00000002"
+        }
+      ],
+      "step": {
+        "key": "deeper-checks",
+        "label": "Deeper checks",
+        "next": "The next step is reading its full history and service records.",
+        "question": "Approve deeper checks on this car?"
+      },
+      "stock_number": "MO-1184",
+      "summary": "A hybrid under your target after a price cut. The history shows minor rear damage in May 2023, with no repair invoice.",
+      "tags": [],
+      "trim": "Select",
+      "vin": "DEMXCARZN00000002"
+    },
+    {
+      "answer": null,
+      "blocks": [],
+      "can_approve": true,
+      "categories": [
+        {
+          "evidence": [
+            "demo-5-history"
+          ],
+          "key": "history",
+          "label": "Title and accidents",
+          "max": 18,
+          "points": 18,
+          "reason": "Clean title, no accidents reported"
+        },
+        {
+          "evidence": [],
+          "key": "service",
+          "label": "Service records",
+          "max": 22,
+          "points": null,
+          "reason": null
+        },
+        {
+          "evidence": [],
+          "key": "price",
+          "label": "Price",
+          "max": 15,
+          "points": null,
+          "reason": null
+        },
+        {
+          "evidence": [
+            "demo-5-listing"
+          ],
+          "key": "mileage",
+          "label": "Mileage and age",
+          "max": 10,
+          "points": 10,
+          "reason": "Under 60,000 miles"
+        },
+        {
+          "evidence": [
+            "demo-5-listing"
+          ],
+          "key": "powertrain",
+          "label": "Powertrain",
+          "max": 10,
+          "points": 10,
+          "reason": "Hybrid, your preference"
+        },
+        {
+          "evidence": [
+            "demo-5-history"
+          ],
+          "key": "ownership",
+          "label": "Ownership",
+          "max": 5,
+          "points": 5,
+          "reason": "One owner"
+        },
+        {
+          "evidence": [],
+          "key": "condition",
+          "label": "Condition",
+          "max": 10,
+          "points": null,
+          "reason": null
+        },
+        {
+          "evidence": [
+            "demo-5-listing"
+          ],
+          "key": "fit",
+          "label": "Fits your use",
+          "max": 7,
+          "points": 6,
+          "reason": "Large cargo area, fits two child seats"
+        },
+        {
+          "evidence": [
+            "demo-5-listing"
+          ],
+          "key": "dealer",
+          "label": "Dealer",
+          "max": 3,
+          "points": 2,
+          "reason": "Franchise dealer, but it hides the price"
+        }
+      ],
+      "changed": false,
+      "confidence": {
+        "grade": "C",
+        "means": "a direct listing, history not fully checked"
+      },
+      "conflicts": [],
+      "dealer": {
+        "id": "millbrook-ostrander",
+        "miles": 31,
+        "minutes": 40,
+        "name": "Millbrook Ostrander",
+        "phone": "(202) 555-0127",
+        "phone_source": "https://millbrook-ostrander.example/contact",
+        "phone_url": "tel:+12025550127"
+      },
+      "decisions": [],
+      "facts": [
+        {
+          "key": "asking",
+          "label": "Asking price",
+          "missing": true,
+          "text": "No price listed"
+        },
+        {
+          "key": "estimated",
+          "label": "Estimated with fees",
+          "missing": true,
+          "text": "Not checked"
+        },
+        {
+          "key": "written",
+          "label": "Written price with fees",
+          "missing": true,
+          "text": "Not quoted yet"
+        },
+        {
+          "key": "score",
+          "label": "Score",
+          "missing": false,
+          "note": null,
+          "text": "51 of 53"
+        },
+        {
+          "key": "must_haves",
+          "label": "Must-haves",
+          "missing": false,
+          "note": null,
+          "text": "All 3 must-haves",
+          "tone": "pass"
+        },
+        {
+          "key": "powertrain",
+          "label": "Powertrain",
+          "missing": false,
+          "text": "Hybrid"
+        },
+        {
+          "key": "mileage",
+          "label": "Mileage",
+          "missing": false,
+          "text": "52,600"
+        },
+        {
+          "key": "owners",
+          "label": "Owners",
+          "missing": false,
+          "text": "1"
+        },
+        {
+          "key": "service",
+          "label": "Service records",
+          "missing": true,
+          "note": null,
+          "text": "Not checked"
+        },
+        {
+          "key": "history",
+          "label": "Title and accidents",
+          "missing": false,
+          "text": "Clean title, no accidents reported"
+        },
+        {
+          "key": "condition",
+          "label": "Condition",
+          "missing": true,
+          "note": null,
+          "text": "Not checked"
+        },
+        {
+          "key": "concern",
+          "label": "Main concern",
+          "missing": false,
+          "text": "No price published"
+        },
+        {
+          "key": "listed",
+          "label": "Listed for",
+          "missing": false,
+          "text": "At least 64 days"
+        },
+        {
+          "at": "2026-12-23T10:00:00+00:00",
+          "key": "seen",
+          "label": "Last seen listed",
+          "missing": false,
+          "note": "Recheck due",
+          "text": "2 days ago"
+        },
+        {
+          "key": "drive",
+          "label": "Drive",
+          "missing": false,
+          "note": "Millbrook Ostrander, 31 miles",
+          "text": "40 min"
+        },
+        {
+          "key": "stage",
+          "label": "Stage",
+          "missing": false,
+          "note": "Next: deeper checks",
+          "text": "Found, waiting for deeper checks"
+        }
+      ],
+      "gone": false,
+      "group": "found",
+      "history_url": "https://history-reports.example/DEMXCARZN00000005",
+      "key_concern": "No price published",
+      "listing_age": {
+        "at_least": true,
+        "band": "extended exposure",
+        "days": 64,
+        "since": "2026-10-22T17:00:00+00:00",
+        "source": "our first sighting"
+      },
+      "listing_url": "https://millbrook-ostrander.example/used/5",
+      "make_model": "Ostrander Heron",
+      "mileage": 52600,
+      "must_have_line": {
+        "text": "All 3 must-haves",
+        "tone": "pass"
+      },
+      "must_haves": [
+        {
+          "bad": "Fails: all-wheel drive",
+          "evidence": [
+            "demo-5-listing"
+          ],
+          "field": "drivetrain",
+          "label": "All-wheel drive",
+          "own": true,
+          "result": "pass",
+          "since": "deeper-checks",
+          "sourced": true,
+          "value": "AWD"
+        },
+        {
+          "bad": "Fails: reverse camera",
+          "evidence": [
+            "demo-5-listing"
+          ],
+          "field": "reverse_camera",
+          "label": "Reverse camera",
+          "own": true,
+          "result": "pass",
+          "since": "deeper-checks",
+          "sourced": true,
+          "value": "Yes"
+        },
+        {
+          "bad": "Fails: heated seats",
+          "evidence": [
+            "demo-5-listing"
+          ],
+          "field": "heated_seats",
+          "label": "Heated seats",
+          "own": true,
+          "result": "pass",
+          "since": "deeper-checks",
+          "sourced": true,
+          "value": "Yes"
+        },
+        {
+          "bad": "Title is not clean",
+          "evidence": [
+            "demo-5-history"
+          ],
+          "field": "title_status",
+          "label": "Clean title",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "clean"
+        },
+        {
+          "bad": "Structural damage",
+          "evidence": [
+            "demo-5-history"
+          ],
+          "field": "structural_damage",
+          "label": "No structural damage",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "No"
+        },
+        {
+          "bad": "Flood damage",
+          "evidence": [
+            "demo-5-history"
+          ],
+          "field": "flood",
+          "label": "No flood damage",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "No"
+        },
+        {
+          "bad": "Mileage records conflict",
+          "evidence": [
+            "demo-5-history"
+          ],
+          "field": "odometer_conflict",
+          "label": "Mileage adds up",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "No"
+        },
+        {
+          "bad": "Theft record",
+          "evidence": [],
+          "field": "theft_record",
+          "label": "No theft record",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "A document shows another VIN",
+          "evidence": [],
+          "field": "vin_matches",
+          "label": "VIN matches on every document",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "",
+          "evidence": [],
+          "field": "history_reviewed",
+          "label": "Full history report read",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "Dealer refuses an inspection",
+          "evidence": [],
+          "field": "inspection_allowed",
+          "label": "Independent inspection allowed",
+          "own": false,
+          "result": "unknown",
+          "since": "visit",
+          "sourced": false,
+          "value": null
+        }
+      ],
+      "name": "2022 Ostrander Heron Hybrid",
+      "notes": [],
+      "open_facts": [
+        "Price: no price listed",
+        "No theft record: not checked",
+        "VIN matches on every document: not checked",
+        "Full history report read: not checked",
+        "Independent inspection allowed: not checked",
+        "Service records: not checked",
+        "Condition: not checked"
+      ],
+      "owners": 1,
+      "powertrain": "Hybrid",
+      "price_evidence": [],
+      "prices": {
+        "asking": {
+          "at": null,
+          "value": null
+        },
+        "changes": [],
+        "estimated": {
+          "at": null,
+          "basis": null,
+          "value": null
+        },
+        "evidence": [],
+        "written": {
+          "at": null,
+          "value": null
+        }
+      },
+      "questions": [
+        "What is the asking price, before and after fees?",
+        "Why has it been listed for more than two months?",
+        "Is it on the lot today?"
+      ],
+      "score": {
+        "checkable": 53,
+        "coverage": 53,
+        "earned": 51,
+        "max": 98
+      },
+      "score_problem": null,
+      "seen": {
+        "ago": "2 days ago",
+        "at": "2026-12-23T10:00:00+00:00",
+        "due": true,
+        "limit": 48
+      },
+      "sources": [
+        {
+          "checked_ago": "2 days ago",
+          "checked_at": "2026-12-23T10:00:00+00:00",
+          "claim": "Mileage and equipment; no price is shown",
+          "file": false,
+          "id": "demo-5-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://millbrook-ostrander.example/used/5"
+        },
+        {
+          "checked_ago": "2 days ago",
+          "checked_at": "2026-12-23T09:00:00+00:00",
+          "claim": "Clean title, one owner, no accidents reported",
+          "file": false,
+          "id": "demo-5-history",
+          "label": "Verified",
+          "name": "History report",
+          "url": "https://history-reports.example/DEMXCARZN00000005"
+        }
+      ],
+      "step": {
+        "key": "deeper-checks",
+        "label": "Deeper checks",
+        "next": "The next step is reading its full history and service records.",
+        "question": "Approve deeper checks on this car?"
+      },
+      "stock_number": "MO-1066",
+      "summary": "Looks strong on paper, but the dealer lists no price and nobody has confirmed it for two days.",
+      "tags": [
+        {
+          "text": "Recheck due",
+          "tone": "warn"
+        }
+      ],
+      "trim": "Select",
+      "vin": "DEMXCARZN00000005"
+    },
+    {
+      "answer": null,
+      "blocks": [
+        "It was rejected: structural damage reported in August 2024.",
+        "It fails a check made on every car: structural damage."
+      ],
+      "can_approve": false,
+      "categories": [
+        {
+          "evidence": [
+            "demo-7-history"
+          ],
+          "key": "history",
+          "label": "Title and accidents",
+          "max": 18,
+          "points": 0,
+          "reason": "Structural damage reported, August 2024"
+        },
+        {
+          "evidence": [],
+          "key": "service",
+          "label": "Service records",
+          "max": 22,
+          "points": null,
+          "reason": null
+        },
+        {
+          "evidence": [
+            "demo-7-listing"
+          ],
+          "key": "price",
+          "label": "Price",
+          "max": 15,
+          "points": 15,
+          "reason": "$20,900 is under your $24,000 target"
+        },
+        {
+          "evidence": [
+            "demo-7-listing"
+          ],
+          "key": "mileage",
+          "label": "Mileage and age",
+          "max": 10,
+          "points": 10,
+          "reason": "Under 60,000 miles"
+        },
+        {
+          "evidence": [
+            "demo-7-listing"
+          ],
+          "key": "powertrain",
+          "label": "Powertrain",
+          "max": 10,
+          "points": 10,
+          "reason": "Hybrid, your preference"
+        },
+        {
+          "evidence": [
+            "demo-7-history"
+          ],
+          "key": "ownership",
+          "label": "Ownership",
+          "max": 5,
+          "points": 5,
+          "reason": "One owner"
+        },
+        {
+          "evidence": [],
+          "key": "condition",
+          "label": "Condition",
+          "max": 10,
+          "points": null,
+          "reason": null
+        },
+        {
+          "evidence": [],
+          "key": "fit",
+          "label": "Fits your use",
+          "max": 7,
+          "points": null,
+          "reason": null
+        },
+        {
+          "evidence": [
+            "demo-7-listing"
+          ],
+          "key": "dealer",
+          "label": "Dealer",
+          "max": 3,
+          "points": 3,
+          "reason": "Franchise dealer, 18 minutes away"
+        }
+      ],
+      "changed": false,
+      "confidence": {
+        "grade": "B",
+        "means": "full history checked, inspection still to come"
+      },
+      "conflicts": [],
+      "dealer": {
+        "id": "larkfield-harbor-falls",
+        "miles": 12,
+        "minutes": 18,
+        "name": "Larkfield of Harbor Falls",
+        "phone": "(202) 555-0111",
+        "phone_source": "https://larkfield-harbor-falls.example/contact",
+        "phone_url": "tel:+12025550111"
+      },
+      "decisions": [],
+      "facts": [
+        {
+          "at": "2026-12-24T15:00:00+00:00",
+          "key": "asking",
+          "label": "Asking price",
+          "missing": false,
+          "note": null,
+          "text": "$20,900"
+        },
+        {
+          "key": "estimated",
+          "label": "Estimated with fees",
+          "missing": true,
+          "text": "Not checked"
+        },
+        {
+          "key": "written",
+          "label": "Written price with fees",
+          "missing": true,
+          "text": "Not quoted yet"
+        },
+        {
+          "key": "score",
+          "label": "Score",
+          "missing": false,
+          "note": null,
+          "text": "43 of 61"
+        },
+        {
+          "key": "must_haves",
+          "label": "Must-haves",
+          "missing": false,
+          "note": null,
+          "text": "Structural damage",
+          "tone": "fail"
+        },
+        {
+          "key": "powertrain",
+          "label": "Powertrain",
+          "missing": false,
+          "text": "Hybrid"
+        },
+        {
+          "key": "mileage",
+          "label": "Mileage",
+          "missing": false,
+          "text": "58,800"
+        },
+        {
+          "key": "owners",
+          "label": "Owners",
+          "missing": false,
+          "text": "1"
+        },
+        {
+          "key": "service",
+          "label": "Service records",
+          "missing": true,
+          "note": null,
+          "text": "Not checked"
+        },
+        {
+          "key": "history",
+          "label": "Title and accidents",
+          "missing": false,
+          "text": "Structural damage reported, August 2024"
+        },
+        {
+          "key": "condition",
+          "label": "Condition",
+          "missing": true,
+          "note": null,
+          "text": "Not checked"
+        },
+        {
+          "key": "concern",
+          "label": "Main concern",
+          "missing": false,
+          "text": "The listing does not mention the August 2024 damage"
+        },
+        {
+          "key": "listed",
+          "label": "Listed for",
+          "missing": false,
+          "text": "30 days"
+        },
+        {
+          "at": "2026-12-24T15:00:00+00:00",
+          "key": "seen",
+          "label": "Last seen listed",
+          "missing": false,
+          "note": null,
+          "text": "26 hours ago"
+        },
+        {
+          "key": "drive",
+          "label": "Drive",
+          "missing": false,
+          "note": "Larkfield of Harbor Falls, 12 miles",
+          "text": "18 min"
+        },
+        {
+          "key": "stage",
+          "label": "Stage",
+          "missing": false,
+          "note": null,
+          "text": "Set aside"
+        }
+      ],
+      "gone": false,
+      "group": "aside",
+      "history_url": "https://history-reports.example/DEMXCARZN00000007",
+      "key_concern": "The listing does not mention the August 2024 damage",
+      "listing_age": {
+        "at_least": false,
+        "band": "established",
+        "days": 30,
+        "since": "2026-11-25T17:00:00+00:00",
+        "source": "the dealer's own date"
+      },
+      "listing_url": "https://larkfield-harbor-falls.example/used/7",
+      "make_model": "Larkfield Ridge",
+      "mileage": 58800,
+      "must_have_line": {
+        "text": "Structural damage",
+        "tone": "fail"
+      },
+      "must_haves": [
+        {
+          "bad": "Fails: all-wheel drive",
+          "evidence": [
+            "demo-7-listing"
+          ],
+          "field": "drivetrain",
+          "label": "All-wheel drive",
+          "own": true,
+          "result": "pass",
+          "since": "deeper-checks",
+          "sourced": true,
+          "value": "AWD"
+        },
+        {
+          "bad": "Fails: reverse camera",
+          "evidence": [
+            "demo-7-listing"
+          ],
+          "field": "reverse_camera",
+          "label": "Reverse camera",
+          "own": true,
+          "result": "pass",
+          "since": "deeper-checks",
+          "sourced": true,
+          "value": "Yes"
+        },
+        {
+          "bad": "Fails: heated seats",
+          "evidence": [
+            "demo-7-listing"
+          ],
+          "field": "heated_seats",
+          "label": "Heated seats",
+          "own": true,
+          "result": "pass",
+          "since": "deeper-checks",
+          "sourced": true,
+          "value": "Yes"
+        },
+        {
+          "bad": "Title is not clean",
+          "evidence": [
+            "demo-7-history"
+          ],
+          "field": "title_status",
+          "label": "Clean title",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "clean"
+        },
+        {
+          "bad": "Structural damage",
+          "evidence": [
+            "demo-7-history"
+          ],
+          "field": "structural_damage",
+          "label": "No structural damage",
+          "own": false,
+          "result": "fail",
+          "since": "documents",
+          "sourced": true,
+          "value": "Yes"
+        },
+        {
+          "bad": "Flood damage",
+          "evidence": [
+            "demo-7-history"
+          ],
+          "field": "flood",
+          "label": "No flood damage",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "No"
+        },
+        {
+          "bad": "Mileage records conflict",
+          "evidence": [
+            "demo-7-history"
+          ],
+          "field": "odometer_conflict",
+          "label": "Mileage adds up",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "No"
+        },
+        {
+          "bad": "Theft record",
+          "evidence": [],
+          "field": "theft_record",
+          "label": "No theft record",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "A document shows another VIN",
+          "evidence": [
+            "demo-7-history"
+          ],
+          "field": "vin_matches",
+          "label": "VIN matches on every document",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "Yes"
+        },
+        {
+          "bad": "",
+          "evidence": [
+            "demo-7-history"
+          ],
+          "field": "history_reviewed",
+          "label": "Full history report read",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "Yes"
+        },
+        {
+          "bad": "Dealer refuses an inspection",
+          "evidence": [],
+          "field": "inspection_allowed",
+          "label": "Independent inspection allowed",
+          "own": false,
+          "result": "unknown",
+          "since": "visit",
+          "sourced": false,
+          "value": null
+        }
+      ],
+      "name": "2020 Larkfield Ridge Hybrid",
+      "notes": [],
+      "open_facts": [
+        "No theft record: not checked",
+        "Independent inspection allowed: not checked",
+        "Service records: not checked",
+        "Condition: not checked",
+        "Fits your use: not checked"
+      ],
+      "owners": 1,
+      "powertrain": "Hybrid",
+      "price_evidence": [],
+      "prices": {
+        "asking": {
+          "at": "2026-12-24T15:00:00+00:00",
+          "value": 20900
+        },
+        "changes": [],
+        "estimated": {
+          "at": null,
+          "basis": null,
+          "value": null
+        },
+        "evidence": [
+          "demo-7-listing"
+        ],
+        "written": {
+          "at": null,
+          "value": null
+        }
+      },
+      "questions": [
+        "Why does the listing not mention the August 2024 damage?",
+        "Which shop repaired the structure, and is there an invoice?",
+        "Was the frame measured after the repair?"
+      ],
+      "score": {
+        "checkable": 61,
+        "coverage": 61,
+        "earned": 43,
+        "max": 82
+      },
+      "score_problem": null,
+      "seen": {
+        "ago": "26 hours ago",
+        "at": "2026-12-24T15:00:00+00:00",
+        "due": false,
+        "limit": 48
+      },
+      "sources": [
+        {
+          "checked_ago": "26 hours ago",
+          "checked_at": "2026-12-24T15:00:00+00:00",
+          "claim": "Price, mileage and equipment as listed",
+          "file": false,
+          "id": "demo-7-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://larkfield-harbor-falls.example/used/7"
+        },
+        {
+          "checked_ago": "27 hours ago",
+          "checked_at": "2026-12-24T14:00:00+00:00",
+          "claim": "Structural damage reported in August 2024; one owner",
+          "file": false,
+          "id": "demo-7-history",
+          "label": "Verified",
+          "name": "History report",
+          "url": "https://history-reports.example/DEMXCARZN00000007"
+        }
+      ],
+      "step": {
+        "key": "deeper-checks",
+        "label": "Deeper checks",
+        "next": "The next step is reading its full history and service records.",
+        "question": "Approve deeper checks on this car?"
+      },
+      "stock_number": "HF-2051",
+      "summary": "Rejected. The history report shows structural damage from August 2024, and the listing leaves it out.",
+      "tags": [
+        {
+          "text": "Rejected",
+          "tone": "quiet"
+        }
+      ],
+      "trim": "Touring",
+      "vin": "DEMXCARZN00000007"
+    },
+    {
+      "answer": null,
+      "blocks": [
+        "Not confirmed yet: Heated seats."
+      ],
+      "can_approve": false,
+      "categories": [
+        {
+          "evidence": [],
+          "key": "history",
+          "label": "Title and accidents",
+          "max": 18,
+          "points": null,
+          "reason": null
+        },
+        {
+          "evidence": [],
+          "key": "service",
+          "label": "Service records",
+          "max": 22,
+          "points": null,
+          "reason": null
+        },
+        {
+          "evidence": [
+            "demo-4-listing"
+          ],
+          "key": "price",
+          "label": "Price",
+          "max": 15,
+          "points": 15,
+          "reason": "$19,995 is under your $24,000 target"
+        },
+        {
+          "evidence": [
+            "demo-4-listing"
+          ],
+          "key": "mileage",
+          "label": "Mileage and age",
+          "max": 10,
+          "points": 7,
+          "reason": "80,000 to 100,000 miles"
+        },
+        {
+          "evidence": [
+            "demo-4-listing"
+          ],
+          "key": "powertrain",
+          "label": "Powertrain",
+          "max": 10,
+          "points": 10,
+          "reason": "Hybrid, your preference"
+        },
+        {
+          "evidence": [],
+          "key": "ownership",
+          "label": "Ownership",
+          "max": 5,
+          "points": null,
+          "reason": null
+        },
+        {
+          "evidence": [],
+          "key": "condition",
+          "label": "Condition",
+          "max": 10,
+          "points": null,
+          "reason": null
+        },
+        {
+          "evidence": [],
+          "key": "fit",
+          "label": "Fits your use",
+          "max": 7,
+          "points": null,
+          "reason": null
+        },
+        {
+          "evidence": [
+            "demo-4-listing"
+          ],
+          "key": "dealer",
+          "label": "Dealer",
+          "max": 3,
+          "points": 1,
+          "reason": "Independent dealer, 55 minutes away"
+        }
+      ],
+      "changed": true,
+      "confidence": {
+        "grade": "C",
+        "means": "a direct listing, history not fully checked"
+      },
+      "conflicts": [],
+      "dealer": {
+        "id": "quarry-road-motors",
+        "miles": 44,
+        "minutes": 55,
+        "name": "Quarry Road Motors",
+        "phone": "(202) 555-0142",
+        "phone_source": "https://quarry-road-motors.example/contact",
+        "phone_url": "tel:+12025550142"
+      },
+      "decisions": [],
+      "facts": [
+        {
+          "at": "2026-12-24T21:00:00+00:00",
+          "key": "asking",
+          "label": "Asking price",
+          "missing": false,
+          "note": null,
+          "text": "$19,995"
+        },
+        {
+          "key": "estimated",
+          "label": "Estimated with fees",
+          "missing": true,
+          "text": "Not checked"
+        },
+        {
+          "key": "written",
+          "label": "Written price with fees",
+          "missing": true,
+          "text": "Not quoted yet"
+        },
+        {
+          "key": "score",
+          "label": "Score",
+          "missing": false,
+          "note": null,
+          "text": "33 of 38"
+        },
+        {
+          "key": "must_haves",
+          "label": "Must-haves",
+          "missing": false,
+          "note": null,
+          "text": "Heated seats not confirmed",
+          "tone": "open"
+        },
+        {
+          "key": "powertrain",
+          "label": "Powertrain",
+          "missing": false,
+          "text": "Hybrid"
+        },
+        {
+          "key": "mileage",
+          "label": "Mileage",
+          "missing": false,
+          "text": "94,100"
+        },
+        {
+          "key": "owners",
+          "label": "Owners",
+          "missing": true,
+          "text": "Not checked"
+        },
+        {
+          "key": "service",
+          "label": "Service records",
+          "missing": true,
+          "note": null,
+          "text": "Not checked"
+        },
+        {
+          "key": "history",
+          "label": "Title and accidents",
+          "missing": true,
+          "note": null,
+          "text": "Not checked"
+        },
+        {
+          "key": "condition",
+          "label": "Condition",
+          "missing": true,
+          "note": null,
+          "text": "Not checked"
+        },
+        {
+          "key": "concern",
+          "label": "Main concern",
+          "missing": false,
+          "text": "History report not offered online"
+        },
+        {
+          "key": "listed",
+          "label": "Listed for",
+          "missing": false,
+          "text": "2 days"
+        },
+        {
+          "at": "2026-12-24T21:00:00+00:00",
+          "key": "seen",
+          "label": "Last seen listed",
+          "missing": false,
+          "note": null,
+          "text": "20 hours ago"
+        },
+        {
+          "key": "drive",
+          "label": "Drive",
+          "missing": false,
+          "note": "Quarry Road Motors, 44 miles",
+          "text": "55 min"
+        },
+        {
+          "key": "stage",
+          "label": "Stage",
+          "missing": false,
+          "note": "Next: deeper checks",
+          "text": "Found, waiting for deeper checks"
+        }
+      ],
+      "gone": false,
+      "group": "found",
+      "history_url": null,
+      "key_concern": "History report not offered online",
+      "listing_age": {
+        "at_least": false,
+        "band": "fresh",
+        "days": 2,
+        "since": "2026-12-23T15:00:00+00:00",
+        "source": "the dealer's own date"
+      },
+      "listing_url": "https://quarry-road-motors.example/used/4",
+      "make_model": "Larkfield Vale",
+      "mileage": 94100,
+      "must_have_line": {
+        "text": "Heated seats not confirmed",
+        "tone": "open"
+      },
+      "must_haves": [
+        {
+          "bad": "Fails: all-wheel drive",
+          "evidence": [
+            "demo-4-listing"
+          ],
+          "field": "drivetrain",
+          "label": "All-wheel drive",
+          "own": true,
+          "result": "pass",
+          "since": "deeper-checks",
+          "sourced": true,
+          "value": "AWD"
+        },
+        {
+          "bad": "Fails: reverse camera",
+          "evidence": [
+            "demo-4-listing"
+          ],
+          "field": "reverse_camera",
+          "label": "Reverse camera",
+          "own": true,
+          "result": "pass",
+          "since": "deeper-checks",
+          "sourced": true,
+          "value": "Yes"
+        },
+        {
+          "bad": "Fails: heated seats",
+          "evidence": [],
+          "field": "heated_seats",
+          "label": "Heated seats",
+          "own": true,
+          "result": "unknown",
+          "since": "deeper-checks",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "Title is not clean",
+          "evidence": [],
+          "field": "title_status",
+          "label": "Clean title",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "Structural damage",
+          "evidence": [],
+          "field": "structural_damage",
+          "label": "No structural damage",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "Flood damage",
+          "evidence": [],
+          "field": "flood",
+          "label": "No flood damage",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "Mileage records conflict",
+          "evidence": [],
+          "field": "odometer_conflict",
+          "label": "Mileage adds up",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "Theft record",
+          "evidence": [],
+          "field": "theft_record",
+          "label": "No theft record",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "A document shows another VIN",
+          "evidence": [],
+          "field": "vin_matches",
+          "label": "VIN matches on every document",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "",
+          "evidence": [],
+          "field": "history_reviewed",
+          "label": "Full history report read",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "Dealer refuses an inspection",
+          "evidence": [],
+          "field": "inspection_allowed",
+          "label": "Independent inspection allowed",
+          "own": false,
+          "result": "unknown",
+          "since": "visit",
+          "sourced": false,
+          "value": null
+        }
+      ],
+      "name": "2019 Larkfield Vale Hybrid",
+      "notes": [],
+      "open_facts": [
+        "Heated seats: not checked",
+        "Clean title: not checked",
+        "No structural damage: not checked",
+        "No flood damage: not checked",
+        "Mileage adds up: not checked",
+        "No theft record: not checked",
+        "VIN matches on every document: not checked",
+        "Full history report read: not checked",
+        "Independent inspection allowed: not checked",
+        "Number of owners: not checked",
+        "Title and accidents: not checked",
+        "Service records: not checked",
+        "Condition: not checked",
+        "Fits your use: not checked"
+      ],
+      "owners": null,
+      "powertrain": "Hybrid",
+      "price_evidence": [],
+      "prices": {
+        "asking": {
+          "at": "2026-12-24T21:00:00+00:00",
+          "value": 19995
+        },
+        "changes": [],
+        "estimated": {
+          "at": null,
+          "basis": null,
+          "value": null
+        },
+        "evidence": [
+          "demo-4-listing"
+        ],
+        "written": {
+          "at": null,
+          "value": null
+        }
+      },
+      "questions": [
+        "Will you send the full history report?",
+        "Does it have heated seats? A photo of the switches is enough.",
+        "How many owners has it had, and why was it traded in?"
+      ],
+      "score": {
+        "checkable": 38,
+        "coverage": 38,
+        "earned": 33,
+        "max": 95
+      },
+      "score_problem": null,
+      "seen": {
+        "ago": "20 hours ago",
+        "at": "2026-12-24T21:00:00+00:00",
+        "due": false,
+        "limit": 48
+      },
+      "sources": [
+        {
+          "checked_ago": "20 hours ago",
+          "checked_at": "2026-12-24T21:00:00+00:00",
+          "claim": "Price, mileage, all-wheel drive and camera; heated seats not mentioned",
+          "file": false,
+          "id": "demo-4-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://quarry-road-motors.example/used/4"
+        }
+      ],
+      "step": {
+        "key": "deeper-checks",
+        "label": "Deeper checks",
+        "next": "The next step is reading its full history and service records.",
+        "question": "Approve deeper checks on this car?"
+      },
+      "stock_number": null,
+      "summary": "An inexpensive hybrid with most facts still missing. It waits until heated seats are confirmed.",
+      "tags": [],
+      "trim": "Comfort",
+      "vin": "DEMXCARZN00000004"
+    },
+    {
+      "answer": null,
+      "blocks": [
+        "Sources disagree about: All-wheel drive. Settle that first."
+      ],
+      "can_approve": false,
+      "categories": [
+        {
+          "evidence": [
+            "demo-3-history"
+          ],
+          "key": "history",
+          "label": "Title and accidents",
+          "max": 18,
+          "points": 18,
+          "reason": "Clean title, no accidents reported"
+        },
+        {
+          "evidence": [],
+          "key": "service",
+          "label": "Service records",
+          "max": 22,
+          "points": null,
+          "reason": null
+        },
+        {
+          "evidence": [
+            "demo-3-listing"
+          ],
+          "key": "price",
+          "label": "Price",
+          "max": 15,
+          "points": 6,
+          "reason": "$25,800 is above your $24,000 target"
+        },
+        {
+          "evidence": [
+            "demo-3-listing"
+          ],
+          "key": "mileage",
+          "label": "Mileage and age",
+          "max": 10,
+          "points": 10,
+          "reason": "Under 60,000 miles"
+        },
+        {
+          "evidence": [
+            "demo-3-listing"
+          ],
+          "key": "powertrain",
+          "label": "Powertrain",
+          "max": 10,
+          "points": 5,
+          "reason": "Gas, not your preferred hybrid"
+        },
+        {
+          "evidence": [
+            "demo-3-history"
+          ],
+          "key": "ownership",
+          "label": "Ownership",
+          "max": 5,
+          "points": 5,
+          "reason": "One owner"
+        },
+        {
+          "evidence": [],
+          "key": "condition",
+          "label": "Condition",
+          "max": 10,
+          "points": null,
+          "reason": null
+        },
+        {
+          "evidence": [
+            "demo-3-sticker"
+          ],
+          "key": "fit",
+          "label": "Fits your use",
+          "max": 7,
+          "points": 6,
+          "reason": "Fits two child seats; small cargo area"
+        },
+        {
+          "evidence": [
+            "demo-3-listing"
+          ],
+          "key": "dealer",
+          "label": "Dealer",
+          "max": 3,
+          "points": 3,
+          "reason": "Franchise dealer with clear pricing, 58 minutes away"
+        }
+      ],
+      "changed": true,
+      "confidence": {
+        "grade": "D",
+        "means": "too little evidence, or sources disagree"
+      },
+      "conflicts": [
+        {
+          "field": "drivetrain",
+          "label": "All-wheel drive",
+          "options": [
+            {
+              "source": "Dealer listing",
+              "text": "AWD",
+              "url": "https://larkfield-stony-point.example/used/3",
+              "value": "AWD"
+            },
+            {
+              "source": "Window sticker",
+              "text": "FWD",
+              "url": "https://window-stickers.example/DEMXCARZN00000003",
+              "value": "FWD"
+            }
+          ],
+          "waiting": false
+        }
+      ],
+      "dealer": {
+        "id": "larkfield-stony-point",
+        "miles": 52,
+        "minutes": 58,
+        "name": "Larkfield of Stony Point",
+        "phone": "(202) 555-0163",
+        "phone_source": "https://larkfield-stony-point.example/contact",
+        "phone_url": "tel:+12025550163"
+      },
+      "decisions": [],
+      "facts": [
+        {
+          "at": "2026-12-25T08:00:00+00:00",
+          "key": "asking",
+          "label": "Asking price",
+          "missing": false,
+          "note": null,
+          "text": "$25,800"
+        },
+        {
+          "key": "estimated",
+          "label": "Estimated with fees",
+          "missing": true,
+          "text": "Not checked"
+        },
+        {
+          "key": "written",
+          "label": "Written price with fees",
+          "missing": true,
+          "text": "Not quoted yet"
+        },
+        {
+          "key": "score",
+          "label": "Score",
+          "missing": false,
+          "note": null,
+          "text": "53 of 68"
+        },
+        {
+          "key": "must_haves",
+          "label": "Must-haves",
+          "missing": false,
+          "note": null,
+          "text": "All-wheel drive not confirmed",
+          "tone": "open"
+        },
+        {
+          "key": "powertrain",
+          "label": "Powertrain",
+          "missing": false,
+          "text": "Gas"
+        },
+        {
+          "key": "mileage",
+          "label": "Mileage",
+          "missing": false,
+          "text": "39,900"
+        },
+        {
+          "key": "owners",
+          "label": "Owners",
+          "missing": false,
+          "text": "1"
+        },
+        {
+          "key": "service",
+          "label": "Service records",
+          "missing": true,
+          "note": null,
+          "text": "Not checked"
+        },
+        {
+          "key": "history",
+          "label": "Title and accidents",
+          "missing": false,
+          "text": "Clean title, no accidents reported"
+        },
+        {
+          "key": "condition",
+          "label": "Condition",
+          "missing": true,
+          "note": null,
+          "text": "Not checked"
+        },
+        {
+          "key": "concern",
+          "label": "Main concern",
+          "missing": false,
+          "text": "Listing says AWD, window sticker says FWD"
+        },
+        {
+          "key": "listed",
+          "label": "Listed for",
+          "missing": false,
+          "text": "8 days"
+        },
+        {
+          "at": "2026-12-25T08:00:00+00:00",
+          "key": "seen",
+          "label": "Last seen listed",
+          "missing": false,
+          "note": null,
+          "text": "9 hours ago"
+        },
+        {
+          "key": "drive",
+          "label": "Drive",
+          "missing": false,
+          "note": "Larkfield of Stony Point, 52 miles",
+          "text": "58 min"
+        },
+        {
+          "key": "stage",
+          "label": "Stage",
+          "missing": false,
+          "note": "Next: deeper checks",
+          "text": "Found, waiting for deeper checks"
+        }
+      ],
+      "gone": false,
+      "group": "found",
+      "history_url": "https://history-reports.example/DEMXCARZN00000003",
+      "key_concern": "Listing says AWD, window sticker says FWD",
+      "listing_age": {
+        "at_least": false,
+        "band": "fresh",
+        "days": 8,
+        "since": "2026-12-17T17:00:00+00:00",
+        "source": "the dealer's own date"
+      },
+      "listing_url": "https://larkfield-stony-point.example/used/3",
+      "make_model": "Larkfield Ridge",
+      "mileage": 39900,
+      "must_have_line": {
+        "text": "All-wheel drive not confirmed",
+        "tone": "open"
+      },
+      "must_haves": [
+        {
+          "bad": "Fails: all-wheel drive",
+          "evidence": [
+            "demo-3-listing",
+            "demo-3-sticker"
+          ],
+          "field": "drivetrain",
+          "label": "All-wheel drive",
+          "own": true,
+          "result": "disputed",
+          "since": "deeper-checks",
+          "sourced": true,
+          "value": "AWD"
+        },
+        {
+          "bad": "Fails: reverse camera",
+          "evidence": [
+            "demo-3-listing",
+            "demo-3-sticker"
+          ],
+          "field": "reverse_camera",
+          "label": "Reverse camera",
+          "own": true,
+          "result": "pass",
+          "since": "deeper-checks",
+          "sourced": true,
+          "value": "Yes"
+        },
+        {
+          "bad": "Fails: heated seats",
+          "evidence": [
+            "demo-3-listing",
+            "demo-3-sticker"
+          ],
+          "field": "heated_seats",
+          "label": "Heated seats",
+          "own": true,
+          "result": "pass",
+          "since": "deeper-checks",
+          "sourced": true,
+          "value": "Yes"
+        },
+        {
+          "bad": "Title is not clean",
+          "evidence": [
+            "demo-3-history"
+          ],
+          "field": "title_status",
+          "label": "Clean title",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "clean"
+        },
+        {
+          "bad": "Structural damage",
+          "evidence": [
+            "demo-3-history"
+          ],
+          "field": "structural_damage",
+          "label": "No structural damage",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "No"
+        },
+        {
+          "bad": "Flood damage",
+          "evidence": [
+            "demo-3-history"
+          ],
+          "field": "flood",
+          "label": "No flood damage",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "No"
+        },
+        {
+          "bad": "Mileage records conflict",
+          "evidence": [
+            "demo-3-history"
+          ],
+          "field": "odometer_conflict",
+          "label": "Mileage adds up",
+          "own": false,
+          "result": "pass",
+          "since": "documents",
+          "sourced": true,
+          "value": "No"
+        },
+        {
+          "bad": "Theft record",
+          "evidence": [],
+          "field": "theft_record",
+          "label": "No theft record",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "A document shows another VIN",
+          "evidence": [],
+          "field": "vin_matches",
+          "label": "VIN matches on every document",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "",
+          "evidence": [],
+          "field": "history_reviewed",
+          "label": "Full history report read",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "Dealer refuses an inspection",
+          "evidence": [],
+          "field": "inspection_allowed",
+          "label": "Independent inspection allowed",
+          "own": false,
+          "result": "unknown",
+          "since": "visit",
+          "sourced": false,
+          "value": null
+        }
+      ],
+      "name": "2022 Larkfield Ridge",
+      "notes": [],
+      "open_facts": [
+        "All-wheel drive: Dealer listing says AWD, Window sticker says FWD",
+        "No theft record: not checked",
+        "VIN matches on every document: not checked",
+        "Full history report read: not checked",
+        "Independent inspection allowed: not checked",
+        "Service records: not checked",
+        "Condition: not checked"
+      ],
+      "owners": 1,
+      "powertrain": "Gas",
+      "price_evidence": [],
+      "prices": {
+        "asking": {
+          "at": "2026-12-25T08:00:00+00:00",
+          "value": 25800
+        },
+        "changes": [],
+        "estimated": {
+          "at": null,
+          "basis": null,
+          "value": null
+        },
+        "evidence": [
+          "demo-3-listing"
+        ],
+        "written": {
+          "at": null,
+          "value": null
+        }
+      },
+      "questions": [
+        "Can you photograph the rear axle, or send the build sheet, to settle AWD or FWD?",
+        "Can you send the service records?",
+        "What fees are added to $25,800?"
+      ],
+      "score": {
+        "checkable": 68,
+        "coverage": 68,
+        "earned": 53,
+        "max": 85
+      },
+      "score_problem": null,
+      "seen": {
+        "ago": "9 hours ago",
+        "at": "2026-12-25T08:00:00+00:00",
+        "due": false,
+        "limit": 48
+      },
+      "sources": [
+        {
+          "checked_ago": "9 hours ago",
+          "checked_at": "2026-12-25T08:00:00+00:00",
+          "claim": "Price and mileage; says AWD",
+          "file": false,
+          "id": "demo-3-listing",
+          "label": "Conflicting",
+          "name": "Dealer listing",
+          "url": "https://larkfield-stony-point.example/used/3"
+        },
+        {
+          "checked_ago": "9 hours ago",
+          "checked_at": "2026-12-25T08:00:00+00:00",
+          "claim": "Factory equipment; says FWD",
+          "file": false,
+          "id": "demo-3-sticker",
+          "label": "Conflicting",
+          "name": "Window sticker",
+          "url": "https://window-stickers.example/DEMXCARZN00000003"
+        },
+        {
+          "checked_ago": "10 hours ago",
+          "checked_at": "2026-12-25T07:00:00+00:00",
+          "claim": "Clean title, one owner, no accidents reported",
+          "file": false,
+          "id": "demo-3-history",
+          "label": "Verified",
+          "name": "History report",
+          "url": "https://history-reports.example/DEMXCARZN00000003"
+        }
+      ],
+      "step": {
+        "key": "deeper-checks",
+        "label": "Deeper checks",
+        "next": "The next step is reading its full history and service records.",
+        "question": "Approve deeper checks on this car?"
+      },
+      "stock_number": "SP-3320",
+      "summary": "The newest car with the fewest miles, but two sources disagree on all-wheel drive, which is a must-have.",
+      "tags": [
+        {
+          "text": "Sources disagree",
+          "tone": "warn"
+        }
+      ],
+      "trim": "Base",
+      "vin": "DEMXCARZN00000003"
+    },
+    {
+      "answer": null,
+      "blocks": [
+        "Its listing is gone. It needs a recheck first."
+      ],
+      "can_approve": false,
+      "categories": [
+        {
+          "evidence": [],
+          "key": "history",
+          "label": "Title and accidents",
+          "max": 18,
+          "points": null,
+          "reason": null
+        },
+        {
+          "evidence": [],
+          "key": "service",
+          "label": "Service records",
+          "max": 22,
+          "points": null,
+          "reason": null
+        },
+        {
+          "evidence": [
+            "demo-6-listing"
+          ],
+          "key": "price",
+          "label": "Price",
+          "max": 15,
+          "points": 15,
+          "reason": "$21,900 is under your $24,000 target"
+        },
+        {
+          "evidence": [
+            "demo-6-listing"
+          ],
+          "key": "mileage",
+          "label": "Mileage and age",
+          "max": 10,
+          "points": 9,
+          "reason": "60,000 to 80,000 miles"
+        },
+        {
+          "evidence": [
+            "demo-6-listing"
+          ],
+          "key": "powertrain",
+          "label": "Powertrain",
+          "max": 10,
+          "points": 5,
+          "reason": "Gas, not your preferred hybrid"
+        },
+        {
+          "evidence": [
+            "demo-6-listing"
+          ],
+          "key": "ownership",
+          "label": "Ownership",
+          "max": 5,
+          "points": 5,
+          "reason": "One owner, from the listing"
+        },
+        {
+          "evidence": [],
+          "key": "condition",
+          "label": "Condition",
+          "max": 10,
+          "points": null,
+          "reason": null
+        },
+        {
+          "evidence": [],
+          "key": "fit",
+          "label": "Fits your use",
+          "max": 7,
+          "points": null,
+          "reason": null
+        },
+        {
+          "evidence": [
+            "demo-6-listing"
+          ],
+          "key": "dealer",
+          "label": "Dealer",
+          "max": 3,
+          "points": 2,
+          "reason": "Franchise dealer, 40 minutes away"
+        }
+      ],
+      "changed": true,
+      "confidence": {
+        "grade": "C",
+        "means": "a direct listing, history not fully checked"
+      },
+      "conflicts": [],
+      "dealer": {
+        "id": "millbrook-ostrander",
+        "miles": 31,
+        "minutes": 40,
+        "name": "Millbrook Ostrander",
+        "phone": "(202) 555-0127",
+        "phone_source": "https://millbrook-ostrander.example/contact",
+        "phone_url": "tel:+12025550127"
+      },
+      "decisions": [],
+      "facts": [
+        {
+          "at": "2026-12-22T14:00:00+00:00",
+          "key": "asking",
+          "label": "Asking price",
+          "missing": false,
+          "note": null,
+          "text": "$21,900"
+        },
+        {
+          "key": "estimated",
+          "label": "Estimated with fees",
+          "missing": true,
+          "text": "Not checked"
+        },
+        {
+          "key": "written",
+          "label": "Written price with fees",
+          "missing": true,
+          "text": "Not quoted yet"
+        },
+        {
+          "key": "score",
+          "label": "Score",
+          "missing": false,
+          "note": null,
+          "text": "36 of 43"
+        },
+        {
+          "key": "must_haves",
+          "label": "Must-haves",
+          "missing": false,
+          "note": null,
+          "text": "All 3 must-haves",
+          "tone": "pass"
+        },
+        {
+          "key": "powertrain",
+          "label": "Powertrain",
+          "missing": false,
+          "text": "Gas"
+        },
+        {
+          "key": "mileage",
+          "label": "Mileage",
+          "missing": false,
+          "text": "66,000"
+        },
+        {
+          "key": "owners",
+          "label": "Owners",
+          "missing": false,
+          "text": "1"
+        },
+        {
+          "key": "service",
+          "label": "Service records",
+          "missing": true,
+          "note": null,
+          "text": "Not checked"
+        },
+        {
+          "key": "history",
+          "label": "Title and accidents",
+          "missing": true,
+          "note": null,
+          "text": "Not checked"
+        },
+        {
+          "key": "condition",
+          "label": "Condition",
+          "missing": true,
+          "note": null,
+          "text": "Not checked"
+        },
+        {
+          "key": "concern",
+          "label": "Main concern",
+          "missing": false,
+          "text": "Listing removed three days ago"
+        },
+        {
+          "key": "listed",
+          "label": "Listed for",
+          "missing": false,
+          "text": "22 days"
+        },
+        {
+          "at": "2026-12-22T14:00:00+00:00",
+          "key": "seen",
+          "label": "Last seen listed",
+          "missing": false,
+          "note": "Listing gone. Not proof it sold",
+          "text": "3 days ago"
+        },
+        {
+          "key": "drive",
+          "label": "Drive",
+          "missing": false,
+          "note": "Millbrook Ostrander, 31 miles",
+          "text": "40 min"
+        },
+        {
+          "key": "stage",
+          "label": "Stage",
+          "missing": false,
+          "note": null,
+          "text": "Set aside"
+        }
+      ],
+      "gone": true,
+      "group": "aside",
+      "history_url": "https://history-reports.example/DEMXCARZN00000006",
+      "key_concern": "Listing removed three days ago",
+      "listing_age": {
+        "at_least": false,
+        "band": "established",
+        "days": 22,
+        "since": "2026-12-03T17:00:00+00:00",
+        "source": "the dealer's own date"
+      },
+      "listing_url": "https://millbrook-ostrander.example/used/6",
+      "make_model": "Ostrander Heron",
+      "mileage": 66000,
+      "must_have_line": {
+        "text": "All 3 must-haves",
+        "tone": "pass"
+      },
+      "must_haves": [
+        {
+          "bad": "Fails: all-wheel drive",
+          "evidence": [
+            "demo-6-listing"
+          ],
+          "field": "drivetrain",
+          "label": "All-wheel drive",
+          "own": true,
+          "result": "pass",
+          "since": "deeper-checks",
+          "sourced": true,
+          "value": "AWD"
+        },
+        {
+          "bad": "Fails: reverse camera",
+          "evidence": [
+            "demo-6-listing"
+          ],
+          "field": "reverse_camera",
+          "label": "Reverse camera",
+          "own": true,
+          "result": "pass",
+          "since": "deeper-checks",
+          "sourced": true,
+          "value": "Yes"
+        },
+        {
+          "bad": "Fails: heated seats",
+          "evidence": [
+            "demo-6-listing"
+          ],
+          "field": "heated_seats",
+          "label": "Heated seats",
+          "own": true,
+          "result": "pass",
+          "since": "deeper-checks",
+          "sourced": true,
+          "value": "Yes"
+        },
+        {
+          "bad": "Title is not clean",
+          "evidence": [],
+          "field": "title_status",
+          "label": "Clean title",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "Structural damage",
+          "evidence": [],
+          "field": "structural_damage",
+          "label": "No structural damage",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "Flood damage",
+          "evidence": [],
+          "field": "flood",
+          "label": "No flood damage",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "Mileage records conflict",
+          "evidence": [],
+          "field": "odometer_conflict",
+          "label": "Mileage adds up",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "Theft record",
+          "evidence": [],
+          "field": "theft_record",
+          "label": "No theft record",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "A document shows another VIN",
+          "evidence": [],
+          "field": "vin_matches",
+          "label": "VIN matches on every document",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "",
+          "evidence": [],
+          "field": "history_reviewed",
+          "label": "Full history report read",
+          "own": false,
+          "result": "unknown",
+          "since": "documents",
+          "sourced": false,
+          "value": null
+        },
+        {
+          "bad": "Dealer refuses an inspection",
+          "evidence": [],
+          "field": "inspection_allowed",
+          "label": "Independent inspection allowed",
+          "own": false,
+          "result": "unknown",
+          "since": "visit",
+          "sourced": false,
+          "value": null
+        }
+      ],
+      "name": "2021 Ostrander Heron",
+      "notes": [],
+      "open_facts": [
+        "Clean title: not checked",
+        "No structural damage: not checked",
+        "No flood damage: not checked",
+        "Mileage adds up: not checked",
+        "No theft record: not checked",
+        "VIN matches on every document: not checked",
+        "Full history report read: not checked",
+        "Independent inspection allowed: not checked",
+        "Title and accidents: not checked",
+        "Service records: not checked",
+        "Condition: not checked",
+        "Fits your use: not checked"
+      ],
+      "owners": 1,
+      "powertrain": "Gas",
+      "price_evidence": [],
+      "prices": {
+        "asking": {
+          "at": "2026-12-22T14:00:00+00:00",
+          "value": 21900
+        },
+        "changes": [],
+        "estimated": {
+          "at": null,
+          "basis": null,
+          "value": null
+        },
+        "evidence": [
+          "demo-6-listing"
+        ],
+        "written": {
+          "at": null,
+          "value": null
+        }
+      },
+      "questions": [
+        "Is this car still for sale?",
+        "If it sold, do you expect another Heron soon?",
+        "Can you send the full history report?"
+      ],
+      "score": {
+        "checkable": 43,
+        "coverage": 43,
+        "earned": 36,
+        "max": 93
+      },
+      "score_problem": null,
+      "seen": {
+        "ago": "3 days ago",
+        "at": "2026-12-22T14:00:00+00:00",
+        "due": false,
+        "limit": 48
+      },
+      "sources": [
+        {
+          "checked_ago": "3 days ago",
+          "checked_at": "2026-12-22T14:00:00+00:00",
+          "claim": "Price, mileage, owner count and equipment as the listing showed them",
+          "file": false,
+          "id": "demo-6-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://millbrook-ostrander.example/used/6"
+        }
+      ],
+      "step": {
+        "key": "deeper-checks",
+        "label": "Deeper checks",
+        "next": "The next step is reading its full history and service records.",
+        "question": "Approve deeper checks on this car?"
+      },
+      "stock_number": "MO-1139",
+      "summary": "The listing page is gone. That does not prove it sold.",
+      "tags": [
+        {
+          "note": "Not proof it sold",
+          "text": "Listing gone",
+          "tone": "quiet"
+        }
+      ],
+      "trim": "Base",
+      "vin": "DEMXCARZN00000006"
+    }
+  ],
+  "dealer_rows": [
+    {
+      "aside": 1,
+      "checked": true,
+      "checked_ago": "4 hours ago",
+      "checked_at": "2026-12-25T13:00:00+00:00",
+      "due": false,
+      "id": "larkfield-harbor-falls",
+      "inventory": "https://larkfield-harbor-falls.example/used",
+      "matches": 2,
+      "miles": 12,
+      "minutes": 18,
+      "name": "Larkfield of Harbor Falls",
+      "phone": "(202) 555-0111",
+      "phone_source": "https://larkfield-harbor-falls.example/contact",
+      "phone_url": "tel:+12025550111",
+      "site": "https://larkfield-harbor-falls.example/",
+      "type": "Franchise"
+    },
+    {
+      "aside": 1,
+      "checked": true,
+      "checked_ago": "6 hours ago",
+      "checked_at": "2026-12-25T11:00:00+00:00",
+      "due": false,
+      "id": "millbrook-ostrander",
+      "inventory": "https://millbrook-ostrander.example/used",
+      "matches": 3,
+      "miles": 31,
+      "minutes": 40,
+      "name": "Millbrook Ostrander",
+      "phone": "(202) 555-0127",
+      "phone_source": "https://millbrook-ostrander.example/contact",
+      "phone_url": "tel:+12025550127",
+      "site": "https://millbrook-ostrander.example/",
+      "type": "Franchise"
+    },
+    {
+      "aside": 0,
+      "checked": true,
+      "checked_ago": "20 hours ago",
+      "checked_at": "2026-12-24T21:00:00+00:00",
+      "due": false,
+      "id": "quarry-road-motors",
+      "inventory": "https://quarry-road-motors.example/used",
+      "matches": 1,
+      "miles": 44,
+      "minutes": 55,
+      "name": "Quarry Road Motors",
+      "phone": "(202) 555-0142",
+      "phone_source": "https://quarry-road-motors.example/contact",
+      "phone_url": "tel:+12025550142",
+      "site": "https://quarry-road-motors.example/",
+      "type": "Independent"
+    },
+    {
+      "aside": 0,
+      "checked": true,
+      "checked_ago": "9 hours ago",
+      "checked_at": "2026-12-25T08:00:00+00:00",
+      "due": false,
+      "id": "larkfield-stony-point",
+      "inventory": "https://larkfield-stony-point.example/used",
+      "matches": 1,
+      "miles": 52,
+      "minutes": 58,
+      "name": "Larkfield of Stony Point",
+      "phone": "(202) 555-0163",
+      "phone_source": "https://larkfield-stony-point.example/contact",
+      "phone_url": "tel:+12025550163",
+      "site": "https://larkfield-stony-point.example/",
+      "type": "Franchise"
+    },
+    {
+      "aside": 0,
+      "checked": true,
+      "checked_ago": "30 hours ago",
+      "checked_at": "2026-12-24T11:00:00+00:00",
+      "due": false,
+      "id": "tidewater-family-autos",
+      "inventory": "https://tidewater-family-autos.example/used",
+      "matches": 0,
+      "miles": 27,
+      "minutes": 33,
+      "name": "Tidewater Family Autos",
+      "phone": "(202) 555-0179",
+      "phone_source": "https://tidewater-family-autos.example/contact",
+      "phone_url": "tel:+12025550179",
+      "site": "https://tidewater-family-autos.example/",
+      "type": "Franchise, other brand"
+    },
+    {
+      "aside": 0,
+      "checked": true,
+      "checked_ago": "3 days ago",
+      "checked_at": "2026-12-22T09:00:00+00:00",
+      "due": true,
+      "id": "pinehurst-ostrander",
+      "inventory": "https://pinehurst-ostrander.example/used",
+      "matches": 0,
+      "miles": 58,
+      "minutes": 61,
+      "name": "Pinehurst Ostrander",
+      "phone": "(202) 555-0184",
+      "phone_source": "https://pinehurst-ostrander.example/contact",
+      "phone_url": "tel:+12025550184",
+      "site": "https://pinehurst-ostrander.example/",
+      "type": "Franchise"
+    }
+  ],
+  "dealers": {
+    "checked": 6,
+    "due": 1,
+    "total": 6
+  },
+  "demo": "2026-12-25T17:00:00+00:00",
+  "empty": null,
+  "groups": [
+    {
+      "cars": [
+        "DEMXCARZN00000001"
+      ],
+      "empty": "None yet. A car gets here after its deeper checks.",
+      "key": "ready",
+      "note": null,
+      "title": "Ready for documents"
+    },
+    {
+      "cars": [
+        "DEMXCARZN00000002",
+        "DEMXCARZN00000005",
+        "DEMXCARZN00000004",
+        "DEMXCARZN00000003"
+      ],
+      "empty": "None. Every car found so far has moved on or was set aside.",
+      "key": "found",
+      "note": "Hybrid first, as your brief asks",
+      "title": "Found, waiting for deeper checks"
+    },
+    {
+      "cars": [
+        "DEMXCARZN00000007",
+        "DEMXCARZN00000006"
+      ],
+      "empty": null,
+      "key": "aside",
+      "note": null,
+      "title": "Set aside"
+    }
+  ],
+  "last_research_ago": "3 hours ago",
+  "last_research_at": "2026-12-25T14:00:00+00:00",
+  "log": [
+    {
+      "after": "$25,890",
+      "ago": "3 hours ago",
+      "at": "2026-12-25T14:00:00+00:00",
+      "before": "Not checked",
+      "name": "2021 Larkfield Ridge Hybrid",
+      "note": "Assumes 6% tax and $556 in title and dealer fees",
+      "routine": false,
+      "sources": [
+        {
+          "name": "An estimate, not a quote",
+          "url": null
+        }
+      ],
+      "vin": "DEMXCARZN00000001",
+      "what": "Estimate with fees added"
+    },
+    {
+      "after": "$25,610",
+      "ago": "3 hours ago",
+      "at": "2026-12-25T14:00:00+00:00",
+      "before": "Not quoted yet",
+      "name": "2021 Larkfield Ridge Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "5 hours ago",
+          "checked_at": "2026-12-25T12:00:00+00:00",
+          "claim": "$25,610 with tax, title and dealer fees",
+          "file": false,
+          "id": "demo-1-quote",
+          "label": "Dealer claimed",
+          "name": "Dealer's written quote",
+          "url": "https://larkfield-harbor-falls.example/quotes/1"
+        }
+      ],
+      "vin": "DEMXCARZN00000001",
+      "what": "Written price with fees added"
+    },
+    {
+      "after": "History check done",
+      "ago": "3 hours ago",
+      "at": "2026-12-25T14:00:00+00:00",
+      "before": "Found",
+      "name": "2021 Larkfield Ridge Hybrid",
+      "note": "Next: finalist, ask for documents",
+      "routine": false,
+      "sources": [
+        {
+          "name": "Research notes",
+          "url": null
+        }
+      ],
+      "vin": "DEMXCARZN00000001",
+      "what": "Stage changed"
+    },
+    {
+      "after": "87 of 90",
+      "ago": "3 hours ago",
+      "at": "2026-12-25T14:00:00+00:00",
+      "before": "Not scored yet",
+      "name": "2021 Larkfield Ridge Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "3 hours ago",
+          "checked_at": "2026-12-25T14:00:00+00:00",
+          "claim": "Price, mileage and equipment as listed",
+          "file": false,
+          "id": "demo-1-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://larkfield-harbor-falls.example/used/1"
+        },
+        {
+          "checked_ago": "4 hours ago",
+          "checked_at": "2026-12-25T13:00:00+00:00",
+          "claim": "Clean title, one owner, nine service visits, no accidents",
+          "file": false,
+          "id": "demo-1-history",
+          "label": "Verified",
+          "name": "History report",
+          "url": "https://history-reports.example/DEMXCARZN00000001"
+        },
+        {
+          "checked_ago": "4 hours ago",
+          "checked_at": "2026-12-25T13:00:00+00:00",
+          "claim": "Factory equipment: all-wheel drive, reverse camera, heated seats",
+          "file": false,
+          "id": "demo-1-sticker",
+          "label": "Verified",
+          "name": "Window sticker",
+          "url": "https://window-stickers.example/DEMXCARZN00000001"
+        }
+      ],
+      "vin": "DEMXCARZN00000001",
+      "what": "Scored"
+    },
+    {
+      "after": "No flood damage, Full history report read, Mileage adds up, No structural damage, No theft record, Clean title, VIN matches on every document",
+      "ago": "3 hours ago",
+      "at": "2026-12-25T14:00:00+00:00",
+      "before": "Not checked",
+      "name": "2021 Larkfield Ridge Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "4 hours ago",
+          "checked_at": "2026-12-25T13:00:00+00:00",
+          "claim": "Clean title, one owner, nine service visits, no accidents",
+          "file": false,
+          "id": "demo-1-history",
+          "label": "Verified",
+          "name": "History report",
+          "url": "https://history-reports.example/DEMXCARZN00000001"
+        },
+        {
+          "checked_ago": "4 hours ago",
+          "checked_at": "2026-12-25T13:00:00+00:00",
+          "claim": "No theft record and no open recall",
+          "file": false,
+          "id": "demo-1-recall",
+          "label": "Verified",
+          "name": "Theft and recall lookup",
+          "url": "https://recall-lookup.example/DEMXCARZN00000001"
+        }
+      ],
+      "vin": "DEMXCARZN00000001",
+      "what": "Checks recorded"
+    },
+    {
+      "after": "https://history-reports.example/DEMXCARZN00000001",
+      "ago": "3 hours ago",
+      "at": "2026-12-25T14:00:00+00:00",
+      "before": "Not recorded",
+      "name": "2021 Larkfield Ridge Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "History report link",
+          "url": "https://history-reports.example/DEMXCARZN00000001"
+        }
+      ],
+      "vin": "DEMXCARZN00000001",
+      "what": "History report link added"
+    },
+    {
+      "after": "Confidence: B; History verdict: Green; Main concern: The tires are original at 48,200 miles; Price evidence: 1 saved; Questions to ask: 3 saved; Reasons for the score: 9 saved; Summary: One owner, serviced at a dealer every year, and priced under your target. Nothing in the history needs explaining. Only an inspection is missing.",
+      "ago": "3 hours ago",
+      "at": "2026-12-25T14:00:00+00:00",
+      "before": "Not recorded",
+      "name": "2021 Larkfield Ridge Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "Research notes",
+          "url": null
+        }
+      ],
+      "vin": "DEMXCARZN00000001",
+      "what": "Research notes updated"
+    },
+    {
+      "after": "Dec 25, 2026, 2:00 PM UTC",
+      "ago": "3 hours ago",
+      "at": "2026-12-25T14:00:00+00:00",
+      "before": "Dec 6, 2026, 5:00 PM UTC",
+      "name": "2021 Larkfield Ridge Hybrid",
+      "note": null,
+      "routine": true,
+      "sources": [
+        {
+          "checked_ago": "3 hours ago",
+          "checked_at": "2026-12-25T14:00:00+00:00",
+          "claim": "Price, mileage and equipment as listed",
+          "file": false,
+          "id": "demo-1-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://larkfield-harbor-falls.example/used/1"
+        }
+      ],
+      "vin": "DEMXCARZN00000001",
+      "what": "Seen listed"
+    },
+    {
+      "after": "Dec 25, 2026, 1:00 PM UTC",
+      "ago": "3 hours ago",
+      "at": "2026-12-25T14:00:00+00:00",
+      "before": "Not recorded",
+      "name": "Larkfield of Harbor Falls",
+      "note": null,
+      "routine": true,
+      "sources": [],
+      "vin": null,
+      "what": "Dealer checked"
+    },
+    {
+      "after": "Dec 25, 2026, 11:00 AM UTC",
+      "ago": "3 hours ago",
+      "at": "2026-12-25T14:00:00+00:00",
+      "before": "Not recorded",
+      "name": "Millbrook Ostrander",
+      "note": null,
+      "routine": true,
+      "sources": [],
+      "vin": null,
+      "what": "Dealer checked"
+    },
+    {
+      "after": "Dec 24, 2026, 9:00 PM UTC",
+      "ago": "3 hours ago",
+      "at": "2026-12-25T14:00:00+00:00",
+      "before": "Not recorded",
+      "name": "Quarry Road Motors",
+      "note": null,
+      "routine": true,
+      "sources": [],
+      "vin": null,
+      "what": "Dealer checked"
+    },
+    {
+      "after": "Dec 25, 2026, 8:00 AM UTC",
+      "ago": "3 hours ago",
+      "at": "2026-12-25T14:00:00+00:00",
+      "before": "Not recorded",
+      "name": "Larkfield of Stony Point",
+      "note": null,
+      "routine": true,
+      "sources": [],
+      "vin": null,
+      "what": "Dealer checked"
+    },
+    {
+      "after": "Dec 24, 2026, 11:00 AM UTC",
+      "ago": "3 hours ago",
+      "at": "2026-12-25T14:00:00+00:00",
+      "before": "Not recorded",
+      "name": "Tidewater Family Autos",
+      "note": null,
+      "routine": true,
+      "sources": [],
+      "vin": null,
+      "what": "Dealer checked"
+    },
+    {
+      "after": "Dec 22, 2026, 9:00 AM UTC",
+      "ago": "3 hours ago",
+      "at": "2026-12-25T14:00:00+00:00",
+      "before": "Not recorded",
+      "name": "Pinehurst Ostrander",
+      "note": null,
+      "routine": true,
+      "sources": [],
+      "vin": null,
+      "what": "Dealer checked"
+    },
+    {
+      "after": "Price, mileage and equipment as listed",
+      "ago": "3 hours ago",
+      "at": "2026-12-25T14:00:00+00:00",
+      "before": "Not on record",
+      "name": "2021 Larkfield Ridge Hybrid",
+      "note": "Dealer claimed",
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "3 hours ago",
+          "checked_at": "2026-12-25T14:00:00+00:00",
+          "claim": "Price, mileage and equipment as listed",
+          "file": false,
+          "id": "demo-1-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://larkfield-harbor-falls.example/used/1"
+        }
+      ],
+      "vin": "DEMXCARZN00000001",
+      "what": "Evidence added"
+    },
+    {
+      "after": "$25,610 with tax, title and dealer fees",
+      "ago": "3 hours ago",
+      "at": "2026-12-25T14:00:00+00:00",
+      "before": "Not on record",
+      "name": "2021 Larkfield Ridge Hybrid",
+      "note": "Dealer claimed",
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "5 hours ago",
+          "checked_at": "2026-12-25T12:00:00+00:00",
+          "claim": "$25,610 with tax, title and dealer fees",
+          "file": false,
+          "id": "demo-1-quote",
+          "label": "Dealer claimed",
+          "name": "Dealer's written quote",
+          "url": "https://larkfield-harbor-falls.example/quotes/1"
+        }
+      ],
+      "vin": "DEMXCARZN00000001",
+      "what": "Evidence added"
+    },
+    {
+      "after": "Clean title, one owner, nine service visits, no accidents",
+      "ago": "3 hours ago",
+      "at": "2026-12-25T14:00:00+00:00",
+      "before": "Not on record",
+      "name": "2021 Larkfield Ridge Hybrid",
+      "note": "Verified",
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "4 hours ago",
+          "checked_at": "2026-12-25T13:00:00+00:00",
+          "claim": "Clean title, one owner, nine service visits, no accidents",
+          "file": false,
+          "id": "demo-1-history",
+          "label": "Verified",
+          "name": "History report",
+          "url": "https://history-reports.example/DEMXCARZN00000001"
+        }
+      ],
+      "vin": "DEMXCARZN00000001",
+      "what": "Evidence added"
+    },
+    {
+      "after": "Factory equipment: all-wheel drive, reverse camera, heated seats",
+      "ago": "3 hours ago",
+      "at": "2026-12-25T14:00:00+00:00",
+      "before": "Not on record",
+      "name": "2021 Larkfield Ridge Hybrid",
+      "note": "Verified",
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "4 hours ago",
+          "checked_at": "2026-12-25T13:00:00+00:00",
+          "claim": "Factory equipment: all-wheel drive, reverse camera, heated seats",
+          "file": false,
+          "id": "demo-1-sticker",
+          "label": "Verified",
+          "name": "Window sticker",
+          "url": "https://window-stickers.example/DEMXCARZN00000001"
+        }
+      ],
+      "vin": "DEMXCARZN00000001",
+      "what": "Evidence added"
+    },
+    {
+      "after": "No theft record and no open recall",
+      "ago": "3 hours ago",
+      "at": "2026-12-25T14:00:00+00:00",
+      "before": "Not on record",
+      "name": "2021 Larkfield Ridge Hybrid",
+      "note": "Verified",
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "4 hours ago",
+          "checked_at": "2026-12-25T13:00:00+00:00",
+          "claim": "No theft record and no open recall",
+          "file": false,
+          "id": "demo-1-recall",
+          "label": "Verified",
+          "name": "Theft and recall lookup",
+          "url": "https://recall-lookup.example/DEMXCARZN00000001"
+        }
+      ],
+      "vin": "DEMXCARZN00000001",
+      "what": "Evidence added"
+    },
+    {
+      "after": "$23,900, 48,200 miles",
+      "ago": "3 hours ago",
+      "at": "2026-12-25T14:00:00+00:00",
+      "before": "Not on record",
+      "name": "2021 Larkfield Ridge Hybrid",
+      "note": "Seen Dec 25, 2026, 2:00 PM UTC",
+      "routine": true,
+      "sources": [
+        {
+          "name": "Listing",
+          "url": "https://larkfield-harbor-falls.example/used/1"
+        }
+      ],
+      "vin": "DEMXCARZN00000001",
+      "what": "Listing observed"
+    },
+    {
+      "after": "$22,450",
+      "ago": "6 hours ago",
+      "at": "2026-12-25T11:00:00+00:00",
+      "before": "$23,650",
+      "name": "2020 Ostrander Heron Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "6 hours ago",
+          "checked_at": "2026-12-25T11:00:00+00:00",
+          "claim": "Price, mileage and equipment as listed",
+          "file": false,
+          "id": "demo-2-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://millbrook-ostrander.example/used/2"
+        }
+      ],
+      "vin": "DEMXCARZN00000002",
+      "what": "Price cut"
+    },
+    {
+      "after": "59 of 68",
+      "ago": "6 hours ago",
+      "at": "2026-12-25T11:00:00+00:00",
+      "before": "Not scored yet",
+      "name": "2020 Ostrander Heron Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "6 hours ago",
+          "checked_at": "2026-12-25T11:00:00+00:00",
+          "claim": "Price, mileage and equipment as listed",
+          "file": false,
+          "id": "demo-2-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://millbrook-ostrander.example/used/2"
+        },
+        {
+          "checked_ago": "7 hours ago",
+          "checked_at": "2026-12-25T10:00:00+00:00",
+          "claim": "Clean title, two owners, minor rear damage in May 2023",
+          "file": false,
+          "id": "demo-2-history",
+          "label": "Verified",
+          "name": "History report",
+          "url": "https://history-reports.example/DEMXCARZN00000002"
+        }
+      ],
+      "vin": "DEMXCARZN00000002",
+      "what": "Scored"
+    },
+    {
+      "after": "No flood damage, Mileage adds up, No structural damage, Clean title",
+      "ago": "6 hours ago",
+      "at": "2026-12-25T11:00:00+00:00",
+      "before": "Not checked",
+      "name": "2020 Ostrander Heron Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "7 hours ago",
+          "checked_at": "2026-12-25T10:00:00+00:00",
+          "claim": "Clean title, two owners, minor rear damage in May 2023",
+          "file": false,
+          "id": "demo-2-history",
+          "label": "Verified",
+          "name": "History report",
+          "url": "https://history-reports.example/DEMXCARZN00000002"
+        }
+      ],
+      "vin": "DEMXCARZN00000002",
+      "what": "Checks recorded"
+    },
+    {
+      "after": "History report link: https://history-reports.example/DEMXCARZN00000002; Owners: 2",
+      "ago": "6 hours ago",
+      "at": "2026-12-25T11:00:00+00:00",
+      "before": "Not recorded",
+      "name": "2020 Ostrander Heron Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "7 hours ago",
+          "checked_at": "2026-12-25T10:00:00+00:00",
+          "claim": "Clean title, two owners, minor rear damage in May 2023",
+          "file": false,
+          "id": "demo-2-history",
+          "label": "Verified",
+          "name": "History report",
+          "url": "https://history-reports.example/DEMXCARZN00000002"
+        }
+      ],
+      "vin": "DEMXCARZN00000002",
+      "what": "Details recorded"
+    },
+    {
+      "after": "Confidence: C; Main concern: The May 2023 rear damage has no repair invoice; Price evidence: 1 saved; Questions to ask: 3 saved; Reasons for the score: 7 saved; Summary: A hybrid under your target after a price cut. The history shows minor rear damage in May 2023, with no repair invoice.",
+      "ago": "6 hours ago",
+      "at": "2026-12-25T11:00:00+00:00",
+      "before": "Not recorded",
+      "name": "2020 Ostrander Heron Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "Research notes",
+          "url": null
+        }
+      ],
+      "vin": "DEMXCARZN00000002",
+      "what": "Research notes updated"
+    },
+    {
+      "after": "Dec 25, 2026, 11:00 AM UTC",
+      "ago": "6 hours ago",
+      "at": "2026-12-25T11:00:00+00:00",
+      "before": "Nov 18, 2026, 5:00 PM UTC",
+      "name": "2020 Ostrander Heron Hybrid",
+      "note": null,
+      "routine": true,
+      "sources": [
+        {
+          "checked_ago": "6 hours ago",
+          "checked_at": "2026-12-25T11:00:00+00:00",
+          "claim": "Price, mileage and equipment as listed",
+          "file": false,
+          "id": "demo-2-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://millbrook-ostrander.example/used/2"
+        }
+      ],
+      "vin": "DEMXCARZN00000002",
+      "what": "Seen listed"
+    },
+    {
+      "after": "Price, mileage and equipment as listed",
+      "ago": "6 hours ago",
+      "at": "2026-12-25T11:00:00+00:00",
+      "before": "Not on record",
+      "name": "2020 Ostrander Heron Hybrid",
+      "note": "Dealer claimed",
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "6 hours ago",
+          "checked_at": "2026-12-25T11:00:00+00:00",
+          "claim": "Price, mileage and equipment as listed",
+          "file": false,
+          "id": "demo-2-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://millbrook-ostrander.example/used/2"
+        }
+      ],
+      "vin": "DEMXCARZN00000002",
+      "what": "Evidence added"
+    },
+    {
+      "after": "Clean title, two owners, minor rear damage in May 2023",
+      "ago": "6 hours ago",
+      "at": "2026-12-25T11:00:00+00:00",
+      "before": "Not on record",
+      "name": "2020 Ostrander Heron Hybrid",
+      "note": "Verified",
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "7 hours ago",
+          "checked_at": "2026-12-25T10:00:00+00:00",
+          "claim": "Clean title, two owners, minor rear damage in May 2023",
+          "file": false,
+          "id": "demo-2-history",
+          "label": "Verified",
+          "name": "History report",
+          "url": "https://history-reports.example/DEMXCARZN00000002"
+        }
+      ],
+      "vin": "DEMXCARZN00000002",
+      "what": "Evidence added"
+    },
+    {
+      "after": "$22,450, 71,300 miles",
+      "ago": "6 hours ago",
+      "at": "2026-12-25T11:00:00+00:00",
+      "before": "Not on record",
+      "name": "2020 Ostrander Heron Hybrid",
+      "note": "Seen Dec 25, 2026, 11:00 AM UTC",
+      "routine": true,
+      "sources": [
+        {
+          "name": "Listing",
+          "url": "https://millbrook-ostrander.example/used/2"
+        }
+      ],
+      "vin": "DEMXCARZN00000002",
+      "what": "Listing observed"
+    },
+    {
+      "after": "53 of 68",
+      "ago": "9 hours ago",
+      "at": "2026-12-25T08:12:00+00:00",
+      "before": "Not scored yet",
+      "name": "2022 Larkfield Ridge",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "9 hours ago",
+          "checked_at": "2026-12-25T08:00:00+00:00",
+          "claim": "Price and mileage; says AWD",
+          "file": false,
+          "id": "demo-3-listing",
+          "label": "Conflicting",
+          "name": "Dealer listing",
+          "url": "https://larkfield-stony-point.example/used/3"
+        },
+        {
+          "checked_ago": "9 hours ago",
+          "checked_at": "2026-12-25T08:00:00+00:00",
+          "claim": "Factory equipment; says FWD",
+          "file": false,
+          "id": "demo-3-sticker",
+          "label": "Conflicting",
+          "name": "Window sticker",
+          "url": "https://window-stickers.example/DEMXCARZN00000003"
+        },
+        {
+          "checked_ago": "10 hours ago",
+          "checked_at": "2026-12-25T07:00:00+00:00",
+          "claim": "Clean title, one owner, no accidents reported",
+          "file": false,
+          "id": "demo-3-history",
+          "label": "Verified",
+          "name": "History report",
+          "url": "https://history-reports.example/DEMXCARZN00000003"
+        }
+      ],
+      "vin": "DEMXCARZN00000003",
+      "what": "Scored"
+    },
+    {
+      "after": "No flood damage, Mileage adds up, No structural damage, Clean title",
+      "ago": "9 hours ago",
+      "at": "2026-12-25T08:12:00+00:00",
+      "before": "Not checked",
+      "name": "2022 Larkfield Ridge",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "10 hours ago",
+          "checked_at": "2026-12-25T07:00:00+00:00",
+          "claim": "Clean title, one owner, no accidents reported",
+          "file": false,
+          "id": "demo-3-history",
+          "label": "Verified",
+          "name": "History report",
+          "url": "https://history-reports.example/DEMXCARZN00000003"
+        }
+      ],
+      "vin": "DEMXCARZN00000003",
+      "what": "Checks recorded"
+    },
+    {
+      "after": "https://history-reports.example/DEMXCARZN00000003",
+      "ago": "9 hours ago",
+      "at": "2026-12-25T08:12:00+00:00",
+      "before": "Not recorded",
+      "name": "2022 Larkfield Ridge",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "History report link",
+          "url": "https://history-reports.example/DEMXCARZN00000003"
+        }
+      ],
+      "vin": "DEMXCARZN00000003",
+      "what": "History report link added"
+    },
+    {
+      "after": "Confidence: D; Main concern: Listing says AWD, window sticker says FWD; Questions to ask: 3 saved; Reasons for the score: 7 saved; Summary: The newest car with the fewest miles, but two sources disagree on all-wheel drive, which is a must-have.",
+      "ago": "9 hours ago",
+      "at": "2026-12-25T08:12:00+00:00",
+      "before": "Not recorded",
+      "name": "2022 Larkfield Ridge",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "Research notes",
+          "url": null
+        }
+      ],
+      "vin": "DEMXCARZN00000003",
+      "what": "Research notes updated"
+    },
+    {
+      "after": "Dec 25, 2026, 8:00 AM UTC",
+      "ago": "9 hours ago",
+      "at": "2026-12-25T08:12:00+00:00",
+      "before": "Dec 17, 2026, 5:00 PM UTC",
+      "name": "2022 Larkfield Ridge",
+      "note": null,
+      "routine": true,
+      "sources": [
+        {
+          "checked_ago": "9 hours ago",
+          "checked_at": "2026-12-25T08:00:00+00:00",
+          "claim": "Price and mileage; says AWD",
+          "file": false,
+          "id": "demo-3-listing",
+          "label": "Conflicting",
+          "name": "Dealer listing",
+          "url": "https://larkfield-stony-point.example/used/3"
+        }
+      ],
+      "vin": "DEMXCARZN00000003",
+      "what": "Seen listed"
+    },
+    {
+      "after": "Clean title, one owner, no accidents reported",
+      "ago": "9 hours ago",
+      "at": "2026-12-25T08:12:00+00:00",
+      "before": "Not on record",
+      "name": "2022 Larkfield Ridge",
+      "note": "Verified",
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "10 hours ago",
+          "checked_at": "2026-12-25T07:00:00+00:00",
+          "claim": "Clean title, one owner, no accidents reported",
+          "file": false,
+          "id": "demo-3-history",
+          "label": "Verified",
+          "name": "History report",
+          "url": "https://history-reports.example/DEMXCARZN00000003"
+        }
+      ],
+      "vin": "DEMXCARZN00000003",
+      "what": "Evidence added"
+    },
+    {
+      "after": "FWD, Window sticker",
+      "ago": "9 hours ago",
+      "at": "2026-12-25T08:00:00+00:00",
+      "before": "AWD, Dealer listing",
+      "name": "2022 Larkfield Ridge",
+      "note": "All-wheel drive",
+      "routine": false,
+      "sources": [
+        {
+          "name": "Window sticker",
+          "url": "https://window-stickers.example/DEMXCARZN00000003"
+        }
+      ],
+      "vin": "DEMXCARZN00000003",
+      "what": "Sources disagree"
+    },
+    {
+      "after": "Price and mileage; says AWD",
+      "ago": "9 hours ago",
+      "at": "2026-12-25T08:00:00+00:00",
+      "before": "Not on record",
+      "name": "2022 Larkfield Ridge",
+      "note": "Conflicting",
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "9 hours ago",
+          "checked_at": "2026-12-25T08:00:00+00:00",
+          "claim": "Price and mileage; says AWD",
+          "file": false,
+          "id": "demo-3-listing",
+          "label": "Conflicting",
+          "name": "Dealer listing",
+          "url": "https://larkfield-stony-point.example/used/3"
+        }
+      ],
+      "vin": "DEMXCARZN00000003",
+      "what": "Evidence added"
+    },
+    {
+      "after": "Factory equipment; says FWD",
+      "ago": "9 hours ago",
+      "at": "2026-12-25T08:00:00+00:00",
+      "before": "Not on record",
+      "name": "2022 Larkfield Ridge",
+      "note": "Conflicting",
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "9 hours ago",
+          "checked_at": "2026-12-25T08:00:00+00:00",
+          "claim": "Factory equipment; says FWD",
+          "file": false,
+          "id": "demo-3-sticker",
+          "label": "Conflicting",
+          "name": "Window sticker",
+          "url": "https://window-stickers.example/DEMXCARZN00000003"
+        }
+      ],
+      "vin": "DEMXCARZN00000003",
+      "what": "Evidence added"
+    },
+    {
+      "after": "$25,800, 39,900 miles",
+      "ago": "9 hours ago",
+      "at": "2026-12-25T08:00:00+00:00",
+      "before": "Not on record",
+      "name": "2022 Larkfield Ridge",
+      "note": "Seen Dec 25, 2026, 8:00 AM UTC",
+      "routine": true,
+      "sources": [
+        {
+          "name": "Listing",
+          "url": "https://larkfield-stony-point.example/used/3"
+        }
+      ],
+      "vin": "DEMXCARZN00000003",
+      "what": "Listing observed"
+    },
+    {
+      "after": "33 of 38",
+      "ago": "20 hours ago",
+      "at": "2026-12-24T21:00:00+00:00",
+      "before": "Not scored yet",
+      "name": "2019 Larkfield Vale Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "20 hours ago",
+          "checked_at": "2026-12-24T21:00:00+00:00",
+          "claim": "Price, mileage, all-wheel drive and camera; heated seats not mentioned",
+          "file": false,
+          "id": "demo-4-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://quarry-road-motors.example/used/4"
+        }
+      ],
+      "vin": "DEMXCARZN00000004",
+      "what": "Scored"
+    },
+    {
+      "after": "Confidence: C; Main concern: History report not offered online; Questions to ask: 3 saved; Reasons for the score: 4 saved; Summary: An inexpensive hybrid with most facts still missing. It waits until heated seats are confirmed.",
+      "ago": "20 hours ago",
+      "at": "2026-12-24T21:00:00+00:00",
+      "before": "Not recorded",
+      "name": "2019 Larkfield Vale Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "Research notes",
+          "url": null
+        }
+      ],
+      "vin": "DEMXCARZN00000004",
+      "what": "Research notes updated"
+    },
+    {
+      "after": "Dec 24, 2026, 9:00 PM UTC",
+      "ago": "20 hours ago",
+      "at": "2026-12-24T21:00:00+00:00",
+      "before": "Dec 23, 2026, 5:00 PM UTC",
+      "name": "2019 Larkfield Vale Hybrid",
+      "note": null,
+      "routine": true,
+      "sources": [
+        {
+          "checked_ago": "20 hours ago",
+          "checked_at": "2026-12-24T21:00:00+00:00",
+          "claim": "Price, mileage, all-wheel drive and camera; heated seats not mentioned",
+          "file": false,
+          "id": "demo-4-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://quarry-road-motors.example/used/4"
+        }
+      ],
+      "vin": "DEMXCARZN00000004",
+      "what": "Seen listed"
+    },
+    {
+      "after": "Price, mileage, all-wheel drive and camera; heated seats not mentioned",
+      "ago": "20 hours ago",
+      "at": "2026-12-24T21:00:00+00:00",
+      "before": "Not on record",
+      "name": "2019 Larkfield Vale Hybrid",
+      "note": "Dealer claimed",
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "20 hours ago",
+          "checked_at": "2026-12-24T21:00:00+00:00",
+          "claim": "Price, mileage, all-wheel drive and camera; heated seats not mentioned",
+          "file": false,
+          "id": "demo-4-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://quarry-road-motors.example/used/4"
+        }
+      ],
+      "vin": "DEMXCARZN00000004",
+      "what": "Evidence added"
+    },
+    {
+      "after": "$19,995, 94,100 miles",
+      "ago": "20 hours ago",
+      "at": "2026-12-24T21:00:00+00:00",
+      "before": "Not on record",
+      "name": "2019 Larkfield Vale Hybrid",
+      "note": "Seen Dec 24, 2026, 9:00 PM UTC",
+      "routine": true,
+      "sources": [
+        {
+          "name": "Listing",
+          "url": "https://quarry-road-motors.example/used/4"
+        }
+      ],
+      "vin": "DEMXCARZN00000004",
+      "what": "Listing observed"
+    },
+    {
+      "after": "Rejected",
+      "ago": "26 hours ago",
+      "at": "2026-12-24T15:00:00+00:00",
+      "before": "Found",
+      "name": "2020 Larkfield Ridge Hybrid",
+      "note": "structural damage reported in August 2024",
+      "routine": false,
+      "sources": [
+        {
+          "name": "Research notes",
+          "url": null
+        }
+      ],
+      "vin": "DEMXCARZN00000007",
+      "what": "Car rejected"
+    },
+    {
+      "after": "43 of 61",
+      "ago": "26 hours ago",
+      "at": "2026-12-24T15:00:00+00:00",
+      "before": "Not scored yet",
+      "name": "2020 Larkfield Ridge Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "26 hours ago",
+          "checked_at": "2026-12-24T15:00:00+00:00",
+          "claim": "Price, mileage and equipment as listed",
+          "file": false,
+          "id": "demo-7-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://larkfield-harbor-falls.example/used/7"
+        },
+        {
+          "checked_ago": "27 hours ago",
+          "checked_at": "2026-12-24T14:00:00+00:00",
+          "claim": "Structural damage reported in August 2024; one owner",
+          "file": false,
+          "id": "demo-7-history",
+          "label": "Verified",
+          "name": "History report",
+          "url": "https://history-reports.example/DEMXCARZN00000007"
+        }
+      ],
+      "vin": "DEMXCARZN00000007",
+      "what": "Scored"
+    },
+    {
+      "after": "No flood damage, Full history report read, Mileage adds up, Structural damage, Clean title, VIN matches on every document",
+      "ago": "26 hours ago",
+      "at": "2026-12-24T15:00:00+00:00",
+      "before": "Not checked",
+      "name": "2020 Larkfield Ridge Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "27 hours ago",
+          "checked_at": "2026-12-24T14:00:00+00:00",
+          "claim": "Structural damage reported in August 2024; one owner",
+          "file": false,
+          "id": "demo-7-history",
+          "label": "Verified",
+          "name": "History report",
+          "url": "https://history-reports.example/DEMXCARZN00000007"
+        }
+      ],
+      "vin": "DEMXCARZN00000007",
+      "what": "Checks recorded"
+    },
+    {
+      "after": "https://history-reports.example/DEMXCARZN00000007",
+      "ago": "26 hours ago",
+      "at": "2026-12-24T15:00:00+00:00",
+      "before": "Not recorded",
+      "name": "2020 Larkfield Ridge Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "History report link",
+          "url": "https://history-reports.example/DEMXCARZN00000007"
+        }
+      ],
+      "vin": "DEMXCARZN00000007",
+      "what": "History report link added"
+    },
+    {
+      "after": "Confidence: B; Main concern: The listing does not mention the August 2024 damage; Questions to ask: 3 saved; Reasons for the score: 6 saved; Summary: Rejected. The history report shows structural damage from August 2024, and the listing leaves it out.",
+      "ago": "26 hours ago",
+      "at": "2026-12-24T15:00:00+00:00",
+      "before": "Not recorded",
+      "name": "2020 Larkfield Ridge Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "Research notes",
+          "url": null
+        }
+      ],
+      "vin": "DEMXCARZN00000007",
+      "what": "Research notes updated"
+    },
+    {
+      "after": "Dec 24, 2026, 3:00 PM UTC",
+      "ago": "26 hours ago",
+      "at": "2026-12-24T15:00:00+00:00",
+      "before": "Nov 25, 2026, 5:00 PM UTC",
+      "name": "2020 Larkfield Ridge Hybrid",
+      "note": null,
+      "routine": true,
+      "sources": [
+        {
+          "checked_ago": "26 hours ago",
+          "checked_at": "2026-12-24T15:00:00+00:00",
+          "claim": "Price, mileage and equipment as listed",
+          "file": false,
+          "id": "demo-7-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://larkfield-harbor-falls.example/used/7"
+        }
+      ],
+      "vin": "DEMXCARZN00000007",
+      "what": "Seen listed"
+    },
+    {
+      "after": "Price, mileage and equipment as listed",
+      "ago": "26 hours ago",
+      "at": "2026-12-24T15:00:00+00:00",
+      "before": "Not on record",
+      "name": "2020 Larkfield Ridge Hybrid",
+      "note": "Dealer claimed",
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "26 hours ago",
+          "checked_at": "2026-12-24T15:00:00+00:00",
+          "claim": "Price, mileage and equipment as listed",
+          "file": false,
+          "id": "demo-7-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://larkfield-harbor-falls.example/used/7"
+        }
+      ],
+      "vin": "DEMXCARZN00000007",
+      "what": "Evidence added"
+    },
+    {
+      "after": "Structural damage reported in August 2024; one owner",
+      "ago": "26 hours ago",
+      "at": "2026-12-24T15:00:00+00:00",
+      "before": "Not on record",
+      "name": "2020 Larkfield Ridge Hybrid",
+      "note": "Verified",
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "27 hours ago",
+          "checked_at": "2026-12-24T14:00:00+00:00",
+          "claim": "Structural damage reported in August 2024; one owner",
+          "file": false,
+          "id": "demo-7-history",
+          "label": "Verified",
+          "name": "History report",
+          "url": "https://history-reports.example/DEMXCARZN00000007"
+        }
+      ],
+      "vin": "DEMXCARZN00000007",
+      "what": "Evidence added"
+    },
+    {
+      "after": "$20,900, 58,800 miles",
+      "ago": "26 hours ago",
+      "at": "2026-12-24T15:00:00+00:00",
+      "before": "Not on record",
+      "name": "2020 Larkfield Ridge Hybrid",
+      "note": "Seen Dec 24, 2026, 3:00 PM UTC",
+      "routine": true,
+      "sources": [
+        {
+          "name": "Listing",
+          "url": "https://larkfield-harbor-falls.example/used/7"
+        }
+      ],
+      "vin": "DEMXCARZN00000007",
+      "what": "Listing observed"
+    },
+    {
+      "after": "$19,995, 94,100 miles",
+      "ago": "2 days ago",
+      "at": "2026-12-23T17:00:00+00:00",
+      "before": "Not on record",
+      "name": "2019 Larkfield Vale Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "Dealer listing",
+          "url": null
+        }
+      ],
+      "vin": "DEMXCARZN00000004",
+      "what": "New car"
+    },
+    {
+      "after": "$19,995, 94,100 miles",
+      "ago": "2 days ago",
+      "at": "2026-12-23T17:00:00+00:00",
+      "before": "Not on record",
+      "name": "2019 Larkfield Vale Hybrid",
+      "note": "Seen Dec 23, 2026, 5:00 PM UTC",
+      "routine": true,
+      "sources": [
+        {
+          "name": "Listing",
+          "url": "https://quarry-road-motors.example/used/4"
+        }
+      ],
+      "vin": "DEMXCARZN00000004",
+      "what": "Listing observed"
+    },
+    {
+      "after": "51 of 53",
+      "ago": "2 days ago",
+      "at": "2026-12-23T10:00:00+00:00",
+      "before": "Not scored yet",
+      "name": "2022 Ostrander Heron Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "2 days ago",
+          "checked_at": "2026-12-23T10:00:00+00:00",
+          "claim": "Mileage and equipment; no price is shown",
+          "file": false,
+          "id": "demo-5-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://millbrook-ostrander.example/used/5"
+        },
+        {
+          "checked_ago": "2 days ago",
+          "checked_at": "2026-12-23T09:00:00+00:00",
+          "claim": "Clean title, one owner, no accidents reported",
+          "file": false,
+          "id": "demo-5-history",
+          "label": "Verified",
+          "name": "History report",
+          "url": "https://history-reports.example/DEMXCARZN00000005"
+        }
+      ],
+      "vin": "DEMXCARZN00000005",
+      "what": "Scored"
+    },
+    {
+      "after": "No flood damage, Mileage adds up, No structural damage, Clean title",
+      "ago": "2 days ago",
+      "at": "2026-12-23T10:00:00+00:00",
+      "before": "Not checked",
+      "name": "2022 Ostrander Heron Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "2 days ago",
+          "checked_at": "2026-12-23T09:00:00+00:00",
+          "claim": "Clean title, one owner, no accidents reported",
+          "file": false,
+          "id": "demo-5-history",
+          "label": "Verified",
+          "name": "History report",
+          "url": "https://history-reports.example/DEMXCARZN00000005"
+        }
+      ],
+      "vin": "DEMXCARZN00000005",
+      "what": "Checks recorded"
+    },
+    {
+      "after": "History report link: https://history-reports.example/DEMXCARZN00000005; Owners: 1",
+      "ago": "2 days ago",
+      "at": "2026-12-23T10:00:00+00:00",
+      "before": "Not recorded",
+      "name": "2022 Ostrander Heron Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "2 days ago",
+          "checked_at": "2026-12-23T09:00:00+00:00",
+          "claim": "Clean title, one owner, no accidents reported",
+          "file": false,
+          "id": "demo-5-history",
+          "label": "Verified",
+          "name": "History report",
+          "url": "https://history-reports.example/DEMXCARZN00000005"
+        }
+      ],
+      "vin": "DEMXCARZN00000005",
+      "what": "Details recorded"
+    },
+    {
+      "after": "Confidence: C; Main concern: No price published; Questions to ask: 3 saved; Reasons for the score: 6 saved; Summary: Looks strong on paper, but the dealer lists no price and nobody has confirmed it for two days.",
+      "ago": "2 days ago",
+      "at": "2026-12-23T10:00:00+00:00",
+      "before": "Not recorded",
+      "name": "2022 Ostrander Heron Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "Research notes",
+          "url": null
+        }
+      ],
+      "vin": "DEMXCARZN00000005",
+      "what": "Research notes updated"
+    },
+    {
+      "after": "Dec 23, 2026, 10:00 AM UTC",
+      "ago": "2 days ago",
+      "at": "2026-12-23T10:00:00+00:00",
+      "before": "Oct 22, 2026, 5:00 PM UTC",
+      "name": "2022 Ostrander Heron Hybrid",
+      "note": null,
+      "routine": true,
+      "sources": [
+        {
+          "checked_ago": "2 days ago",
+          "checked_at": "2026-12-23T10:00:00+00:00",
+          "claim": "Mileage and equipment; no price is shown",
+          "file": false,
+          "id": "demo-5-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://millbrook-ostrander.example/used/5"
+        }
+      ],
+      "vin": "DEMXCARZN00000005",
+      "what": "Seen listed"
+    },
+    {
+      "after": "Mileage and equipment; no price is shown",
+      "ago": "2 days ago",
+      "at": "2026-12-23T10:00:00+00:00",
+      "before": "Not on record",
+      "name": "2022 Ostrander Heron Hybrid",
+      "note": "Dealer claimed",
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "2 days ago",
+          "checked_at": "2026-12-23T10:00:00+00:00",
+          "claim": "Mileage and equipment; no price is shown",
+          "file": false,
+          "id": "demo-5-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://millbrook-ostrander.example/used/5"
+        }
+      ],
+      "vin": "DEMXCARZN00000005",
+      "what": "Evidence added"
+    },
+    {
+      "after": "Clean title, one owner, no accidents reported",
+      "ago": "2 days ago",
+      "at": "2026-12-23T10:00:00+00:00",
+      "before": "Not on record",
+      "name": "2022 Ostrander Heron Hybrid",
+      "note": "Verified",
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "2 days ago",
+          "checked_at": "2026-12-23T09:00:00+00:00",
+          "claim": "Clean title, one owner, no accidents reported",
+          "file": false,
+          "id": "demo-5-history",
+          "label": "Verified",
+          "name": "History report",
+          "url": "https://history-reports.example/DEMXCARZN00000005"
+        }
+      ],
+      "vin": "DEMXCARZN00000005",
+      "what": "Evidence added"
+    },
+    {
+      "after": "No price listed, 52,600 miles",
+      "ago": "2 days ago",
+      "at": "2026-12-23T10:00:00+00:00",
+      "before": "Not on record",
+      "name": "2022 Ostrander Heron Hybrid",
+      "note": "Seen Dec 23, 2026, 10:00 AM UTC",
+      "routine": true,
+      "sources": [
+        {
+          "name": "Listing",
+          "url": "https://millbrook-ostrander.example/used/5"
+        }
+      ],
+      "vin": "DEMXCARZN00000005",
+      "what": "Listing observed"
+    },
+    {
+      "after": "36 of 43",
+      "ago": "3 days ago",
+      "at": "2026-12-22T17:12:00+00:00",
+      "before": "Not scored yet",
+      "name": "2021 Ostrander Heron",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "3 days ago",
+          "checked_at": "2026-12-22T14:00:00+00:00",
+          "claim": "Price, mileage, owner count and equipment as the listing showed them",
+          "file": false,
+          "id": "demo-6-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://millbrook-ostrander.example/used/6"
+        }
+      ],
+      "vin": "DEMXCARZN00000006",
+      "what": "Scored"
+    },
+    {
+      "after": "https://history-reports.example/DEMXCARZN00000006",
+      "ago": "3 days ago",
+      "at": "2026-12-22T17:12:00+00:00",
+      "before": "Not recorded",
+      "name": "2021 Ostrander Heron",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "History report link",
+          "url": "https://history-reports.example/DEMXCARZN00000006"
+        }
+      ],
+      "vin": "DEMXCARZN00000006",
+      "what": "History report link added"
+    },
+    {
+      "after": "Confidence: C; Main concern: Listing removed three days ago; Questions to ask: 3 saved; Reasons for the score: 5 saved; Summary: The listing page is gone. That does not prove it sold.",
+      "ago": "3 days ago",
+      "at": "2026-12-22T17:12:00+00:00",
+      "before": "Not recorded",
+      "name": "2021 Ostrander Heron",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "Research notes",
+          "url": null
+        }
+      ],
+      "vin": "DEMXCARZN00000006",
+      "what": "Research notes updated"
+    },
+    {
+      "after": "Dec 22, 2026, 2:00 PM UTC",
+      "ago": "3 days ago",
+      "at": "2026-12-22T17:12:00+00:00",
+      "before": "Dec 3, 2026, 5:00 PM UTC",
+      "name": "2021 Ostrander Heron",
+      "note": null,
+      "routine": true,
+      "sources": [
+        {
+          "checked_ago": "3 days ago",
+          "checked_at": "2026-12-22T14:00:00+00:00",
+          "claim": "Price, mileage, owner count and equipment as the listing showed them",
+          "file": false,
+          "id": "demo-6-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://millbrook-ostrander.example/used/6"
+        }
+      ],
+      "vin": "DEMXCARZN00000006",
+      "what": "Seen listed"
+    },
+    {
+      "after": "Price, mileage, owner count and equipment as the listing showed them",
+      "ago": "3 days ago",
+      "at": "2026-12-22T17:12:00+00:00",
+      "before": "Not on record",
+      "name": "2021 Ostrander Heron",
+      "note": "Dealer claimed",
+      "routine": false,
+      "sources": [
+        {
+          "checked_ago": "3 days ago",
+          "checked_at": "2026-12-22T14:00:00+00:00",
+          "claim": "Price, mileage, owner count and equipment as the listing showed them",
+          "file": false,
+          "id": "demo-6-listing",
+          "label": "Dealer claimed",
+          "name": "Dealer listing",
+          "url": "https://millbrook-ostrander.example/used/6"
+        }
+      ],
+      "vin": "DEMXCARZN00000006",
+      "what": "Evidence added"
+    },
+    {
+      "after": "Status unconfirmed",
+      "ago": "3 days ago",
+      "at": "2026-12-22T17:00:00+00:00",
+      "before": "Active",
+      "name": "2021 Ostrander Heron",
+      "note": "Not proof it sold",
+      "routine": false,
+      "sources": [
+        {
+          "name": "Dealer listing",
+          "url": "https://millbrook-ostrander.example/used/6"
+        }
+      ],
+      "vin": "DEMXCARZN00000006",
+      "what": "Listing gone"
+    },
+    {
+      "after": "Listing gone, status unconfirmed",
+      "ago": "3 days ago",
+      "at": "2026-12-22T17:00:00+00:00",
+      "before": "Not on record",
+      "name": "2021 Ostrander Heron",
+      "note": "Seen Dec 22, 2026, 5:00 PM UTC",
+      "routine": true,
+      "sources": [
+        {
+          "name": "Listing",
+          "url": "https://millbrook-ostrander.example/used/6"
+        }
+      ],
+      "vin": "DEMXCARZN00000006",
+      "what": "Listing observed"
+    },
+    {
+      "after": "$25,800, 39,900 miles",
+      "ago": "8 days ago",
+      "at": "2026-12-17T17:00:00+00:00",
+      "before": "Not on record",
+      "name": "2022 Larkfield Ridge",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "Dealer listing",
+          "url": "https://larkfield-stony-point.example/used/3"
+        }
+      ],
+      "vin": "DEMXCARZN00000003",
+      "what": "New car"
+    },
+    {
+      "after": "$25,800, 39,900 miles",
+      "ago": "8 days ago",
+      "at": "2026-12-17T17:00:00+00:00",
+      "before": "Not on record",
+      "name": "2022 Larkfield Ridge",
+      "note": "Seen Dec 17, 2026, 5:00 PM UTC",
+      "routine": true,
+      "sources": [
+        {
+          "name": "Listing",
+          "url": "https://larkfield-stony-point.example/used/3"
+        }
+      ],
+      "vin": "DEMXCARZN00000003",
+      "what": "Listing observed"
+    },
+    {
+      "after": "$23,900, 48,200 miles",
+      "ago": "19 days ago",
+      "at": "2026-12-06T17:00:00+00:00",
+      "before": "Not on record",
+      "name": "2021 Larkfield Ridge Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "Dealer listing",
+          "url": null
+        }
+      ],
+      "vin": "DEMXCARZN00000001",
+      "what": "New car"
+    },
+    {
+      "after": "$23,900, 48,200 miles",
+      "ago": "19 days ago",
+      "at": "2026-12-06T17:00:00+00:00",
+      "before": "Not on record",
+      "name": "2021 Larkfield Ridge Hybrid",
+      "note": "Seen Dec 6, 2026, 5:00 PM UTC",
+      "routine": true,
+      "sources": [
+        {
+          "name": "Listing",
+          "url": "https://larkfield-harbor-falls.example/used/1"
+        }
+      ],
+      "vin": "DEMXCARZN00000001",
+      "what": "Listing observed"
+    },
+    {
+      "after": "$21,900, 66,000 miles",
+      "ago": "22 days ago",
+      "at": "2026-12-03T17:00:00+00:00",
+      "before": "Not on record",
+      "name": "2021 Ostrander Heron",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "Dealer listing",
+          "url": null
+        }
+      ],
+      "vin": "DEMXCARZN00000006",
+      "what": "New car"
+    },
+    {
+      "after": "$21,900, 66,000 miles",
+      "ago": "22 days ago",
+      "at": "2026-12-03T17:00:00+00:00",
+      "before": "Not on record",
+      "name": "2021 Ostrander Heron",
+      "note": "Seen Dec 3, 2026, 5:00 PM UTC",
+      "routine": true,
+      "sources": [
+        {
+          "name": "Listing",
+          "url": "https://millbrook-ostrander.example/used/6"
+        }
+      ],
+      "vin": "DEMXCARZN00000006",
+      "what": "Listing observed"
+    },
+    {
+      "after": "$20,900, 58,800 miles",
+      "ago": "30 days ago",
+      "at": "2026-11-25T17:00:00+00:00",
+      "before": "Not on record",
+      "name": "2020 Larkfield Ridge Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "Dealer listing",
+          "url": null
+        }
+      ],
+      "vin": "DEMXCARZN00000007",
+      "what": "New car"
+    },
+    {
+      "after": "$20,900, 58,800 miles",
+      "ago": "30 days ago",
+      "at": "2026-11-25T17:00:00+00:00",
+      "before": "Not on record",
+      "name": "2020 Larkfield Ridge Hybrid",
+      "note": "Seen Nov 25, 2026, 5:00 PM UTC",
+      "routine": true,
+      "sources": [
+        {
+          "name": "Listing",
+          "url": "https://larkfield-harbor-falls.example/used/7"
+        }
+      ],
+      "vin": "DEMXCARZN00000007",
+      "what": "Listing observed"
+    },
+    {
+      "after": "$23,650, 71,300 miles",
+      "ago": "37 days ago",
+      "at": "2026-11-18T17:00:00+00:00",
+      "before": "Not on record",
+      "name": "2020 Ostrander Heron Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "Dealer listing",
+          "url": null
+        }
+      ],
+      "vin": "DEMXCARZN00000002",
+      "what": "New car"
+    },
+    {
+      "after": "$23,650, 71,300 miles",
+      "ago": "37 days ago",
+      "at": "2026-11-18T17:00:00+00:00",
+      "before": "Not on record",
+      "name": "2020 Ostrander Heron Hybrid",
+      "note": "Seen Nov 18, 2026, 5:00 PM UTC",
+      "routine": true,
+      "sources": [
+        {
+          "name": "Listing",
+          "url": "https://millbrook-ostrander.example/used/2"
+        }
+      ],
+      "vin": "DEMXCARZN00000002",
+      "what": "Listing observed"
+    },
+    {
+      "after": "Franchise, 18 min away",
+      "ago": "64 days ago",
+      "at": "2026-10-22T17:00:00+00:00",
+      "before": "Not on record",
+      "name": "Larkfield of Harbor Falls",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "Dealer site",
+          "url": "https://larkfield-harbor-falls.example/"
+        }
+      ],
+      "vin": null,
+      "what": "Dealer added"
+    },
+    {
+      "after": "Franchise, 40 min away",
+      "ago": "64 days ago",
+      "at": "2026-10-22T17:00:00+00:00",
+      "before": "Not on record",
+      "name": "Millbrook Ostrander",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "Dealer site",
+          "url": "https://millbrook-ostrander.example/"
+        }
+      ],
+      "vin": null,
+      "what": "Dealer added"
+    },
+    {
+      "after": "Independent, 55 min away",
+      "ago": "64 days ago",
+      "at": "2026-10-22T17:00:00+00:00",
+      "before": "Not on record",
+      "name": "Quarry Road Motors",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "Dealer site",
+          "url": "https://quarry-road-motors.example/"
+        }
+      ],
+      "vin": null,
+      "what": "Dealer added"
+    },
+    {
+      "after": "Franchise, 58 min away",
+      "ago": "64 days ago",
+      "at": "2026-10-22T17:00:00+00:00",
+      "before": "Not on record",
+      "name": "Larkfield of Stony Point",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "Dealer site",
+          "url": "https://larkfield-stony-point.example/"
+        }
+      ],
+      "vin": null,
+      "what": "Dealer added"
+    },
+    {
+      "after": "Franchise, other brand, 33 min away",
+      "ago": "64 days ago",
+      "at": "2026-10-22T17:00:00+00:00",
+      "before": "Not on record",
+      "name": "Tidewater Family Autos",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "Dealer site",
+          "url": "https://tidewater-family-autos.example/"
+        }
+      ],
+      "vin": null,
+      "what": "Dealer added"
+    },
+    {
+      "after": "Franchise, 61 min away",
+      "ago": "64 days ago",
+      "at": "2026-10-22T17:00:00+00:00",
+      "before": "Not on record",
+      "name": "Pinehurst Ostrander",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "Dealer site",
+          "url": "https://pinehurst-ostrander.example/"
+        }
+      ],
+      "vin": null,
+      "what": "Dealer added"
+    },
+    {
+      "after": "No price listed, 52,600 miles",
+      "ago": "64 days ago",
+      "at": "2026-10-22T17:00:00+00:00",
+      "before": "Not on record",
+      "name": "2022 Ostrander Heron Hybrid",
+      "note": null,
+      "routine": false,
+      "sources": [
+        {
+          "name": "Dealer listing",
+          "url": null
+        }
+      ],
+      "vin": "DEMXCARZN00000005",
+      "what": "New car"
+    },
+    {
+      "after": "No price listed, 52,600 miles",
+      "ago": "64 days ago",
+      "at": "2026-10-22T17:00:00+00:00",
+      "before": "Not on record",
+      "name": "2022 Ostrander Heron Hybrid",
+      "note": "Seen Oct 22, 2026, 5:00 PM UTC",
+      "routine": true,
+      "sources": [
+        {
+          "name": "Listing",
+          "url": "https://millbrook-ostrander.example/used/5"
+        }
+      ],
+      "vin": "DEMXCARZN00000005",
+      "what": "Listing observed"
+    }
+  ],
+  "must_haves_set_up": true,
+  "now": "2026-12-25T17:00:00+00:00",
+  "queue": [
+    {
+      "field": "drivetrain",
+      "kind": "conflict",
+      "name": "2022 Larkfield Ridge",
+      "options": [
+        {
+          "source": "Dealer listing",
+          "text": "AWD",
+          "url": "https://larkfield-stony-point.example/used/3",
+          "value": "AWD"
+        },
+        {
+          "source": "Window sticker",
+          "text": "FWD",
+          "url": "https://window-stickers.example/DEMXCARZN00000003",
+          "value": "FWD"
+        }
+      ],
+      "question": "Which source is right about all-wheel drive?",
+      "vin": "DEMXCARZN00000003",
+      "why": "Dealer listing says AWD. Window sticker says FWD. It is a must-have, so this car waits."
+    },
+    {
+      "kind": "step",
+      "name": "2021 Larkfield Ridge Hybrid",
+      "question": "Make this a finalist?",
+      "step": "documents",
+      "vin": "DEMXCARZN00000001",
+      "why": "Not checked yet: condition. Main concern: The tires are original at 48,200 miles. The next step is asking the dealer for documents."
+    },
+    {
+      "kind": "step",
+      "name": "2020 Ostrander Heron Hybrid",
+      "question": "Approve deeper checks on this car?",
+      "step": "deeper-checks",
+      "vin": "DEMXCARZN00000002",
+      "why": "Price fell $1,200. Not checked yet: service records, condition. Main concern: The May 2023 rear damage has no repair invoice. The next step is reading its full history and service records."
+    }
+  ],
+  "queue_empty": null,
+  "queue_later": 0,
+  "rubric": {
+    "condition": 10,
+    "dealer": 3,
+    "fit": 7,
+    "history": 18,
+    "mileage": 10,
+    "ownership": 5,
+    "powertrain": 10,
+    "price": 15,
+    "service": 22
+  },
+  "since": {
+    "changes": [
+      {
+        "at": "2026-12-25T11:00:00+00:00",
+        "kind": "price_cut",
+        "name": "2020 Ostrander Heron Hybrid",
+        "text": "$23,650 to $22,450",
+        "vin": "DEMXCARZN00000002"
+      },
+      {
+        "at": "2026-12-25T08:00:00+00:00",
+        "kind": "conflict",
+        "name": "2022 Larkfield Ridge",
+        "text": "sources disagree about all-wheel drive",
+        "vin": "DEMXCARZN00000003"
+      },
+      {
+        "at": "2026-12-23T17:00:00+00:00",
+        "kind": "new_car",
+        "name": "2019 Larkfield Vale Hybrid",
+        "text": "found",
+        "vin": "DEMXCARZN00000004"
+      },
+      {
+        "at": "2026-12-22T17:00:00+00:00",
+        "kind": "gone",
+        "name": "2021 Ostrander Heron",
+        "text": "listing page is gone, which does not prove it sold",
+        "vin": "DEMXCARZN00000006"
+      }
+    ],
+    "first_visit": false,
+    "start": "2026-12-18T17:00:00+00:00"
+  },
+  "tables": [
+    {
+      "count": 7,
+      "key": "vehicles",
+      "label": "Cars"
+    },
+    {
+      "count": 6,
+      "key": "dealers",
+      "label": "Dealers"
+    },
+    {
+      "count": 16,
+      "key": "evidence",
+      "label": "Evidence"
+    },
+    {
+      "count": 14,
+      "key": "observations",
+      "label": "Listing observations"
+    },
+    {
+      "count": 0,
+      "key": "decisions",
+      "label": "Decisions"
+    },
+    {
+      "count": 58,
+      "key": "changes",
+      "label": "Changes"
+    },
+    {
+      "count": 0,
+      "key": "research_requests",
+      "label": "Research requests"
+    },
+    {
+      "count": 0,
+      "key": "notes",
+      "label": "Notes"
+    }
+  ]
+}
