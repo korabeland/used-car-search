@@ -4,6 +4,22 @@ A method for buying a used car with an AI agent doing the research and you makin
 
 You write down what you want in plain English. Your agent (Claude Code, Codex, or any agent that can read files and browse the web) maps the dealers near you, finds matching cars, checks their histories, and drafts the questions to ask. It stops at each step for your approval, and it never contacts a dealer or makes an offer for you.
 
+## See it with invented cars
+
+Download or clone this repo, open a terminal in its folder, and run:
+
+```
+python3 service/server.py --demo
+```
+
+It needs Python 3.9 or newer and nothing else. The page opens in your browser, or go to the address it prints. It shows seven invented cars from six invented dealers. You can approve, reject and settle things freely: the demo lives in memory, never opens a real search, and forgets everything when you stop it with Control and C.
+
+![The Cars screen in demo mode. A banner says every car is invented. Three questions wait for an answer, then a line of changes since the last visit, then the cars grouped by stage, each with its price, points, must-haves and when it was last seen.](docs/images/cars.png)
+
+Click a car to see where every point came from, what is still unchecked, what to ask the dealer, and which source backs each claim.
+
+![One car open in a side panel. All-wheel drive is in dispute between the dealer listing and the window sticker, so the Approve button is off until one is picked. Each score has a reason and a link to its source.](docs/images/car-details.png)
+
 ## Why this exists
 
 Agents are fast at the tedious parts of a car search: checking dozens of dealer sites, reading history reports, tracking price changes. Left to their own habits, they also do three things you don't want:
@@ -16,12 +32,12 @@ This repo is a contract that prevents those things. Unknowns stay unknown, score
 
 ## How to use it
 
-1. Copy this repo (use the green "Use this template" or "Fork" button, or clone it).
+1. Copy this repo with the green "Use this template" button and choose **Private**. Don't use "Fork" for a real search: a fork of a public repo is always public.
 2. Fill in [search-brief.md](search-brief.md): where you are, how far you'll drive, your budget, the cars you want, and your must-haves. There's a [filled-in example](examples/easton-md/search-brief.md).
 3. Open the folder in your agent and say: *"Read AGENTS.md and start the search."*
-4. Approve, adjust or reject at each gate.
+4. Approve, adjust or reject at each gate. To answer on the Cars screen instead of in chat, run `python3 service/server.py` and open http://127.0.0.1:4173. It starts empty and fills in as your agent saves findings.
 
-Your working files (dealer list, candidates, dossiers) go in `my-search/`, which git ignores so you don't publish the cars you're looking at. Your filled-in brief contains your location and budget, so keep your copy private if that matters to you.
+**Keep your copy private once the brief is filled in.** `search-brief.md` holds your location and budget, and git saves it with the project. Your working files (dealer list, candidates, dossiers) go in `my-search/`, and the database is `service/search.sqlite`. Git ignores both.
 
 ## The steps
 
@@ -48,7 +64,8 @@ The full method, including the scoring rubric, is in [docs/workflow.md](docs/wor
 | [docs/workflow.md](docs/workflow.md) | The method: gates, evidence rules, scoring |
 | [templates/](templates/) | Column layouts for dealer, candidate and review tables, and the per-car dossier |
 | [service/](service/) | Optional local database and API that keeps one record per car and logs every change and decision (Python, no installs needed) |
-| [docs/dashboard-spec.md](docs/dashboard-spec.md) | Design for a dashboard that isn't built yet |
+| [dashboard/](dashboard/) | The Cars screen the service shows in your browser |
+| [docs/dashboard-spec.md](docs/dashboard-spec.md) | Design for the whole dashboard. The Cars screen is built; the Compare, Dealers and Changes tabs are not |
 | [examples/easton-md/](examples/easton-md/) | The real search this came from, with personal details removed |
 
 To run the service's tests: `python3 -m unittest discover tests`
@@ -59,7 +76,7 @@ Every car is scored out of 100 across history, service records, price, mileage, 
 
 `Known 54/68 · Maximum 86 · Coverage 68%`
 
-That reads: 54 points earned out of the 68 that could be checked so far; the car could still reach 86; 68% of the evidence is in. A thin listing can't outrank a well-documented car, and no assumed discount ever improves a price score.
+The Cars screen writes the same thing as "54 of 68, 68% checked, could still reach 86". That reads: 54 points earned out of the 68 that could be checked so far; the car could still reach 86; 68% of the evidence is in. A thin listing can't outrank a well-documented car, and no assumed discount ever improves a price score.
 
 ## Not advice
 

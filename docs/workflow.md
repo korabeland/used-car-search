@@ -214,7 +214,7 @@ No car can be called a top candidate below confidence B.
 
 ## What you see
 
-Until there is a dashboard (see [dashboard-spec.md](dashboard-spec.md)), the agent produces these as markdown and CSV files in `my-search/`.
+If you run the local service (see [service/README.md](../service/README.md)), its Cars screen shows the shortlist, each car's dossier and the decisions waiting for you. Dealer coverage has no screen yet, so the agent produces it as markdown and CSV files in `my-search/`. Without the service, the agent produces all of these there.
 
 ### Candidate shortlist
 

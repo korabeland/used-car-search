@@ -1,8 +1,16 @@
-# Dashboard design (planned)
+# Dashboard design (partly built)
 
 ## Status
 
-This is the target design for an optional local dashboard. Nothing described here is built in this repo yet. The local service in `service/` already provides the data API a dashboard would read (`GET /api/state`, `POST /api/import`, `POST /api/decision`, `POST /api/research-request`, `GET /api/export`). Until a dashboard exists, agents produce the same views as markdown and CSV in `my-search/`. Examples below are illustrative, not live findings, and the sections should not be read as a claim that any proposed feature or research is complete.
+This is the target design for the optional local dashboard. One of its four tabs is built.
+
+| Part | Status |
+|---|---|
+| Cars: decision queue, changes since your last visit, cars by stage, filters, car panel, decisions, settling a disagreement, notes, reload | Built, in `dashboard/` |
+| Demo with invented cars (`python3 service/server.py --demo`) | Built |
+| Compare, Dealers and Changes tabs, printable call sheets, CSV export for every table | Not built |
+
+Where the built Cars screen differs from the design below, the screen is right: it has no row of count cards, no urgency column and no detailed table, and it ranks by points earned within each stage. [service/README.md](../service/README.md) describes what it does today. For the parts that are not built, agents produce the same views as markdown and CSV in `my-search/`. Examples below are illustrative, not live findings.
 
 The default screen is an action queue, not a collection of charts. Its job is to answer:
 
