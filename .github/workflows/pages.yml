@@ -1,0 +1,83 @@
+name: Publish demo page
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'korabeland/used-car-search'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build static demo site
+        run: |
+          python3 - <<'PY'
+          import importlib.util
+          import json
+          import shutil
+          from datetime import datetime
+          from pathlib import Path
+
+          spec = importlib.util.spec_from_file_location('car_service', Path('service/server.py'))
+          service = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(service)
+
+          saved_path = Path('service/demo-view.json')
+          saved = json.loads(saved_path.read_text(encoding='utf-8'))
+          rebuilt = service.demo_view(Path('service/demo.json'), at=datetime.fromisoformat(saved['now']))
+          if saved != rebuilt:
+              raise SystemExit('service/demo-view.json is out of date; run python3 service/server.py --write-demo-view service/demo-view.json')
+
+          site = Path('_site')
+          if site.exists():
+              shutil.rmtree(site)
+          site.mkdir()
+          for name in ('index.html', 'app.css', 'app.js', 'tabs.js', 'icon.svg'):
+              shutil.copy2(Path('dashboard') / name, site / name)
+          shutil.copy2(saved_path, site / 'demo-view.json')
+
+          html_path = site / 'index.html'
+          html = html_path.read_text(encoding='utf-8')
+          meta = '<meta name="car-search-demo" content="demo-view.json">'
+          if '</head>' not in html:
+              raise SystemExit('dashboard/index.html is missing </head>')
+          html_path.write_text(html.replace('</head>', meta + '\n</head>', 1), encoding='utf-8')
+          PY
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.repository == 'korabeland/used-car-search'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

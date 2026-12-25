@@ -6,13 +6,15 @@ You write down what you want in plain English. Your agent (Claude Code, Codex, o
 
 ## See it with invented cars
 
-Download or clone this repo, open a terminal in its folder, and run:
+[Open the live demo](https://korabeland.github.io/used-car-search/) to click through seven invented cars from six invented dealers in your browser. Every car, dealer, price and link is invented, and your clicks stay only in that browser tab. Copies made with "Use this template" do not publish a public page or run a failing workflow, so a filled-in search brief cannot be published this way.
+
+To run the same dashboard on your own computer, download or clone this repo, open a terminal in its folder, and run:
 
 ```
 python3 service/server.py --demo
 ```
 
-It needs Python 3.9 or newer and nothing else. The page opens in your browser, or go to the address it prints. It shows seven invented cars from six invented dealers. You can approve, reject and settle things freely: the demo lives in memory, never opens a real search, and forgets everything when you stop it with Control and C.
+It needs Python 3.9 or newer and nothing else. The page opens in your browser, or go to the address it prints. You can approve, reject, settle things and download CSV files freely: the demo lives in memory, never opens a real search, and forgets everything when you stop it with Control and C.
 
 ![The Cars screen in demo mode. A banner says every car is invented. Three questions wait for an answer, then a line of changes since the last visit, then the cars grouped by stage, each with its price, points, must-haves and when it was last seen.](docs/images/cars.png)
 

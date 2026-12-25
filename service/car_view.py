@@ -2,9 +2,13 @@
 
 Everything here is computed on each read and nothing is stored, so a screen can never disagree with the log.
 """
+from contextvars import ContextVar
 import re
 from datetime import datetime, timedelta
 from urllib.parse import urlparse
+
+# Set to timezone.utc only when exporting the deterministic demo snapshot, so every machine matches.
+VIEW_TZ = ContextVar('view_tz', default=None)
 
 STEPS = ('deeper-checks', 'documents', 'visit', 'offer')
 # The stage a car has completed decides which step the person is asked about next. An unrecorded or unrecognized
@@ -60,7 +64,9 @@ def moment(value):
         return None
     try:
         # Python before 3.11 cannot read a trailing Z.
-        return datetime.fromisoformat(re.sub(r'[Zz]$', '+00:00', value.strip())).astimezone()
+        stamp = datetime.fromisoformat(re.sub(r'[Zz]$', '+00:00', value.strip()))
+        tz = VIEW_TZ.get()
+        return stamp.astimezone(tz) if tz is not None else stamp.astimezone()
     except (ValueError, OverflowError, OSError):
         return None
 
