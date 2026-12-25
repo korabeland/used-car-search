@@ -114,6 +114,7 @@
       "vin": "DEMXCARZN00000005",
       "dealer_id": "millbrook-ostrander",
       "listing_url": "https://millbrook-ostrander.example/used/5",
+      "stock_number": "MO-1066",
       "year": 2022,
       "make": "Ostrander",
       "model": "Heron",
@@ -136,6 +137,21 @@
        "hours_ago": 1536
       }
      }
+    ],
+    "observations": [
+     {
+      "id": "demo-5-seen-first",
+      "vin": "DEMXCARZN00000005",
+      "dealer_id": "millbrook-ostrander",
+      "listing_url": "https://millbrook-ostrander.example/used/5",
+      "observed_at": {
+       "hours_ago": 1536
+      },
+      "availability": "active",
+      "mileage": 52600,
+      "stock_number": "MO-1066",
+      "observation_agent": "Inventory search"
+     }
     ]
    }
   },
@@ -147,6 +163,7 @@
       "vin": "DEMXCARZN00000002",
       "dealer_id": "millbrook-ostrander",
       "listing_url": "https://millbrook-ostrander.example/used/2",
+      "stock_number": "MO-1184",
       "year": 2020,
       "make": "Ostrander",
       "model": "Heron",
@@ -170,6 +187,22 @@
        "hours_ago": 888
       }
      }
+    ],
+    "observations": [
+     {
+      "id": "demo-2-seen-first",
+      "vin": "DEMXCARZN00000002",
+      "dealer_id": "millbrook-ostrander",
+      "listing_url": "https://millbrook-ostrander.example/used/2",
+      "observed_at": {
+       "hours_ago": 888
+      },
+      "availability": "active",
+      "asking_price": 23650,
+      "mileage": 71300,
+      "stock_number": "MO-1184",
+      "observation_agent": "Inventory search"
+     }
     ]
    }
   },
@@ -181,6 +214,7 @@
       "vin": "DEMXCARZN00000007",
       "dealer_id": "larkfield-harbor-falls",
       "listing_url": "https://larkfield-harbor-falls.example/used/7",
+      "stock_number": "HF-2051",
       "year": 2020,
       "make": "Larkfield",
       "model": "Ridge",
@@ -204,6 +238,22 @@
        "hours_ago": 720
       }
      }
+    ],
+    "observations": [
+     {
+      "id": "demo-7-seen-first",
+      "vin": "DEMXCARZN00000007",
+      "dealer_id": "larkfield-harbor-falls",
+      "listing_url": "https://larkfield-harbor-falls.example/used/7",
+      "observed_at": {
+       "hours_ago": 720
+      },
+      "availability": "active",
+      "asking_price": 20900,
+      "mileage": 58800,
+      "stock_number": "HF-2051",
+      "observation_agent": "Inventory search"
+     }
     ]
    }
   },
@@ -215,6 +265,7 @@
       "vin": "DEMXCARZN00000006",
       "dealer_id": "millbrook-ostrander",
       "listing_url": "https://millbrook-ostrander.example/used/6",
+      "stock_number": "MO-1139",
       "year": 2021,
       "make": "Ostrander",
       "model": "Heron",
@@ -238,6 +289,22 @@
        "hours_ago": 528
       }
      }
+    ],
+    "observations": [
+     {
+      "id": "demo-6-seen-first",
+      "vin": "DEMXCARZN00000006",
+      "dealer_id": "millbrook-ostrander",
+      "listing_url": "https://millbrook-ostrander.example/used/6",
+      "observed_at": {
+       "hours_ago": 528
+      },
+      "availability": "active",
+      "asking_price": 21900,
+      "mileage": 66000,
+      "stock_number": "MO-1139",
+      "observation_agent": "Inventory search"
+     }
     ]
    }
   },
@@ -249,6 +316,7 @@
       "vin": "DEMXCARZN00000001",
       "dealer_id": "larkfield-harbor-falls",
       "listing_url": "https://larkfield-harbor-falls.example/used/1",
+      "stock_number": "HF-2107",
       "year": 2021,
       "make": "Larkfield",
       "model": "Ridge",
@@ -272,6 +340,22 @@
        "hours_ago": 456
       }
      }
+    ],
+    "observations": [
+     {
+      "id": "demo-1-seen-first",
+      "vin": "DEMXCARZN00000001",
+      "dealer_id": "larkfield-harbor-falls",
+      "listing_url": "https://larkfield-harbor-falls.example/used/1",
+      "observed_at": {
+       "hours_ago": 456
+      },
+      "availability": "active",
+      "asking_price": 23900,
+      "mileage": 48200,
+      "stock_number": "HF-2107",
+      "observation_agent": "Inventory search"
+     }
     ]
    }
   },
@@ -283,6 +367,7 @@
       "vin": "DEMXCARZN00000003",
       "dealer_id": "larkfield-stony-point",
       "listing_url": "https://larkfield-stony-point.example/used/3",
+      "stock_number": "SP-3320",
       "year": 2022,
       "make": "Larkfield",
       "model": "Ridge",
@@ -307,6 +392,22 @@
        "hours_ago": 192
       }
      }
+    ],
+    "observations": [
+     {
+      "id": "demo-3-seen-first",
+      "vin": "DEMXCARZN00000003",
+      "dealer_id": "larkfield-stony-point",
+      "listing_url": "https://larkfield-stony-point.example/used/3",
+      "observed_at": {
+       "hours_ago": 192
+      },
+      "availability": "active",
+      "asking_price": 25800,
+      "mileage": 39900,
+      "stock_number": "SP-3320",
+      "observation_agent": "Inventory search"
+     }
     ]
    }
   },
@@ -317,6 +418,34 @@
      {
       "vin": "DEMXCARZN00000006",
       "status": "unavailable (status unconfirmed)",
+      "fact_source": {
+       "name": "Dealer listing",
+       "url": "https://millbrook-ostrander.example/used/6"
+      }
+     }
+    ],
+    "observations": [
+     {
+      "id": "demo-6-seen-latest",
+      "vin": "DEMXCARZN00000006",
+      "dealer_id": "millbrook-ostrander",
+      "listing_url": "https://millbrook-ostrander.example/used/6",
+      "observed_at": {
+       "hours_ago": 72
+      },
+      "availability": "unavailable (status unconfirmed)",
+      "observation_agent": "Inventory search",
+      "notes": "The listing page is gone. No proof that it sold."
+     }
+    ]
+   }
+  },
+  {
+   "hours_ago": 71.8,
+   "import": {
+    "vehicles": [
+     {
+      "vin": "DEMXCARZN00000006",
       "last_confirmed_active_at": {
        "hours_ago": 75
       },
@@ -431,7 +560,8 @@
        "fit",
        "drivetrain",
        "reverse_camera",
-       "heated_seats"
+       "heated_seats",
+       "status"
       ],
       "source_url": "https://millbrook-ostrander.example/used/5",
       "retrieved_at": {
@@ -456,6 +586,21 @@
       "retrieved_at": {
        "hours_ago": 56
       }
+     }
+    ],
+    "observations": [
+     {
+      "id": "demo-5-seen-latest",
+      "vin": "DEMXCARZN00000005",
+      "dealer_id": "millbrook-ostrander",
+      "listing_url": "https://millbrook-ostrander.example/used/5",
+      "observed_at": {
+       "hours_ago": 55
+      },
+      "availability": "active",
+      "mileage": 52600,
+      "stock_number": "MO-1066",
+      "observation_agent": "Inventory search"
      }
     ]
    }
@@ -488,6 +633,21 @@
       "last_confirmed_active_at": {
        "hours_ago": 48
       }
+     }
+    ],
+    "observations": [
+     {
+      "id": "demo-4-seen-first",
+      "vin": "DEMXCARZN00000004",
+      "dealer_id": "quarry-road-motors",
+      "listing_url": "https://quarry-road-motors.example/used/4",
+      "observed_at": {
+       "hours_ago": 48
+      },
+      "availability": "active",
+      "asking_price": 19995,
+      "mileage": 94100,
+      "observation_agent": "Inventory search"
      }
     ]
    }
@@ -583,6 +743,22 @@
        "hours_ago": 27
       }
      }
+    ],
+    "observations": [
+     {
+      "id": "demo-7-seen-latest",
+      "vin": "DEMXCARZN00000007",
+      "dealer_id": "larkfield-harbor-falls",
+      "listing_url": "https://larkfield-harbor-falls.example/used/7",
+      "observed_at": {
+       "hours_ago": 26
+      },
+      "availability": "active",
+      "asking_price": 20900,
+      "mileage": 58800,
+      "stock_number": "HF-2051",
+      "observation_agent": "Inventory search"
+     }
     ]
    }
   },
@@ -642,6 +818,21 @@
        "hours_ago": 20
       }
      }
+    ],
+    "observations": [
+     {
+      "id": "demo-4-seen-latest",
+      "vin": "DEMXCARZN00000004",
+      "dealer_id": "quarry-road-motors",
+      "listing_url": "https://quarry-road-motors.example/used/4",
+      "observed_at": {
+       "hours_ago": 20
+      },
+      "availability": "active",
+      "asking_price": 19995,
+      "mileage": 94100,
+      "observation_agent": "Inventory search"
+     }
     ]
    }
   },
@@ -655,7 +846,73 @@
       "fact_source": {
        "name": "Window sticker",
        "url": "https://window-stickers.example/DEMXCARZN00000003"
+      }
+     }
+    ],
+    "evidence": [
+     {
+      "id": "demo-3-listing",
+      "vin": "DEMXCARZN00000003",
+      "source": "Dealer listing",
+      "claim": "Price and mileage; says AWD",
+      "status": "Conflicting",
+      "supports": [
+       "price",
+       "asking_price",
+       "mileage",
+       "powertrain",
+       "dealer",
+       "drivetrain",
+       "reverse_camera",
+       "heated_seats"
+      ],
+      "source_url": "https://larkfield-stony-point.example/used/3",
+      "retrieved_at": {
+       "hours_ago": 9
+      }
+     },
+     {
+      "id": "demo-3-sticker",
+      "vin": "DEMXCARZN00000003",
+      "source": "Window sticker",
+      "claim": "Factory equipment; says FWD",
+      "status": "Conflicting",
+      "supports": [
+       "drivetrain",
+       "reverse_camera",
+       "heated_seats",
+       "fit"
+      ],
+      "source_url": "https://window-stickers.example/DEMXCARZN00000003",
+      "retrieved_at": {
+       "hours_ago": 9
+      }
+     }
+    ],
+    "observations": [
+     {
+      "id": "demo-3-seen-latest",
+      "vin": "DEMXCARZN00000003",
+      "dealer_id": "larkfield-stony-point",
+      "listing_url": "https://larkfield-stony-point.example/used/3",
+      "observed_at": {
+       "hours_ago": 9
       },
+      "availability": "active",
+      "asking_price": 25800,
+      "mileage": 39900,
+      "stock_number": "SP-3320",
+      "observation_agent": "Inventory search"
+     }
+    ]
+   }
+  },
+  {
+   "hours_ago": 8.8,
+   "import": {
+    "vehicles": [
+     {
+      "vin": "DEMXCARZN00000003",
       "last_confirmed_active_at": {
        "hours_ago": 9
       },
@@ -697,44 +954,6 @@
      }
     ],
     "evidence": [
-     {
-      "id": "demo-3-listing",
-      "vin": "DEMXCARZN00000003",
-      "source": "Dealer listing",
-      "claim": "Price and mileage; says AWD",
-      "status": "Conflicting",
-      "supports": [
-       "price",
-       "asking_price",
-       "mileage",
-       "powertrain",
-       "dealer",
-       "drivetrain",
-       "reverse_camera",
-       "heated_seats"
-      ],
-      "source_url": "https://larkfield-stony-point.example/used/3",
-      "retrieved_at": {
-       "hours_ago": 9
-      }
-     },
-     {
-      "id": "demo-3-sticker",
-      "vin": "DEMXCARZN00000003",
-      "source": "Window sticker",
-      "claim": "Factory equipment; says FWD",
-      "status": "Conflicting",
-      "supports": [
-       "drivetrain",
-       "reverse_camera",
-       "heated_seats",
-       "fit"
-      ],
-      "source_url": "https://window-stickers.example/DEMXCARZN00000003",
-      "retrieved_at": {
-       "hours_ago": 9
-      }
-     },
      {
       "id": "demo-3-history",
       "vin": "DEMXCARZN00000003",
@@ -852,6 +1071,22 @@
       "retrieved_at": {
        "hours_ago": 7
       }
+     }
+    ],
+    "observations": [
+     {
+      "id": "demo-2-seen-latest",
+      "vin": "DEMXCARZN00000002",
+      "dealer_id": "millbrook-ostrander",
+      "listing_url": "https://millbrook-ostrander.example/used/2",
+      "observed_at": {
+       "hours_ago": 6
+      },
+      "availability": "active",
+      "asking_price": 22450,
+      "mileage": 71300,
+      "stock_number": "MO-1184",
+      "observation_agent": "Inventory search"
      }
     ]
    }
@@ -983,6 +1218,20 @@
       }
      },
      {
+      "id": "demo-1-quote",
+      "vin": "DEMXCARZN00000001",
+      "source": "Dealer's written quote",
+      "claim": "$25,610 with tax, title and dealer fees",
+      "status": "Dealer claimed",
+      "supports": [
+       "written_otd"
+      ],
+      "source_url": "https://larkfield-harbor-falls.example/quotes/1",
+      "retrieved_at": {
+       "hours_ago": 5
+      }
+     },
+     {
       "id": "demo-1-history",
       "vin": "DEMXCARZN00000001",
       "source": "History report",
@@ -1034,6 +1283,22 @@
       "retrieved_at": {
        "hours_ago": 4
       }
+     }
+    ],
+    "observations": [
+     {
+      "id": "demo-1-seen-latest",
+      "vin": "DEMXCARZN00000001",
+      "dealer_id": "larkfield-harbor-falls",
+      "listing_url": "https://larkfield-harbor-falls.example/used/1",
+      "observed_at": {
+       "hours_ago": 3
+      },
+      "availability": "active",
+      "asking_price": 23900,
+      "mileage": 48200,
+      "stock_number": "HF-2107",
+      "observation_agent": "Inventory search"
      }
     ]
    }

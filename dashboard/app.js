@@ -18,6 +18,7 @@ const CHANGE_WORDS = {
   conflict: ['disagreement found', 'disagreements found'], gone: ['listing gone', 'listings gone'],
   back: ['listing back', 'listings back'], updated: ['other car updated', 'other cars updated'],
 };
+const TABS = { cars: 'Cars', compare: 'Compare', dealers: 'Dealers', changes: 'Changes' };
 const MARKS = { pass: ['✓', 'ok'], fail: ['✗', 'warn'], open: ['?', 'warn'], unknown: ['?', 'warn'], disputed: ['?', 'warn'] };
 
 let view = null;
@@ -25,6 +26,7 @@ let allQuestions = false;
 let busy = false;
 let filters = { ...NO_FILTERS };
 let said = null;
+let drawn = null;
 const drafts = {};
 
 const $ = (id) => document.getElementById(id);
@@ -60,7 +62,7 @@ function remember(key, value) {
 // The demo and a real search share one address, so each keeps its own filters, and a new demo starts clean.
 const filterKey = () => (view.demo ? 'demo' : 'real');
 function saveFilters() {
-  remember(filterKey(), { run: view.demo || null, filters });
+  remember(filterKey(), { run: view.demo || null, filters, picks });
 }
 
 async function ask(path, body) {
@@ -88,7 +90,10 @@ async function load() {
   if (!view.demo) remember('visit', { since: since || null, last: opened });
   if (first) {
     const kept = remembered(filterKey());
-    if ((kept.run || null) === (view.demo || null)) filters = { ...NO_FILTERS, ...kept.filters };
+    if ((kept.run || null) === (view.demo || null)) {
+      filters = { ...NO_FILTERS, ...kept.filters };
+      picks = Array.isArray(kept.picks) ? kept.picks : null;
+    }
   }
   $('problem').hidden = true;
   draw();
@@ -193,7 +198,13 @@ function conflictButtons(car, conflict, place) {
 
 // ---- The page ----
 
+function tabNow() {
+  const name = location.hash.slice(1);
+  return Object.keys(TABS).includes(name) ? name : 'cars';
+}
+
 function draw() {
+  const tab = tabNow();
   const active = document.activeElement;
   const key = active && active.dataset ? active.dataset.key : null;
   const caret = key && 'selectionStart' in active ? [active.selectionStart, active.selectionEnd] : null;
@@ -204,12 +215,18 @@ function draw() {
   document.documentElement.style.setProperty('--banner', $('demo').offsetHeight + 'px');
   $('times').replaceChildren(view.last_research_at
     ? el('time', { datetime: view.last_research_at, title: exact(view.last_research_at) }, `Findings from ${view.last_research_ago}`)
-    : 'No findings yet', ` · Loaded at ${clock(view.now)}`);
-  drawQueue();
-  drawSince();
-  drawFilters();
-  drawList();
-  drawPanel();
+    : 'No findings yet', el('span', { class: 'loaded' }, `Loaded at ${clock(view.now)}`));
+  document.body.dataset.tab = drawn = tab;
+  for (const name of Object.keys(TABS)) $('tab-' + name).hidden = name !== tab;
+  for (const link of document.querySelectorAll('nav a')) {
+    if ((link.hash.slice(1) || 'cars') === tab) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
+  }
+  document.title = `${view.demo ? 'Demo: ' : ''}${tab === 'cars' ? '' : TABS[tab] + ' · '}Car search`;
+  if (tab === 'cars') drawCars();
+  if (tab === 'compare') drawCompare();
+  if (tab === 'dealers') drawDealers();
+  if (tab === 'changes') drawChanges();
+  drawDownloads();
 
   for (const node of document.querySelectorAll('details > summary[data-key]')) {
     if (unfolded.includes(node.dataset.key)) node.parentElement.open = true;
@@ -221,6 +238,14 @@ function draw() {
     again.focus({ preventScroll: true });
     if (caret && caret[0] !== null && 'setSelectionRange' in again) again.setSelectionRange(...caret);
   }
+}
+
+function drawCars() {
+  drawQueue();
+  drawSince();
+  drawFilters();
+  drawList();
+  drawPanel();
 }
 
 function drawQueue() {
@@ -385,7 +410,7 @@ function drawPanel() {
   $('panel').hidden = !vin;
   $('split').classList.toggle('open', Boolean(vin));
   document.body.classList.toggle('car-open', Boolean(vin));
-  document.title = (view.demo ? 'Demo: ' : '') + (car ? car.name + ' · ' : '') + 'Car search';
+  if (car) document.title = `${view.demo ? 'Demo: ' : ''}${car.name} · Car search`;
   if (!vin) return;
   const head = (text) => [
     el('button', { class: 'btn back', type: 'button', 'data-key': 'back', onclick: closePanel }, 'Back to cars'),
@@ -561,7 +586,9 @@ function closePanel() {
 function routed() {
   if (!view) return;
   if (said && said.place === 'panel') said = null;
+  const moved = tabNow() !== drawn;
   draw();
+  if (moved) scrollTo(0, 0);
   if (!openVin()) return;
   $('panel').scrollTop = 0;
   if (matchMedia('(max-width: 820px)').matches) scrollTo(0, 0);
