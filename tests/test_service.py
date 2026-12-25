@@ -257,7 +257,7 @@ class ConfigTests(unittest.TestCase):
         database = self.dir / 'shared.sqlite'
         before = service.Store(database)
         before.import_batch({'vehicles': [{'vin': VIN, 'scores': {'history': 15, 'fit': 5}},
-                                          {'vin': OTHER_VIN, 'scores': {'history': 10}}]})
+                                          {'vin': '2HGCM82633A004353', 'scores': {'history': 10}}]})
         before.db.close()
         after = service.Store(database, dict(weights={'history': 12, 'comfort': 7}, critical_fields=[]))
         try:
