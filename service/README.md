@@ -6,7 +6,7 @@ Run `python3 service/server.py` from the repo root, then open http://127.0.0.1:4
 
 ## Demo
 
-`python3 service/server.py --demo` shows an invented search: 7 cars and 6 dealers from `service/demo.json`. It is held in memory, so it never opens, creates or changes a database file, and it is gone when the server stops. `--demo` with `--db` or `--config` is refused. A banner stays on the page, and every demo record carries `demo: true`. The demo VINs have an N in ninth place, which no real VIN has, and the phone numbers and web addresses are ones set aside for fiction and examples.
+`python3 service/server.py --demo` shows an invented search: 7 cars and 6 dealers from `service/demo.json`. It is held in memory, so it never opens, creates or changes a database file, and it is gone when the server stops. `--demo` with `--db` or `--config` is refused. A banner stays on the page, and every demo record carries `demo: true`. The demo VINs have an N in ninth place, which no VIN of a car sold in North America has, and the phone numbers and web addresses are ones set aside for fiction and examples.
 
 ## The Cars screen
 
@@ -84,7 +84,7 @@ The checks made on every car are a clean title (`title_status`), `structural_dam
 
 ## Conflicts and availability
 
-For a conflicting value in a protected field, the service keeps the existing value and appends `{field, previous, incoming}` to `conflicts`, and sets `review_status` to `Needs conflict review`. The change log records which fields were affected. Earlier decisions stay in history; conflict review takes precedence until the person settles it. Inspect both sources before advancing.
+For a conflicting value in a protected field, the service keeps the existing value and appends `{field, previous, incoming}` to `conflicts`, and sets `review_status` to `Needs conflict review`. An empty value never erases a saved one in these fields. The change log records which fields were affected. Earlier decisions stay in history; conflict review takes precedence until the person settles it. Inspect both sources before advancing.
 
 Send `fact_source` with a vehicle, such as `{"name": "Window sticker", "url": "https://…"}`, so a disagreement can say which source gave which value. It covers every protected field in that record, so import each source's facts separately. The same source repeating a value the person already weighed does not reopen the question. A new source does.
 
