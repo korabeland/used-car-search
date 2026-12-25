@@ -736,5 +736,35 @@ class DemoTests(unittest.TestCase):
         for phone in phones:
             self.assertRegex(phone, r'^\(\d{3}\) 555-01\d\d$', 'numbers set aside for fiction')
 
+class PublicDemoTests(unittest.TestCase):
+    """The public demo page uses a saved copy produced by the service and must never publish template copies."""
+
+    def test_saved_demo_view_matches_the_service(self):
+        saved_path = path.parent / 'demo-view.json'
+        saved = json.loads(saved_path.read_text(encoding='utf-8'))
+        rebuilt = service.demo_view(path.parent / 'demo.json', at=datetime.fromisoformat(saved['now']))
+        self.assertEqual(saved, rebuilt)
+        self.assertEqual((len(saved['cars']), saved['dealers']['total'], bool(saved['demo'])), (7, 6, True))
+
+    def test_write_demo_view_refuses_real_search_flags(self):
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp) / 'demo-view.json'
+            for extra in (['--demo'], ['--db', str(Path(temp) / 'real.sqlite')],
+                          ['--config', str(Path(temp) / 'real.json')]):
+                with self.subTest(extra=extra):
+                    result = subprocess.run([sys.executable, str(path), '--write-demo-view', str(target), *extra],
+                                            capture_output=True, text=True, timeout=30)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn('--write-demo-view uses only service/demo.json', result.stderr)
+                    self.assertFalse(target.exists())
+
+    def test_pages_workflow_skips_template_copies_and_ships_no_brief(self):
+        workflow = (path.parents[1] / '.github' / 'workflows' / 'pages.yml').read_text(encoding='utf-8')
+        guard = "if: github.repository == 'korabeland/used-car-search'"
+        self.assertEqual(workflow.count(guard), 2, 'both build and deploy jobs must skip template copies')
+        self.assertNotIn('search-brief.md', workflow)
+        self.assertNotIn('my-search', workflow)
+        self.assertIn('service/demo-view.json', workflow)
+
 if __name__ == '__main__':
     unittest.main()

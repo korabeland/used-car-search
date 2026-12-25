@@ -159,8 +159,8 @@ class Store:
             result.update(updated_at=max(stamps, default=None), rubric=dict(self.weights))
             return result
 
-    def view(self, since=None, loaded=None):
-        current = datetime.now(timezone.utc)
+    def view(self, since=None, loaded=None, at=None):
+        current = datetime.now(timezone.utc) if at is None else at
         if self.demo:
             # Nobody has visited the demo before, so it plays someone who last looked a week before it started.
             since = (car_view.moment(self.demo) - timedelta(days=7)).isoformat()
@@ -398,11 +398,13 @@ def already_settled(settled, field, recorded, incoming, source):
     seen = {(option.get('source') or {}).get('name') for option in last['values']}
     return bool(known) and (source is None or source['name'] in seen)
 
-def load_demo(path):
+DEMO_VIEW_AT = '2026-12-25T17:00:00+00:00'
+
+def load_demo(path, at=None):
     """Build the invented search in memory, so the demo has no file that could be a real search."""
     demo = json.loads(Path(path).read_text(encoding='utf-8'))
     store = Store(':memory:', {**DEFAULT_CONFIG, **demo['config']})
-    current = datetime.now(timezone.utc)
+    current = datetime.now(timezone.utc) if at is None else at
     for batch in demo['batches']:
         stamp = (current - timedelta(hours=batch['hours_ago'])).isoformat()
         store.clock = lambda stamp=stamp: stamp
@@ -411,6 +413,19 @@ def load_demo(path):
     store.clock = now
     store.demo = current.isoformat()
     return store
+
+def demo_view(path, at=None):
+    """Return the exact /api/view payload for the demo at a fixed UTC instant so snapshots stay reproducible."""
+    stamp = datetime.fromisoformat(DEMO_VIEW_AT) if at is None else at
+    token = car_view.VIEW_TZ.set(timezone.utc)
+    try:
+        store = load_demo(path, at=stamp)
+        try:
+            return store.view(at=stamp)
+        finally:
+            store.db.close()
+    finally:
+        car_view.VIEW_TZ.reset(token)
 
 def demo_times(value, current):
     """Replace each {"hours_ago": 3} with a real time, so the demo never looks out of date."""
@@ -512,7 +527,16 @@ def main():
     parser.add_argument('--static-dir', type=Path, default=root.parent / 'dashboard')
     parser.add_argument('--config', type=Path, default=None)
     parser.add_argument('--demo', action='store_true', help='show an invented search, kept in memory and never saved')
+    parser.add_argument('--write-demo-view', type=Path, default=None, metavar='PATH',
+                        help='write the saved demo view JSON for the public demo page and exit')
     args = parser.parse_args()
+    if args.write_demo_view is not None:
+        if args.demo or args.db or args.config:
+            raise SystemExit('Error: --write-demo-view uses only service/demo.json and cannot be combined with '
+                             '--demo, --db or --config.')
+        args.write_demo_view.write_text(json.dumps(demo_view(root / 'demo.json'), indent=2, sort_keys=True,
+                                                   ensure_ascii=False, allow_nan=False) + '\n', encoding='utf-8')
+        return
     if args.demo and (args.db or args.config):
         raise SystemExit('Error: --demo shows an invented search and never opens a real one, so it cannot be used with '
                          '--db or --config.')

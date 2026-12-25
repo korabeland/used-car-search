@@ -189,6 +189,12 @@ function logCells(item) {
 // ---- Downloads ----
 
 function drawDownloads() {
+  if (DEMO_FILE) {
+    $('downloads').replaceChildren(el('h2', {}, 'Download a table as CSV'),
+      el('p', { class: 'mut' }, 'CSV downloads work when you run this dashboard on your computer with ',
+        el('code', {}, 'python3 service/server.py --demo'), '.'));
+    return;
+  }
   $('downloads').replaceChildren(el('h2', {}, 'Download a table as CSV'), el('ul', {}, view.tables.map((one) => el('li', {},
     el('a', { href: '/api/export?table=' + one.key, download: true, 'data-key': 'download:' + one.key }, one.label),
     el('span', { class: 'mut' }, ` ${one.count.toLocaleString('en-US')}`)))));

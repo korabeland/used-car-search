@@ -8,6 +8,8 @@ Run `python3 service/server.py` from the repo root, then open http://127.0.0.1:4
 
 `python3 service/server.py --demo` shows an invented search: 7 cars and 6 dealers from `service/demo.json`. It is held in memory, so it never opens, creates or changes a database file, and it is gone when the server stops. `--demo` with `--db` or `--config` is refused. A banner stays on the page, and every demo record carries `demo: true`. The demo VINs have an N in ninth place, which no VIN of a car sold in North America has, and the phone numbers and web addresses are ones set aside for fiction and examples.
 
+`python3 service/server.py --write-demo-view service/demo-view.json` writes the saved `GET /api/view` copy of that demo at a fixed UTC time for the public demo page. A test checks that the saved copy still matches what the service produces.
+
 ## The page
 
 The page in `dashboard/` has four tabs:
