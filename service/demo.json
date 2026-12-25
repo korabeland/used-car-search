@@ -1,0 +1,1042 @@
+{
+ "note": "Invented cars, dealers, prices, web addresses and phone numbers for python3 service/server.py --demo. No car sold in North America has these VINs: a real one there never has an N in ninth place. Each hours_ago becomes a real time when the demo starts.",
+ "config": {
+  "preferred_powertrain": "Hybrid",
+  "must_haves": [
+   {
+    "field": "drivetrain",
+    "label": "All-wheel drive",
+    "pass": [
+     "AWD",
+     "4WD"
+    ],
+    "fail": [
+     "FWD",
+     "RWD"
+    ]
+   },
+   {
+    "field": "reverse_camera",
+    "label": "Reverse camera"
+   },
+   {
+    "field": "heated_seats",
+    "label": "Heated seats"
+   }
+  ]
+ },
+ "batches": [
+  {
+   "hours_ago": 1536,
+   "import": {
+    "dealers": [
+     {
+      "id": "larkfield-harbor-falls",
+      "name": "Larkfield of Harbor Falls",
+      "dealer_type": "Franchise",
+      "distance_miles": 12,
+      "drive_time_minutes": 18,
+      "phone": "(202) 555-0111",
+      "phone_source_url": "https://larkfield-harbor-falls.example/contact",
+      "official_site_url": "https://larkfield-harbor-falls.example/",
+      "used_inventory_url": "https://larkfield-harbor-falls.example/used",
+      "priority": "A",
+      "coverage_status": "Checked"
+     },
+     {
+      "id": "millbrook-ostrander",
+      "name": "Millbrook Ostrander",
+      "dealer_type": "Franchise",
+      "distance_miles": 31,
+      "drive_time_minutes": 40,
+      "phone": "(202) 555-0127",
+      "phone_source_url": "https://millbrook-ostrander.example/contact",
+      "official_site_url": "https://millbrook-ostrander.example/",
+      "used_inventory_url": "https://millbrook-ostrander.example/used",
+      "priority": "A",
+      "coverage_status": "Checked"
+     },
+     {
+      "id": "quarry-road-motors",
+      "name": "Quarry Road Motors",
+      "dealer_type": "Independent",
+      "distance_miles": 44,
+      "drive_time_minutes": 55,
+      "phone": "(202) 555-0142",
+      "phone_source_url": "https://quarry-road-motors.example/contact",
+      "official_site_url": "https://quarry-road-motors.example/",
+      "used_inventory_url": "https://quarry-road-motors.example/used",
+      "priority": "C",
+      "coverage_status": "Checked"
+     },
+     {
+      "id": "larkfield-stony-point",
+      "name": "Larkfield of Stony Point",
+      "dealer_type": "Franchise",
+      "distance_miles": 52,
+      "drive_time_minutes": 58,
+      "phone": "(202) 555-0163",
+      "phone_source_url": "https://larkfield-stony-point.example/contact",
+      "official_site_url": "https://larkfield-stony-point.example/",
+      "used_inventory_url": "https://larkfield-stony-point.example/used",
+      "priority": "B",
+      "coverage_status": "Checked"
+     },
+     {
+      "id": "tidewater-family-autos",
+      "name": "Tidewater Family Autos",
+      "dealer_type": "Franchise, other brand",
+      "distance_miles": 27,
+      "drive_time_minutes": 33,
+      "phone": "(202) 555-0179",
+      "phone_source_url": "https://tidewater-family-autos.example/contact",
+      "official_site_url": "https://tidewater-family-autos.example/",
+      "used_inventory_url": "https://tidewater-family-autos.example/used",
+      "priority": "B",
+      "coverage_status": "Checked"
+     },
+     {
+      "id": "pinehurst-ostrander",
+      "name": "Pinehurst Ostrander",
+      "dealer_type": "Franchise",
+      "distance_miles": 58,
+      "drive_time_minutes": 61,
+      "phone": "(202) 555-0184",
+      "phone_source_url": "https://pinehurst-ostrander.example/contact",
+      "official_site_url": "https://pinehurst-ostrander.example/",
+      "used_inventory_url": "https://pinehurst-ostrander.example/used",
+      "priority": "B",
+      "coverage_status": "Checked"
+     }
+    ],
+    "vehicles": [
+     {
+      "vin": "DEMXCARZN00000005",
+      "dealer_id": "millbrook-ostrander",
+      "listing_url": "https://millbrook-ostrander.example/used/5",
+      "year": 2022,
+      "make": "Ostrander",
+      "model": "Heron",
+      "trim": "Select",
+      "powertrain": "Hybrid",
+      "mileage": 52600,
+      "stage": "discovery",
+      "status": "active",
+      "drivetrain": "AWD",
+      "reverse_camera": true,
+      "heated_seats": true,
+      "fact_source": {
+       "name": "Dealer listing"
+      },
+      "listing_first_seen_at": {
+       "hours_ago": 1536
+      },
+      "listing_first_seen_source": "our first sighting",
+      "last_confirmed_active_at": {
+       "hours_ago": 1536
+      }
+     }
+    ]
+   }
+  },
+  {
+   "hours_ago": 888,
+   "import": {
+    "vehicles": [
+     {
+      "vin": "DEMXCARZN00000002",
+      "dealer_id": "millbrook-ostrander",
+      "listing_url": "https://millbrook-ostrander.example/used/2",
+      "year": 2020,
+      "make": "Ostrander",
+      "model": "Heron",
+      "trim": "Select",
+      "powertrain": "Hybrid",
+      "mileage": 71300,
+      "asking_price": 23650,
+      "stage": "discovery",
+      "status": "active",
+      "drivetrain": "AWD",
+      "reverse_camera": true,
+      "heated_seats": true,
+      "fact_source": {
+       "name": "Dealer listing"
+      },
+      "listing_first_seen_at": {
+       "hours_ago": 888
+      },
+      "listing_first_seen_source": "our first sighting",
+      "last_confirmed_active_at": {
+       "hours_ago": 888
+      }
+     }
+    ]
+   }
+  },
+  {
+   "hours_ago": 720,
+   "import": {
+    "vehicles": [
+     {
+      "vin": "DEMXCARZN00000007",
+      "dealer_id": "larkfield-harbor-falls",
+      "listing_url": "https://larkfield-harbor-falls.example/used/7",
+      "year": 2020,
+      "make": "Larkfield",
+      "model": "Ridge",
+      "trim": "Touring",
+      "powertrain": "Hybrid",
+      "mileage": 58800,
+      "owners": 1,
+      "asking_price": 20900,
+      "stage": "discovery",
+      "status": "active",
+      "drivetrain": "AWD",
+      "reverse_camera": true,
+      "heated_seats": true,
+      "fact_source": {
+       "name": "Dealer listing"
+      },
+      "listing_date": {
+       "hours_ago": 720
+      },
+      "last_confirmed_active_at": {
+       "hours_ago": 720
+      }
+     }
+    ]
+   }
+  },
+  {
+   "hours_ago": 528,
+   "import": {
+    "vehicles": [
+     {
+      "vin": "DEMXCARZN00000006",
+      "dealer_id": "millbrook-ostrander",
+      "listing_url": "https://millbrook-ostrander.example/used/6",
+      "year": 2021,
+      "make": "Ostrander",
+      "model": "Heron",
+      "trim": "Base",
+      "powertrain": "Gas",
+      "mileage": 66000,
+      "owners": 1,
+      "asking_price": 21900,
+      "stage": "discovery",
+      "status": "active",
+      "drivetrain": "AWD",
+      "reverse_camera": true,
+      "heated_seats": true,
+      "fact_source": {
+       "name": "Dealer listing"
+      },
+      "listing_date": {
+       "hours_ago": 528
+      },
+      "last_confirmed_active_at": {
+       "hours_ago": 528
+      }
+     }
+    ]
+   }
+  },
+  {
+   "hours_ago": 456,
+   "import": {
+    "vehicles": [
+     {
+      "vin": "DEMXCARZN00000001",
+      "dealer_id": "larkfield-harbor-falls",
+      "listing_url": "https://larkfield-harbor-falls.example/used/1",
+      "year": 2021,
+      "make": "Larkfield",
+      "model": "Ridge",
+      "trim": "Touring",
+      "powertrain": "Hybrid",
+      "mileage": 48200,
+      "owners": 1,
+      "asking_price": 23900,
+      "stage": "discovery",
+      "status": "active",
+      "drivetrain": "AWD",
+      "reverse_camera": true,
+      "heated_seats": true,
+      "fact_source": {
+       "name": "Dealer listing"
+      },
+      "listing_date": {
+       "hours_ago": 456
+      },
+      "last_confirmed_active_at": {
+       "hours_ago": 456
+      }
+     }
+    ]
+   }
+  },
+  {
+   "hours_ago": 192,
+   "import": {
+    "vehicles": [
+     {
+      "vin": "DEMXCARZN00000003",
+      "dealer_id": "larkfield-stony-point",
+      "listing_url": "https://larkfield-stony-point.example/used/3",
+      "year": 2022,
+      "make": "Larkfield",
+      "model": "Ridge",
+      "trim": "Base",
+      "powertrain": "Gas",
+      "mileage": 39900,
+      "owners": 1,
+      "asking_price": 25800,
+      "stage": "discovery",
+      "status": "active",
+      "drivetrain": "AWD",
+      "reverse_camera": true,
+      "heated_seats": true,
+      "fact_source": {
+       "name": "Dealer listing",
+       "url": "https://larkfield-stony-point.example/used/3"
+      },
+      "listing_date": {
+       "hours_ago": 192
+      },
+      "last_confirmed_active_at": {
+       "hours_ago": 192
+      }
+     }
+    ]
+   }
+  },
+  {
+   "hours_ago": 72,
+   "import": {
+    "vehicles": [
+     {
+      "vin": "DEMXCARZN00000006",
+      "status": "unavailable (status unconfirmed)",
+      "last_confirmed_active_at": {
+       "hours_ago": 75
+      },
+      "asking_price_at": {
+       "hours_ago": 75
+      },
+      "confidence": "C",
+      "carfax_url": "https://history-reports.example/DEMXCARZN00000006",
+      "summary": "The listing page is gone. That does not prove it sold.",
+      "key_concern": "Listing removed three days ago",
+      "scores": {
+       "price": 15,
+       "mileage": 9,
+       "powertrain": 5,
+       "ownership": 5,
+       "dealer": 2
+      },
+      "score_reasons": {
+       "price": "$21,900 is under your $24,000 target",
+       "mileage": "60,000 to 80,000 miles",
+       "powertrain": "Gas, not your preferred hybrid",
+       "ownership": "One owner, from the listing",
+       "dealer": "Franchise dealer, 40 minutes away"
+      },
+      "questions": [
+       "Is this car still for sale?",
+       "If it sold, do you expect another Heron soon?",
+       "Can you send the full history report?"
+      ],
+      "negotiation_evidence": []
+     }
+    ],
+    "evidence": [
+     {
+      "id": "demo-6-listing",
+      "vin": "DEMXCARZN00000006",
+      "source": "Dealer listing",
+      "claim": "Price, mileage, owner count and equipment as the listing showed them",
+      "status": "Dealer claimed",
+      "supports": [
+       "price",
+       "asking_price",
+       "mileage",
+       "powertrain",
+       "ownership",
+       "dealer",
+       "drivetrain",
+       "reverse_camera",
+       "heated_seats"
+      ],
+      "source_url": "https://millbrook-ostrander.example/used/6",
+      "retrieved_at": {
+       "hours_ago": 75
+      }
+     }
+    ]
+   }
+  },
+  {
+   "hours_ago": 55,
+   "import": {
+    "vehicles": [
+     {
+      "vin": "DEMXCARZN00000005",
+      "owners": 1,
+      "last_confirmed_active_at": {
+       "hours_ago": 55
+      },
+      "confidence": "C",
+      "carfax_url": "https://history-reports.example/DEMXCARZN00000005",
+      "title_status": "clean",
+      "structural_damage": false,
+      "flood": false,
+      "odometer_conflict": false,
+      "summary": "Looks strong on paper, but the dealer lists no price and nobody has confirmed it for two days.",
+      "key_concern": "No price published",
+      "scores": {
+       "history": 18,
+       "mileage": 10,
+       "powertrain": 10,
+       "ownership": 5,
+       "fit": 6,
+       "dealer": 2
+      },
+      "score_reasons": {
+       "history": "Clean title, no accidents reported",
+       "mileage": "Under 60,000 miles",
+       "powertrain": "Hybrid, your preference",
+       "ownership": "One owner",
+       "fit": "Large cargo area, fits two child seats",
+       "dealer": "Franchise dealer, but it hides the price"
+      },
+      "questions": [
+       "What is the asking price, before and after fees?",
+       "Why has it been listed for more than two months?",
+       "Is it on the lot today?"
+      ],
+      "negotiation_evidence": []
+     }
+    ],
+    "evidence": [
+     {
+      "id": "demo-5-listing",
+      "vin": "DEMXCARZN00000005",
+      "source": "Dealer listing",
+      "claim": "Mileage and equipment; no price is shown",
+      "status": "Dealer claimed",
+      "supports": [
+       "mileage",
+       "powertrain",
+       "dealer",
+       "fit",
+       "drivetrain",
+       "reverse_camera",
+       "heated_seats"
+      ],
+      "source_url": "https://millbrook-ostrander.example/used/5",
+      "retrieved_at": {
+       "hours_ago": 55
+      }
+     },
+     {
+      "id": "demo-5-history",
+      "vin": "DEMXCARZN00000005",
+      "source": "History report",
+      "claim": "Clean title, one owner, no accidents reported",
+      "status": "Verified",
+      "supports": [
+       "history",
+       "ownership",
+       "title_status",
+       "structural_damage",
+       "flood",
+       "odometer_conflict"
+      ],
+      "source_url": "https://history-reports.example/DEMXCARZN00000005",
+      "retrieved_at": {
+       "hours_ago": 56
+      }
+     }
+    ]
+   }
+  },
+  {
+   "hours_ago": 48,
+   "import": {
+    "vehicles": [
+     {
+      "vin": "DEMXCARZN00000004",
+      "dealer_id": "quarry-road-motors",
+      "listing_url": "https://quarry-road-motors.example/used/4",
+      "year": 2019,
+      "make": "Larkfield",
+      "model": "Vale",
+      "trim": "Comfort",
+      "powertrain": "Hybrid",
+      "mileage": 94100,
+      "asking_price": 19995,
+      "stage": "discovery",
+      "status": "active",
+      "drivetrain": "AWD",
+      "reverse_camera": true,
+      "fact_source": {
+       "name": "Dealer listing"
+      },
+      "listing_date": {
+       "hours_ago": 50
+      },
+      "last_confirmed_active_at": {
+       "hours_ago": 48
+      }
+     }
+    ]
+   }
+  },
+  {
+   "hours_ago": 26,
+   "import": {
+    "vehicles": [
+     {
+      "vin": "DEMXCARZN00000007",
+      "stage": "rejected",
+      "rejected_reason": "structural damage reported in August 2024",
+      "confidence": "B",
+      "last_confirmed_active_at": {
+       "hours_ago": 26
+      },
+      "asking_price_at": {
+       "hours_ago": 26
+      },
+      "carfax_url": "https://history-reports.example/DEMXCARZN00000007",
+      "title_status": "clean",
+      "structural_damage": true,
+      "flood": false,
+      "odometer_conflict": false,
+      "vin_matches": true,
+      "history_reviewed": true,
+      "summary": "Rejected. The history report shows structural damage from August 2024, and the listing leaves it out.",
+      "key_concern": "The listing does not mention the August 2024 damage",
+      "scores": {
+       "history": 0,
+       "price": 15,
+       "mileage": 10,
+       "powertrain": 10,
+       "ownership": 5,
+       "dealer": 3
+      },
+      "score_reasons": {
+       "history": "Structural damage reported, August 2024",
+       "price": "$20,900 is under your $24,000 target",
+       "mileage": "Under 60,000 miles",
+       "powertrain": "Hybrid, your preference",
+       "ownership": "One owner",
+       "dealer": "Franchise dealer, 18 minutes away"
+      },
+      "questions": [
+       "Why does the listing not mention the August 2024 damage?",
+       "Which shop repaired the structure, and is there an invoice?",
+       "Was the frame measured after the repair?"
+      ],
+      "negotiation_evidence": []
+     }
+    ],
+    "evidence": [
+     {
+      "id": "demo-7-listing",
+      "vin": "DEMXCARZN00000007",
+      "source": "Dealer listing",
+      "claim": "Price, mileage and equipment as listed",
+      "status": "Dealer claimed",
+      "supports": [
+       "price",
+       "asking_price",
+       "mileage",
+       "powertrain",
+       "dealer",
+       "drivetrain",
+       "reverse_camera",
+       "heated_seats"
+      ],
+      "source_url": "https://larkfield-harbor-falls.example/used/7",
+      "retrieved_at": {
+       "hours_ago": 26
+      }
+     },
+     {
+      "id": "demo-7-history",
+      "vin": "DEMXCARZN00000007",
+      "source": "History report",
+      "claim": "Structural damage reported in August 2024; one owner",
+      "status": "Verified",
+      "supports": [
+       "history",
+       "ownership",
+       "title_status",
+       "structural_damage",
+       "flood",
+       "odometer_conflict",
+       "vin_matches",
+       "history_reviewed"
+      ],
+      "source_url": "https://history-reports.example/DEMXCARZN00000007",
+      "retrieved_at": {
+       "hours_ago": 27
+      }
+     }
+    ]
+   }
+  },
+  {
+   "hours_ago": 20,
+   "import": {
+    "vehicles": [
+     {
+      "vin": "DEMXCARZN00000004",
+      "last_confirmed_active_at": {
+       "hours_ago": 20
+      },
+      "asking_price_at": {
+       "hours_ago": 20
+      },
+      "confidence": "C",
+      "summary": "An inexpensive hybrid with most facts still missing. It waits until heated seats are confirmed.",
+      "key_concern": "History report not offered online",
+      "scores": {
+       "price": 15,
+       "mileage": 7,
+       "powertrain": 10,
+       "dealer": 1
+      },
+      "score_reasons": {
+       "price": "$19,995 is under your $24,000 target",
+       "mileage": "80,000 to 100,000 miles",
+       "powertrain": "Hybrid, your preference",
+       "dealer": "Independent dealer, 55 minutes away"
+      },
+      "questions": [
+       "Will you send the full history report?",
+       "Does it have heated seats? A photo of the switches is enough.",
+       "How many owners has it had, and why was it traded in?"
+      ],
+      "negotiation_evidence": []
+     }
+    ],
+    "evidence": [
+     {
+      "id": "demo-4-listing",
+      "vin": "DEMXCARZN00000004",
+      "source": "Dealer listing",
+      "claim": "Price, mileage, all-wheel drive and camera; heated seats not mentioned",
+      "status": "Dealer claimed",
+      "supports": [
+       "price",
+       "asking_price",
+       "mileage",
+       "powertrain",
+       "dealer",
+       "drivetrain",
+       "reverse_camera"
+      ],
+      "source_url": "https://quarry-road-motors.example/used/4",
+      "retrieved_at": {
+       "hours_ago": 20
+      }
+     }
+    ]
+   }
+  },
+  {
+   "hours_ago": 9,
+   "import": {
+    "vehicles": [
+     {
+      "vin": "DEMXCARZN00000003",
+      "drivetrain": "FWD",
+      "fact_source": {
+       "name": "Window sticker",
+       "url": "https://window-stickers.example/DEMXCARZN00000003"
+      },
+      "last_confirmed_active_at": {
+       "hours_ago": 9
+      },
+      "asking_price_at": {
+       "hours_ago": 9
+      },
+      "confidence": "D",
+      "carfax_url": "https://history-reports.example/DEMXCARZN00000003",
+      "title_status": "clean",
+      "structural_damage": false,
+      "flood": false,
+      "odometer_conflict": false,
+      "summary": "The newest car with the fewest miles, but two sources disagree on all-wheel drive, which is a must-have.",
+      "key_concern": "Listing says AWD, window sticker says FWD",
+      "scores": {
+       "history": 18,
+       "price": 6,
+       "mileage": 10,
+       "powertrain": 5,
+       "ownership": 5,
+       "fit": 6,
+       "dealer": 3
+      },
+      "score_reasons": {
+       "history": "Clean title, no accidents reported",
+       "price": "$25,800 is above your $24,000 target",
+       "mileage": "Under 60,000 miles",
+       "powertrain": "Gas, not your preferred hybrid",
+       "ownership": "One owner",
+       "fit": "Fits two child seats; small cargo area",
+       "dealer": "Franchise dealer with clear pricing, 58 minutes away"
+      },
+      "questions": [
+       "Can you photograph the rear axle, or send the build sheet, to settle AWD or FWD?",
+       "Can you send the service records?",
+       "What fees are added to $25,800?"
+      ],
+      "negotiation_evidence": []
+     }
+    ],
+    "evidence": [
+     {
+      "id": "demo-3-listing",
+      "vin": "DEMXCARZN00000003",
+      "source": "Dealer listing",
+      "claim": "Price and mileage; says AWD",
+      "status": "Conflicting",
+      "supports": [
+       "price",
+       "asking_price",
+       "mileage",
+       "powertrain",
+       "dealer",
+       "drivetrain",
+       "reverse_camera",
+       "heated_seats"
+      ],
+      "source_url": "https://larkfield-stony-point.example/used/3",
+      "retrieved_at": {
+       "hours_ago": 9
+      }
+     },
+     {
+      "id": "demo-3-sticker",
+      "vin": "DEMXCARZN00000003",
+      "source": "Window sticker",
+      "claim": "Factory equipment; says FWD",
+      "status": "Conflicting",
+      "supports": [
+       "drivetrain",
+       "reverse_camera",
+       "heated_seats",
+       "fit"
+      ],
+      "source_url": "https://window-stickers.example/DEMXCARZN00000003",
+      "retrieved_at": {
+       "hours_ago": 9
+      }
+     },
+     {
+      "id": "demo-3-history",
+      "vin": "DEMXCARZN00000003",
+      "source": "History report",
+      "claim": "Clean title, one owner, no accidents reported",
+      "status": "Verified",
+      "supports": [
+       "history",
+       "ownership",
+       "title_status",
+       "structural_damage",
+       "flood",
+       "odometer_conflict"
+      ],
+      "source_url": "https://history-reports.example/DEMXCARZN00000003",
+      "retrieved_at": {
+       "hours_ago": 10
+      }
+     }
+    ]
+   }
+  },
+  {
+   "hours_ago": 6,
+   "import": {
+    "vehicles": [
+     {
+      "vin": "DEMXCARZN00000002",
+      "asking_price": 22450,
+      "asking_price_at": {
+       "hours_ago": 6
+      },
+      "owners": 2,
+      "last_confirmed_active_at": {
+       "hours_ago": 6
+      },
+      "confidence": "C",
+      "carfax_url": "https://history-reports.example/DEMXCARZN00000002",
+      "title_status": "clean",
+      "structural_damage": false,
+      "flood": false,
+      "odometer_conflict": false,
+      "summary": "A hybrid under your target after a price cut. The history shows minor rear damage in May 2023, with no repair invoice.",
+      "key_concern": "The May 2023 rear damage has no repair invoice",
+      "scores": {
+       "history": 14,
+       "price": 15,
+       "mileage": 9,
+       "powertrain": 10,
+       "ownership": 3,
+       "fit": 6,
+       "dealer": 2
+      },
+      "score_reasons": {
+       "history": "Minor rear damage in May 2023; clean title",
+       "price": "$22,450 is under your $24,000 target",
+       "mileage": "60,000 to 80,000 miles",
+       "powertrain": "Hybrid, your preference",
+       "ownership": "Two owners, each for more than two years",
+       "fit": "Large cargo area, fits two child seats",
+       "dealer": "Franchise dealer, 40 minutes away"
+      },
+      "questions": [
+       "Do you have the repair invoice for the May 2023 rear damage?",
+       "Can you send the service records from the first owner?",
+       "Is this car on the lot today, and what is the itemized price with fees?"
+      ],
+      "negotiation_evidence": [
+       {
+        "summary": "The dealer cut the price by $1,200 after more than a month on the lot",
+        "strength": "Moderate",
+        "url": "https://millbrook-ostrander.example/used/2"
+       }
+      ]
+     }
+    ],
+    "evidence": [
+     {
+      "id": "demo-2-listing",
+      "vin": "DEMXCARZN00000002",
+      "source": "Dealer listing",
+      "claim": "Price, mileage and equipment as listed",
+      "status": "Dealer claimed",
+      "supports": [
+       "price",
+       "asking_price",
+       "mileage",
+       "powertrain",
+       "dealer",
+       "fit",
+       "drivetrain",
+       "reverse_camera",
+       "heated_seats"
+      ],
+      "source_url": "https://millbrook-ostrander.example/used/2",
+      "retrieved_at": {
+       "hours_ago": 6
+      }
+     },
+     {
+      "id": "demo-2-history",
+      "vin": "DEMXCARZN00000002",
+      "source": "History report",
+      "claim": "Clean title, two owners, minor rear damage in May 2023",
+      "status": "Verified",
+      "supports": [
+       "history",
+       "ownership",
+       "title_status",
+       "structural_damage",
+       "flood",
+       "odometer_conflict"
+      ],
+      "source_url": "https://history-reports.example/DEMXCARZN00000002",
+      "retrieved_at": {
+       "hours_ago": 7
+      }
+     }
+    ]
+   }
+  },
+  {
+   "hours_ago": 3,
+   "import": {
+    "vehicles": [
+     {
+      "vin": "DEMXCARZN00000001",
+      "stage": "verified",
+      "confidence": "B",
+      "history_verdict": "Green",
+      "last_confirmed_active_at": {
+       "hours_ago": 3
+      },
+      "asking_price_at": {
+       "hours_ago": 3
+      },
+      "estimated_otd": 25890,
+      "estimated_otd_at": {
+       "hours_ago": 20
+      },
+      "estimated_otd_basis": "Assumes 6% tax and $556 in title and dealer fees",
+      "written_otd": 25610,
+      "written_otd_at": {
+       "hours_ago": 5
+      },
+      "carfax_url": "https://history-reports.example/DEMXCARZN00000001",
+      "title_status": "clean",
+      "structural_damage": false,
+      "flood": false,
+      "odometer_conflict": false,
+      "theft_record": false,
+      "vin_matches": true,
+      "history_reviewed": true,
+      "summary": "One owner, serviced at a dealer every year, and priced under your target. Nothing in the history needs explaining. Only an inspection is missing.",
+      "key_concern": "The tires are original at 48,200 miles",
+      "scores": {
+       "history": 18,
+       "service": 20,
+       "price": 15,
+       "mileage": 10,
+       "powertrain": 10,
+       "ownership": 5,
+       "fit": 6,
+       "dealer": 3
+      },
+      "score_reasons": {
+       "history": "Clean title, no accidents, mileage adds up",
+       "service": "9 dated visits; the brake fluid change due at 45,000 miles is not shown",
+       "price": "$23,900 is under your $24,000 target",
+       "mileage": "Under 60,000 miles",
+       "powertrain": "Hybrid, your preference",
+       "ownership": "One owner",
+       "condition": "Needs an inspection",
+       "fit": "Fits two child seats; small cargo area",
+       "dealer": "Franchise dealer, 18 minutes away"
+      },
+      "questions": [
+       "Was the brake fluid changed at 45,000 miles? Please send the repair order.",
+       "What is the tread depth on all four tires?",
+       "Do you allow an independent inspection before a deposit?"
+      ],
+      "negotiation_evidence": [
+       {
+        "summary": "The same model with 6,000 fewer miles is listed at $23,400, 140 miles away",
+        "strength": "Strong",
+        "url": "https://faraway-larkfield.example/used/901"
+       }
+      ]
+     }
+    ],
+    "dealers": [
+     {
+      "id": "larkfield-harbor-falls",
+      "inventory_last_checked_at": {
+       "hours_ago": 4
+      }
+     },
+     {
+      "id": "millbrook-ostrander",
+      "inventory_last_checked_at": {
+       "hours_ago": 6
+      }
+     },
+     {
+      "id": "quarry-road-motors",
+      "inventory_last_checked_at": {
+       "hours_ago": 20
+      }
+     },
+     {
+      "id": "larkfield-stony-point",
+      "inventory_last_checked_at": {
+       "hours_ago": 9
+      }
+     },
+     {
+      "id": "tidewater-family-autos",
+      "inventory_last_checked_at": {
+       "hours_ago": 30
+      }
+     },
+     {
+      "id": "pinehurst-ostrander",
+      "inventory_last_checked_at": {
+       "hours_ago": 80
+      }
+     }
+    ],
+    "evidence": [
+     {
+      "id": "demo-1-listing",
+      "vin": "DEMXCARZN00000001",
+      "source": "Dealer listing",
+      "claim": "Price, mileage and equipment as listed",
+      "status": "Dealer claimed",
+      "supports": [
+       "price",
+       "asking_price",
+       "mileage",
+       "powertrain",
+       "dealer"
+      ],
+      "source_url": "https://larkfield-harbor-falls.example/used/1",
+      "retrieved_at": {
+       "hours_ago": 3
+      }
+     },
+     {
+      "id": "demo-1-history",
+      "vin": "DEMXCARZN00000001",
+      "source": "History report",
+      "claim": "Clean title, one owner, nine service visits, no accidents",
+      "status": "Verified",
+      "supports": [
+       "history",
+       "service",
+       "ownership",
+       "title_status",
+       "structural_damage",
+       "flood",
+       "odometer_conflict",
+       "vin_matches",
+       "history_reviewed"
+      ],
+      "source_url": "https://history-reports.example/DEMXCARZN00000001",
+      "retrieved_at": {
+       "hours_ago": 4
+      }
+     },
+     {
+      "id": "demo-1-sticker",
+      "vin": "DEMXCARZN00000001",
+      "source": "Window sticker",
+      "claim": "Factory equipment: all-wheel drive, reverse camera, heated seats",
+      "status": "Verified",
+      "supports": [
+       "drivetrain",
+       "reverse_camera",
+       "heated_seats",
+       "fit"
+      ],
+      "source_url": "https://window-stickers.example/DEMXCARZN00000001",
+      "retrieved_at": {
+       "hours_ago": 4
+      }
+     },
+     {
+      "id": "demo-1-recall",
+      "vin": "DEMXCARZN00000001",
+      "source": "Theft and recall lookup",
+      "claim": "No theft record and no open recall",
+      "status": "Verified",
+      "supports": [
+       "theft_record"
+      ],
+      "source_url": "https://recall-lookup.example/DEMXCARZN00000001",
+      "retrieved_at": {
+       "hours_ago": 4
+      }
+     }
+    ]
+   }
+  }
+ ]
+}
