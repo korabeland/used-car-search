@@ -145,6 +145,7 @@ summary { cursor: pointer; }
 
 .chooser { margin-top: 10px; font-size: 14px; }
 .chooser[open] { border: 1px solid var(--line); border-radius: var(--r); padding: 10px 14px 14px; }
+.chooser summary + p { margin-top: 6px; }
 .chooser fieldset { border: 0; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 2px 20px; }
 .chooser legend { font-weight: 650; padding: 0 0 4px; }
 .pick { display: flex; gap: 9px; align-items: flex-start; padding: 5px 0; cursor: pointer; }
