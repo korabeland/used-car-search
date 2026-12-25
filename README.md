@@ -20,6 +20,24 @@ Click a car to see where every point came from, what is still unchecked, what to
 
 ![One car open in a side panel. All-wheel drive is in dispute between the dealer listing and the window sticker, so the Approve button is off until one is picked. Each score has a reason and a link to its source.](docs/images/car-details.png)
 
+**Compare** puts up to three cars side by side. A fact nobody has checked says so. It is never blank, zero or "No".
+
+![The Compare tab with three invented cars in equal columns. Rows cover the asking price, the estimate with fees, the written price, score, must-haves, mileage, owners and more. Gaps read Not checked or Not quoted yet.](docs/images/compare.png)
+
+**Print call sheets** gives you one page per car to hold during the phone call or the visit: the dealer's number, three questions with room for the answers, the prices kept apart, and what is still open.
+
+![A printed call sheet for one invented car. It carries the phone number, VIN, three price lines, three questions with ruled lines, a checklist of open facts and space for notes. A box at the top says the car is invented and not to call.](docs/images/call-sheet.png)
+
+**Dealers** lists every dealer your agent checked, including the ones with nothing for you, and marks the ones due for a recheck.
+
+![The Dealers tab with six invented dealers. Two have no match and stay on the list. One is marked for a recheck.](docs/images/dealers.png)
+
+**Changes** shows everything the research saved and everything you decided, newest first, with the value before, the value after and the source.
+
+![The Changes tab. Each row gives the time, what changed, the car or dealer, the value before, the value after and the source.](docs/images/changes.png)
+
+At the foot of every tab you can download any table as a CSV file, which any spreadsheet opens.
+
 ## Why this exists
 
 Agents are fast at the tedious parts of a car search: checking dozens of dealer sites, reading history reports, tracking price changes. Left to their own habits, they also do three things you don't want:
@@ -64,8 +82,8 @@ The full method, including the scoring rubric, is in [docs/workflow.md](docs/wor
 | [docs/workflow.md](docs/workflow.md) | The method: gates, evidence rules, scoring |
 | [templates/](templates/) | Column layouts for dealer, candidate and review tables, and the per-car dossier |
 | [service/](service/) | Optional local database and API that keeps one record per car and logs every change and decision (Python, no installs needed) |
-| [dashboard/](dashboard/) | The Cars screen the service shows in your browser |
-| [docs/dashboard-spec.md](docs/dashboard-spec.md) | Design for the whole dashboard. The Cars screen is built; the Compare, Dealers and Changes tabs are not |
+| [dashboard/](dashboard/) | The page the service shows in your browser: Cars, Compare with call sheets, Dealers and Changes |
+| [docs/dashboard-spec.md](docs/dashboard-spec.md) | The dashboard's design, and which parts of it are built |
 | [examples/easton-md/](examples/easton-md/) | The real search this came from, with personal details removed |
 
 To run the service's tests: `python3 -m unittest discover tests`

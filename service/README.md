@@ -1,6 +1,6 @@
 # Local used-car research service
 
-An optional local database, API and Cars screen for the search. It keeps one record per VIN, an append-only log of changes and your decisions, and computes honest partial scores. Agents import findings into it; you read them and answer on the Cars screen.
+An optional local database, API and page for the search. It keeps one record per VIN, an append-only log of changes and your decisions, and computes honest partial scores. Agents import findings into it; you read them and answer on the page.
 
 Run `python3 service/server.py` from the repo root, then open http://127.0.0.1:4173. Options: `--port`, `--db`, `--static-dir`, `--config`, `--demo`. Defaults: port 4173, `service/search.sqlite`, `<repo>/dashboard`, `service/config.json`. Python 3.9+ standard library only. The database is created on first run and starts empty. Back up `search.sqlite` with the server stopped. The server only listens on this computer.
 
@@ -8,11 +8,20 @@ Run `python3 service/server.py` from the repo root, then open http://127.0.0.1:4
 
 `python3 service/server.py --demo` shows an invented search: 7 cars and 6 dealers from `service/demo.json`. It is held in memory, so it never opens, creates or changes a database file, and it is gone when the server stops. `--demo` with `--db` or `--config` is refused. A banner stays on the page, and every demo record carries `demo: true`. The demo VINs have an N in ninth place, which no VIN of a car sold in North America has, and the phone numbers and web addresses are ones set aside for fiction and examples.
 
-## The Cars screen
+## The page
 
-The page in `dashboard/` draws what `GET /api/view` works out. It loads nothing from outside, and shows listing text as plain text. The service sends every page with a policy that blocks inline scripts and outside files, so a page of your own passed with `--static-dir` must keep its scripts and styles in separate files beside it.
+The page in `dashboard/` has four tabs:
 
-Reload reads saved findings again. It never searches for new ones. The page remembers its filters and your last visit in the browser. Decisions and notes are saved in the database.
+- **Cars**: the questions waiting for you, and every car by stage. This is where you answer.
+- **Compare**: up to three cars in equal columns. Until you choose, it shows the first three that are not set aside. **Print call sheets** prints one page per car shown. Text too long for one page continues on a second.
+- **Dealers**: every saved dealer. Matches are counted from the saved cars. A dealer nobody has checked reads "Not checked", not zero.
+- **Changes**: one row per change, read from the log. Rechecks that found nothing new stay hidden until you ask for them.
+
+Every table downloads as CSV from the foot of each tab.
+
+The page draws what `GET /api/view` works out. It loads nothing from outside, and shows listing text as plain text. The service sends every page with a policy that blocks inline scripts and outside files, so a page of your own passed with `--static-dir` must keep its scripts and styles in separate files beside it.
+
+Reload reads saved findings again. It never searches for new ones. The page remembers its filters, the cars you compare and your last visit in the browser. Decisions and notes are saved in the database.
 
 Research requests are saved as `queued_manual`, with a copyable task prompt; they do not launch agents. Give that prompt to your coordinating agent to run the approved research and import findings. Keep review decisions in the decisions table, not a regenerated CSV.
 
@@ -39,14 +48,14 @@ Research requests are saved as `queued_manual`, with a copyable task prompt; the
 ## API
 
 - `GET /api/state`: arrays `vehicles`, `dealers`, `evidence`, `observations`, `decisions`, `changes`, `research_requests`, `notes`; plus `updated_at` and `rubric` (the active weights).
-- `GET /api/view`: everything the Cars screen draws, worked out from the saved records on each read: questions waiting for you, cars by group, ages, must-have results, price changes and what is overdue. `since` (a time) sets the start of "since your last visit"; without it, the last 7 days.
+- `GET /api/view`: everything the page draws, worked out from the saved records on each read: questions waiting for you, cars by group, ages, must-have results, price changes and what is overdue. Each car's `facts` are its Compare rows and `open_facts` are its call sheet's checklist. `dealer_rows` is the Dealers tab, `log` is the Changes tab, and `tables` lists what can be exported. `since` (a time) sets the start of "since your last visit"; without it, the last 7 days.
 - `GET /api/report?evidence=ID`: the saved report named in that evidence record's `file`. It opens only PDF, PNG and JPEG files inside `my-search/`.
 - `POST /api/import`: object with any of `vehicles`, `dealers`, `evidence`, `observations` arrays. JSON content type required. The entire batch is validated before anything is written. Records merge only the fields supplied. Reimporting identical evidence is a no-op. `scores` merge by rubric key. Vehicles require a valid 17-character `vin`; dealers and evidence require `id`; observations may supply `id` or receive a stable hash. VIN references, when present, must be valid. Use stable evidence IDs when updating the same finding. Other fields are flexible so linked source evidence fits.
 - `POST /api/decision`: `{ "entity_id": "dealer-id-or-VIN", "decision": "approve", "gate": "deeper-checks", "origin": "chat, their words: go ahead", "note": "optional" }`. Appends a durable timestamped decision that survives research refreshes. See "Decisions about a car" below. A decision about anything else, such as a dealer list, takes any wording.
 - `POST /api/settle`: `{ "entity_id": "VIN", "field": "drivetrain", "value": "AWD", "origin": "chat" }`. Closes a disagreement between sources with the value the person picked. The log keeps every value, its source, the pick and the time.
 - `POST /api/note`: `{ "entity_id": "VIN", "note": "text", "origin": "optional" }`. Appends a note to a car.
 - `POST /api/research-request`: `{ "scope": "Approved dealerships with changed inventory" }`. Returns the saved request with a human-readable `prompt`.
-- `GET /api/export?table=vehicles`: CSV; also supports dealers, evidence, decisions, changes. Nested values are JSON strings. Formula-like strings are escaped for spreadsheet safety.
+- `GET /api/export?table=vehicles`: one table as a CSV download. `table` is `vehicles`, `dealers`, `evidence`, `observations`, `decisions`, `changes`, `research_requests` or `notes`. Nested values are JSON strings. Text a spreadsheet would run as a formula gets a leading apostrophe. The file starts with a byte order mark, so Excel reads accents correctly. In the demo, file names start with `demo-` and every row has `demo` set to `True`.
 
 All mutations require a matching Origin when supplied and reject cross-site browser requests. Command-line imports may omit Origin but must use a loopback Host. No wildcard CORS. Maximum body size is 5 MiB.
 
@@ -88,6 +97,8 @@ For a conflicting value in a protected field, the service keeps the existing val
 
 Send `fact_source` with a vehicle, such as `{"name": "Window sticker", "url": "https://…"}`, so a disagreement can say which source gave which value. It covers every protected field in that record, so import each source's facts separately. The same source repeating a value the person already weighed does not reopen the question. A new source does.
 
+The Changes tab names `fact_source` as the source of what that record changed, so send it with every vehicle update. Without it, the tab names evidence saved within an hour of the change whose `supports` lists the changed field. With neither, the tab says the source was not recorded.
+
 A listing that disappears should be imported with `status: "unavailable (status unconfirmed)"`; the service never infers that a car sold.
 
 ## Ages and rechecks
@@ -100,9 +111,9 @@ Write every time with its zone, such as `2026-09-18T09:30-04:00`. A time without
 
 ## Suggested fields
 
-Vehicles: `vin`, `year`, `make`, `model`, `trim`, `powertrain`, `drivetrain`, `stage`, `rejected_reason`, `status`, `asking_price`, `asking_price_at`, `estimated_otd`, `estimated_otd_at`, `estimated_otd_basis` (what the estimate assumes), `written_otd`, `written_otd_at`, `mileage`, `owners`, `interior_color`, one field per must-have in your brief, the checks made on every car, `fact_source`, `dealer_id`, `dealer_name`, `listing_url`, `carfax_url`, `questions` (three strings), `negotiation_evidence` (objects with summary, url, strength, limitations), `scores`, `score_reasons` (one short reason per rubric key, no closing period), `confidence` (A to D), `summary`, `key_concern`, `last_confirmed_active_at`, `listing_first_seen_at`, `listing_first_seen_source`, `listing_age_confidence`, `listing_date`. Prices are plain numbers.
+Vehicles: `vin`, `stock_number`, `year`, `make`, `model`, `trim`, `powertrain`, `drivetrain`, `stage`, `rejected_reason`, `status`, `asking_price`, `asking_price_at`, `estimated_otd`, `estimated_otd_at`, `estimated_otd_basis` (what the estimate assumes), `written_otd`, `written_otd_at`, `mileage`, `owners`, `interior_color`, one field per must-have in your brief, the checks made on every car, `fact_source`, `dealer_id`, `dealer_name`, `listing_url`, `carfax_url`, `questions` (three strings), `negotiation_evidence` (objects with summary, url, strength, limitations), `scores`, `score_reasons` (one short reason per rubric key, no closing period), `confidence` (A to D), `summary`, `key_concern`, `last_confirmed_active_at`, `listing_first_seen_at`, `listing_first_seen_source`, `listing_age_confidence`, `listing_date`. Prices are plain numbers.
 
-Dealers: `id`, `name`, `phone`, `phone_source_url`, `official_site_url`, `used_inventory_url`, `distance_miles`, `drive_time_minutes`, `inventory_last_checked_at`, `coverage_status`.
+Dealers: `id`, `name`, `dealer_type`, `phone`, `phone_source_url`, `official_site_url`, `used_inventory_url`, `distance_miles`, `drive_time_minutes`, `inventory_last_checked_at`, `coverage_status`.
 
 Observations: `vin`, `dealer_id`, `observed_at`, `dealer_listed_date`, and the other columns of [listing-observations.csv](../templates/listing-observations.csv).
 

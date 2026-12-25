@@ -33,6 +33,7 @@ a { color: var(--acc); }
 .demo { position: sticky; top: 0; z-index: 2; background: var(--warn-bg); color: var(--warn); padding: 8px var(--gut); font-size: 14px; }
 header { display: flex; align-items: center; gap: 8px 24px; padding: 12px var(--gut); border-bottom: 1px solid var(--line); }
 nav { display: flex; gap: 20px; flex: 1; }
+.loaded::before { content: ' · '; }
 nav a { text-decoration: none; color: var(--mut); padding: 6px 0; border-bottom: 2px solid transparent; }
 nav a[aria-current] { color: var(--ink); border-color: var(--acc); font-weight: 600; }
 main { max-width: 1280px; margin: 0 auto; padding: 22px var(--gut) 48px; }
@@ -123,6 +124,39 @@ summary { cursor: pointer; }
 .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }
 .back { display: none; }
 
+.compare, .records { width: 100%; border-collapse: collapse; margin-top: 14px; }
+.compare th, .compare td, .records th, .records td { text-align: left; vertical-align: top; padding: 11px 14px 11px 0; border-top: 1px solid var(--line); }
+.compare thead, .records thead { position: sticky; top: var(--banner); z-index: 1; background: var(--bg); }
+.compare thead tr > *, .records thead tr > * { border-top: 0; }
+.compare { table-layout: fixed; }
+.compare thead td { width: 168px; }
+.compare thead a { display: block; color: var(--ink); text-decoration: none; }
+.compare thead a:hover { text-decoration: underline; }
+.compare thead .mut { font-weight: 400; }
+.compare tbody th { font-size: 14px; font-weight: 400; color: var(--mut); }
+.compare .score { max-width: 260px; }
+.records { font-size: 14px; }
+.records .mut { font-size: 13px; }
+.dealers td:nth-child(4) { font-variant-numeric: tabular-nums; }
+.log { table-layout: fixed; }
+.log th { width: 16%; }
+.log th:nth-child(5) { width: 22%; }
+.log th:nth-child(6) { width: 14%; }
+
+.chooser { margin-top: 10px; font-size: 14px; }
+.chooser[open] { border: 1px solid var(--line); border-radius: var(--r); padding: 10px 14px 14px; }
+.chooser summary + p { margin-top: 6px; }
+.chooser fieldset { border: 0; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 2px 20px; }
+.chooser legend { font-weight: 650; padding: 0 0 4px; }
+.pick { display: flex; gap: 9px; align-items: flex-start; padding: 5px 0; cursor: pointer; }
+.pick input { width: 18px; height: 18px; margin: 1px 0 0; flex: none; accent-color: var(--acc); }
+.pick:has(:disabled) { cursor: not-allowed; color: var(--mut); }
+
+#downloads { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
+#downloads h2 { font-size: 14px; }
+#downloads ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 6px; }
+#sheets { display: none; }
+
 @media (max-width: 820px) {
   :root { --gut: 16px; }
   main { padding-block: 16px 40px; }
@@ -144,13 +178,70 @@ summary { cursor: pointer; }
   .panel { border: 0; padding: 0; margin-top: 0; position: static; max-height: none; }
   .back { display: inline-block; margin-bottom: 14px; }
   .close { display: none; }
+  /* Three columns leave no room for a fourth on a phone, so each row's name sits above its values. */
+  .compare tr { display: grid; grid-template-columns: repeat(var(--cars), minmax(0, 1fr)); column-gap: 12px; border-top: 1px solid var(--line); padding: 9px 0; }
+  .compare thead, .compare tbody { display: block; }
+  .compare thead tr { border-top: 0; }
+  .compare thead td { display: none; }
+  .compare th, .compare td { border: 0; padding: 0; font-size: 14px; }
+  .compare tbody th { grid-column: 1 / -1; font-size: 13px; margin-bottom: 2px; }
+  .compare .top { flex-wrap: wrap; column-gap: 8px; }
+  /* A record becomes a block of its own, with each column's name beside its value. */
+  .records, .records tbody, .records tr { display: block; }
+  .records thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .records tr { border-top: 1px solid var(--line); padding: 10px 0; }
+  .records td { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; border: 0; padding: 3px 0; }
+  .records td::before { content: attr(data-label); color: var(--mut); font-size: 13px; }
 }
 @media (max-width: 480px) {
-  .times { order: 4; flex-basis: 100%; }
-  nav { flex-basis: auto; flex: 1; order: 0; }
+  .times { flex: 1; text-align: right; font-size: 12.5px; }
+  .times span { display: block; }
+  .loaded::before { content: none; }
   header h1 { margin-right: 0; }
+  header { column-gap: 12px; }
   .buttons { gap: 6px; }
   .btn { padding-inline: 10px; }
   .btn.quiet { padding-inline: 7px; }
   .decide { padding-inline: 12px; }
 }
+
+@media print {
+  /* Paper is white whatever the screen's setting. */
+  :root {
+    color-scheme: light; --bg: #fff; --ink: #000; --mut: #444; --line: #bbb; --edge: #777;
+    --acc: #1f5fa8; --on-acc: #fff; --soft: #fff; --lost: #c9d0d8; --ok: #1d6b3f; --warn: #7a4200; --warn-bg: #fff;
+  }
+  .demo, .compare thead, .records thead, .panel { position: static; }
+  .btn, .linkish, nav, #downloads, .chooser { display: none; }
+  /* Compare prints as call sheets, one car to a page. */
+  body[data-tab="compare"] > :not(#sheets) { display: none; }
+  body[data-tab="compare"] #sheets { display: block; }
+}
+@page { margin: 13mm; }
+/* 250 mm fits US Letter, the shorter of the two usual pages. The notes take whatever height the rest leaves.
+   As a fixed height it would print a longer sheet over the next car's. */
+.sheet { font-size: 10.5pt; line-height: 1.35; break-after: page; min-height: 250mm; display: flex; flex-direction: column; }
+.sheet:last-child { break-after: auto; }
+.sheet .invented { border: 2px solid; padding: 3px 8px; font-weight: 700; text-align: center; margin-bottom: 8px; }
+.sheet header { padding: 0 0 4px; border-bottom: 2px solid; justify-content: space-between; align-items: baseline; }
+.sheet h2 { font-size: 15pt; }
+.sheet header + p { margin-top: 6px; }
+.sheet h3 { font-size: 11pt; margin-bottom: 2px; }
+.sheet section { margin-top: 8px; break-inside: avoid; }
+.sheet .who { display: grid; grid-template-columns: 2fr 3fr; gap: 20px; margin-top: 8px; }
+.sheet .phone { font-size: 17pt; font-weight: 700; line-height: 1.25; }
+.sheet dl > div { display: grid; grid-template-columns: 30mm minmax(0, 1fr); gap: 8px; }
+.sheet dt { color: var(--mut); }
+.sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.sheet tr :nth-child(1) { width: 66mm; }
+.sheet tr :nth-child(2) { width: 34mm; }
+.sheet th, .sheet td { text-align: left; font-weight: 400; vertical-align: baseline; padding: 4px 12px 4px 0; border-bottom: 1px solid var(--line); }
+.sheet tr:last-child > * { padding-top: 12px; }
+.sheet ol { padding-left: 18px; display: grid; gap: 7px; }
+.sheet .rule { height: 7mm; border-bottom: 1px solid var(--edge); }
+/* Containment keeps the ruled lines that do not fit from asking for a page of their own. */
+.sheet .notes { flex: 1 1 0; min-height: 14mm; contain: strict; }
+.sheet .link { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.sheet .open { columns: 3; column-gap: 18px; font-size: 9.5pt; }
+.sheet .open li { break-inside: avoid; padding-left: 18px; text-indent: -18px; }
+.sheet .open li::before { content: ''; display: inline-block; width: 10px; height: 10px; border: 1px solid; margin-right: 6px; }

@@ -19,6 +19,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 # A program that loads this file by its path, as the tests do, does not get this folder on its import path.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import car_view
+import tabs_view
 
 DEFAULT_CONFIG = dict(
     weights=dict(history=18, service=22, price=15, mileage=10, powertrain=10,
@@ -163,7 +164,23 @@ class Store:
         if self.demo:
             # Nobody has visited the demo before, so it plays someone who last looked a week before it started.
             since = (car_view.moment(self.demo) - timedelta(days=7)).isoformat()
-        return dict(car_view.build(self.state(), self.config, current, since, loaded), demo=self.demo)
+        state = self.state()
+        view = car_view.build(state, self.config, current, since, loaded)
+        return dict(tabs_view.build(view, state, self.config, current), demo=self.demo)
+
+    def export(self, table):
+        """One table as a CSV file. A value a spreadsheet would run as a formula is kept as text."""
+        rows = self.state()[table]
+        if self.demo:
+            # A downloaded file has no banner, so every row says it is invented, the log and decisions included.
+            rows = [dict(row, demo=True) for row in rows]
+        columns = sorted({key for row in rows for key in row}) or ['vin' if table == 'vehicles' else 'id']
+        stream = io.StringIO()
+        writer = csv.writer(stream)
+        writer.writerow(map(spreadsheet_text, columns))
+        writer.writerows([spreadsheet_text(row.get(key)) for key in columns] for row in rows)
+        # Excel reads accents and dashes wrongly unless the file starts with this mark.
+        return stream.getvalue().encode('utf-8-sig')
 
     def settlements(self, vin):
         return [row for row in self.rows('decisions') if row.get('entity_id') == vin and row.get('decision') == 'settle']
@@ -237,8 +254,8 @@ class Store:
                     self.put(table, key, merged)
                     differences = {field: {'previous': old.get(field), 'current': merged.get(field)}
                                    for field in set(old) | set(merged) if old.get(field) != merged.get(field)}
-                    self.event(key, 'updated' if previous else 'added',
-                               dict(table=table, fields=sorted(differences), differences=differences))
+                    detail = dict(table=table, fields=sorted(differences), differences=differences)
+                    self.event(key, 'updated' if previous else 'added', dict(detail, source=source) if source else detail)
                     count += 1
         return dict(changed=count)
 
@@ -361,6 +378,10 @@ def same(left, right):
     # True equals 1 in Python, but "yes" and a count of one are different findings.
     return left == right and isinstance(left, bool) == isinstance(right, bool)
 
+def spreadsheet_text(value):
+    value = encoded(value) if isinstance(value, (dict, list)) else value
+    return "'" + value if isinstance(value, str) and value.startswith(('=', '+', '-', '@', '\t', '\r')) else value
+
 def source_named(source):
     if source is not None and (not isinstance(source, dict) or not isinstance(source.get('name'), str)
                                or not source['name'].strip()):
@@ -400,11 +421,13 @@ def demo_times(value, current):
     return [demo_times(item, current) for item in value] if isinstance(value, list) else value
 
 class Handler(BaseHTTPRequestHandler):
-    def reply(self, value, status=200, content_type='application/json; charset=utf-8'):
+    def reply(self, value, status=200, content_type='application/json; charset=utf-8', filename=None):
         data = value if isinstance(value, bytes) else encoded(value).encode() if content_type.startswith('application/json') else value
         self.send_response(status)
         self.send_header('Content-Type', content_type)
         self.send_header('Content-Length', str(len(data)))
+        if filename:
+            self.send_header('Content-Disposition', f'attachment; filename="{filename}"')
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('Cache-Control', 'no-store')
         self.send_header('Content-Security-Policy', PAGE_POLICY)
@@ -441,22 +464,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(report[1], content_type=report[0])
         if url.path == '/api/export':
             table = parse_qs(url.query).get('table', [''])[0]
-            if table not in ('vehicles', 'dealers', 'evidence', 'decisions', 'changes'):
-                return self.reply({'error': 'Invalid export table'}, 400)
-            rows = self.server.store.state()[table]
-            columns = sorted({key for row in rows for key in row}) or ['vin' if table == 'vehicles' else 'id']
-            stream = io.StringIO()
-            writer = csv.DictWriter(stream, fieldnames=columns)
-            writer.writeheader()
-            for row in rows:
-                clean = {}
-                for key, value in row.items():
-                    value = encoded(value) if isinstance(value, (dict, list)) else value
-                    if isinstance(value, str) and value.startswith(('=', '+', '-', '@', '\t', '\r')):
-                        value = "'" + value
-                    clean[key] = value
-                writer.writerow(clean)
-            return self.reply(stream.getvalue().encode(), content_type='text/csv; charset=utf-8')
+            if table not in TABLES:
+                return self.reply({'error': 'Invalid export table. Choose one of: ' + ', '.join(TABLES)}, 400)
+            return self.reply(self.server.store.export(table), content_type='text/csv; charset=utf-8',
+                              filename=('demo-' if self.server.store.demo else '') + table.replace('_', '-') + '.csv')
         if url.path.startswith('/api/'):
             return self.reply({'error': 'Unknown endpoint'}, 404)
         base = self.server.static_dir.resolve()

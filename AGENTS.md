@@ -28,8 +28,8 @@ These exist to stop you overstating progress or taking an irreversible step on a
 - `my-search/`: the person's working files (dealer list, candidates, dossiers, review queue). Ignored by git by default because it holds their location and the cars they are looking at. Create it if it doesn't exist.
 - `templates/`: column layouts for the tables and the dossier format. Match the CSV headers exactly when you produce data. If you need a new column, add it to the template too.
 - `service/`: an optional local database and API (Python standard library only). Start it with `python3 service/server.py`. See [service/README.md](service/README.md) for the import format. When you set up a new search, add each must-have in the brief to `must_haves` in `service/config.json`, and the preferred powertrain to `preferred_powertrain`. No car can be approved until `must_haves` is there. If the service isn't running, work with the CSV and markdown files instead.
-- `dashboard/`: the Cars screen the service shows at http://127.0.0.1:4173. The person answers there or in chat. When they answer in chat, save it with `POST /api/decision` or `/api/settle` and say in `origin` where they said it. Never save an answer they didn't give.
-- `docs/dashboard-spec.md`: the design for the whole dashboard. Only the Cars screen is built. Don't claim the other tabs exist.
+- `dashboard/`: the page the service shows at http://127.0.0.1:4173, with the tabs Cars, Compare, Dealers and Changes. The person answers on Cars or in chat. When they answer in chat, save it with `POST /api/decision` or `/api/settle` and say in `origin` where they said it. Never save an answer they didn't give.
+- `docs/dashboard-spec.md`: the design for the whole dashboard. Its Status table says which parts are built. Don't claim the others exist.
 
 ## How to report back
 

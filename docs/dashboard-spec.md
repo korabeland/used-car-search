@@ -2,15 +2,21 @@
 
 ## Status
 
-This is the target design for the optional local dashboard. One of its four tabs is built.
+This is the target design for the optional local dashboard. All four tabs are built, without the details listed as not built.
 
 | Part | Status |
 |---|---|
 | Cars: decision queue, changes since your last visit, cars by stage, filters, car panel, decisions, settling a disagreement, notes, reload | Built, in `dashboard/` |
 | Demo with invented cars (`python3 service/server.py --demo`) | Built |
-| Compare, Dealers and Changes tabs, printable call sheets, CSV export for every table | Not built |
+| Compare for up to three cars, with a printable call sheet for each | Built |
+| Dealers: every dealer checked, matches counted from the cars, recheck marks | Built |
+| Changes: the log with before, after and source, newest first | Built |
+| CSV export for every table | Built |
+| Compare: documented near-term costs | Not built |
+| Dealers: near-matches, coverage by distance band, map, and columns for priority, location, CARFAX access, pricing transparency, PPI policy, findings and coverage status | Not built |
+| Changes: the separate evidence audit table. The evidence table downloads as CSV | Not built |
 
-Where the built Cars screen differs from the design below, the screen is right: it has no row of count cards, no urgency column and no detailed table, and it ranks by points earned within each stage. [service/README.md](../service/README.md) describes what it does today. For the parts that are not built, agents produce the same views as markdown and CSV in `my-search/`. Examples below are illustrative, not live findings.
+Where a built tab differs from the design below, the tab is right. Cars has no row of count cards, no urgency column and no detailed table, and it ranks by points earned within each stage. [service/README.md](../service/README.md) describes what it does today. For the parts that are not built, agents produce the same views as markdown and CSV in `my-search/`. Examples below are illustrative, not live findings.
 
 The default screen is an action queue, not a collection of charts. Its job is to answer:
 
