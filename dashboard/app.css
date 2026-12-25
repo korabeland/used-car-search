@@ -102,6 +102,7 @@ summary { cursor: pointer; }
 .panel h2:focus { outline: none; }
 .panel h3 { margin-top: 20px; }
 .panel h3 + * { margin-top: 4px; }
+.panel .saved { margin-top: 14px; }
 .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .verdict { margin-top: 6px; }
 .decide { background: var(--soft); border-radius: var(--r); padding: 12px 14px; margin-top: 14px; display: grid; gap: 10px; }
