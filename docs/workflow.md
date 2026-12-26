@@ -1,6 +1,6 @@
 # Used-car search workflow
 
-This is the method. It assumes you have filled in [search-brief.md](../search-brief.md) and are working with an AI agent (or several) that can browse dealer sites and history reports. The agent does the legwork; you make every decision that costs money, commits you to a car, or puts you in touch with a seller.
+This is the method. It assumes you have filled in `my-search/search-brief.md`, a copy of the [blank search brief](../search-brief.md), and are working with an AI agent (or several) that can browse dealer sites and history reports. The agent does the legwork; you make every decision that costs money, commits you to a car, or puts you in touch with a seller.
 
 The rules are deliberately cautious. They exist to stop the three things that go wrong most often when an agent researches cars: it fills gaps with plausible guesses, it reports more progress than it has made, and it treats a missing fact as a passing one.
 

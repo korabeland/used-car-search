@@ -280,8 +280,8 @@ def build(state, config, now, since=None, loaded=None):
 
 def why_empty(dealers):
     if not dealers['total']:
-        return ('No research has been saved yet. Fill in search-brief.md, then ask your agent to read AGENTS.md and '
-                'start the search.')
+        return ('No research has been saved yet. Copy search-brief.md to my-search/search-brief.md and fill it in, '
+                'then ask your agent to read AGENTS.md and start the search.')
     if not dealers['checked']:
         return f"{dealers['total']} dealers are on the list, but none has been checked for cars yet."
     return (f"{dealers['checked']} of {dealers['total']} dealers have been checked, and none has a matching car. "

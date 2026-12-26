@@ -41,7 +41,7 @@ Research requests are saved as `queued_manual`, with a copyable task prompt; the
 
 `preferred_powertrain` and `must_haves` are examples here. The file ships without them, because they come from your brief.
 
-- `weights`: non-empty object of positive numbers. Keys are the rubric categories; the total possible score is their sum, so it need not be 100. `fit` is the use-case fit category. Keep these in step with the scoring choices in `search-brief.md`.
+- `weights`: non-empty object of positive numbers. Keys are the rubric categories; the total possible score is their sum, so it need not be 100. `fit` is the use-case fit category. Keep these in step with the scoring choices in `my-search/search-brief.md`.
 - `critical_fields`: vehicle fields whose value must never be silently overwritten (see conflict handling below).
 - `must_haves`: **one entry for each must-have in your brief**, and the same field names when importing. `field` is the vehicle field, `label` is what the screen says. `pass` and `fail` list the values that settle it. Leave both out for a yes-or-no field, where `true` passes and `false` fails. Any other value counts as not confirmed. Each field listed here is protected like a critical field. Until this key exists, no car can be approved. Use an empty list if you truly have no must-haves.
 - `preferred_powertrain`: optional. Cars whose `powertrain` matches it come first in each group.

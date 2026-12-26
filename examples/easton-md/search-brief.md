@@ -1,6 +1,6 @@
 # Search brief (example: Easton, Maryland)
 
-**Illustrative example.** This is the brief from a real search, kept to show what a filled-in brief looks like. It contains no live listings, dealers or findings. Copy what's useful into the root `search-brief.md`; don't edit this file for your own search.
+**Illustrative example.** This is the brief from a real search, kept to show what a filled-in brief looks like. It contains no live listings, dealers or findings. Copy what's useful into your own `my-search/search-brief.md`; don't edit this file for your own search.
 
 ## Where
 
