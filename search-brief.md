@@ -1,10 +1,10 @@
 # Search brief
 
-Fill this in before you start. Your agent reads it first, and everything else in this repo (the gates, the scoring, which facts get checked) is driven by what you write here. Plain English is fine. Leave a line blank if you don't care, and the agent will treat it as "no preference," not as a guess.
+Copy this file to `my-search/search-brief.md` and fill in the copy before you start. Git ignores that folder, so your details stay out of the project; leave the top-level file blank. Your agent reads the copy first, and everything else in this repo (the gates, the scoring, which facts get checked) is driven by what you write here. Plain English is fine. Leave a line blank if you don't care, and the agent will treat it as "no preference," not as a guess.
 
 When you change something after the search has started, add a line to the change log at the bottom. The agent re-scores affected cars instead of quietly drifting.
 
-For a filled-in example, see [examples/easton-md/search-brief.md](examples/easton-md/search-brief.md).
+For a filled-in example, see `examples/easton-md/search-brief.md`.
 
 ## Where
 

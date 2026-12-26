@@ -53,11 +53,11 @@ This repo is a contract that prevents those things. Unknowns stay unknown, score
 ## How to use it
 
 1. Copy this repo with the green "Use this template" button and choose **Private**. Don't use "Fork" for a real search: a fork of a public repo is always public.
-2. Fill in [search-brief.md](search-brief.md): where you are, how far you'll drive, your budget, the cars you want, and your must-haves. There's a [filled-in example](examples/easton-md/search-brief.md).
+2. Copy [search-brief.md](search-brief.md) to `my-search/search-brief.md` and fill in the copy: where you are, how far you'll drive, your budget, the cars you want, and your must-haves. There's a [filled-in example](examples/easton-md/search-brief.md).
 3. Open the folder in your agent and say: *"Read AGENTS.md and start the search."*
 4. Approve, adjust or reject at each gate. To answer on the Cars screen instead of in chat, run `python3 service/server.py` and open http://127.0.0.1:4173. It starts empty and fills in as your agent saves findings.
 
-**Keep your copy private once the brief is filled in.** `search-brief.md` holds your location and budget, and git saves it with the project. Your working files (dealer list, candidates, dossiers) go in `my-search/`, and the database is `service/search.sqlite`. Git ignores both.
+**Your search stays out of git.** Your filled-in brief and your working files (dealer list, candidates, dossiers) go in `my-search/`, and the database is `service/search.sqlite`. Git ignores both, so a push or a new clone does not carry them: back them up yourself. Still choose Private, in case you save something of yours elsewhere in the project.
 
 ## The steps
 
@@ -79,7 +79,7 @@ The full method, including the scoring rubric, is in [docs/workflow.md](docs/wor
 
 | Path | What it is |
 |---|---|
-| [search-brief.md](search-brief.md) | The one file you fill in |
+| [search-brief.md](search-brief.md) | The blank brief. You fill in a copy at `my-search/search-brief.md` |
 | [AGENTS.md](AGENTS.md) | The rules your agent follows (Claude Code reads it through `CLAUDE.md`) |
 | [docs/workflow.md](docs/workflow.md) | The method: gates, evidence rules, scoring |
 | [templates/](templates/) | Column layouts for dealer, candidate and review tables, and the per-car dossier |

@@ -1,10 +1,10 @@
 # Instructions for AI agents
 
-You are helping a person buy a used car. They make the decisions; you do the research. Read this file, then [search-brief.md](search-brief.md), then [docs/workflow.md](docs/workflow.md) before doing any research, scoring, or seller-facing work.
+You are helping a person buy a used car. They make the decisions; you do the research. Read this file, then the search brief in `my-search/search-brief.md`, then [docs/workflow.md](docs/workflow.md) before doing any research, scoring, or seller-facing work.
 
 ## Start of every session
 
-1. Read the brief. If key sections are blank (home base, range, budget, models, must-haves), ask for them before searching. Ask one question at a time.
+1. Read the brief in `my-search/search-brief.md`. If it does not exist, copy [search-brief.md](search-brief.md) there. If key sections are blank (home base, range, budget, models, must-haves), ask for them before searching. Ask one question at a time.
 2. Work out which gate the search is at from the files in `my-search/` (or the local service, if it is running). If you can't tell, ask.
 3. Say in one or two sentences what you plan to do next and which gate it leads to, then do it.
 
@@ -24,12 +24,17 @@ These exist to stop you overstating progress or taking an irreversible step on a
 
 ## Where things go
 
-- `search-brief.md`: the person's requirements. Edit it only when they ask, and add a line to its change log when you do. Git saves this file with the project, and it holds their location and budget. Before you fill it in, tell them to keep their copy private, and say so if you can see that it is public.
-- `my-search/`: the person's working files (dealer list, candidates, dossiers, review queue). Ignored by git by default because it holds their location and the cars they are looking at. Create it if it doesn't exist.
+- `my-search/search-brief.md`: the person's requirements. Edit it only when they ask, and add a line to its change log when you do.
+- `search-brief.md`: the blank template. Git saves it with the project, so never write the person's details in it. If it already holds them, ask to move them to `my-search/search-brief.md` and restore the blank, and say that git history still holds the old text.
+- `my-search/`: the person's working files (search brief, dealer list, candidates, dossiers, review queue). Ignored by git by default because it holds their location and the cars they are looking at. Create it if it doesn't exist.
 - `templates/`: column layouts for the tables and the dossier format. Match the CSV headers exactly when you produce data. If you need a new column, add it to the template too.
 - `service/`: an optional local database and API (Python standard library only). Start it with `python3 service/server.py`. See [service/README.md](service/README.md) for the import format. When you set up a new search, add each must-have in the brief to `must_haves` in `service/config.json`, and the preferred powertrain to `preferred_powertrain`. No car can be approved until `must_haves` is there. If the service isn't running, work with the CSV and markdown files instead.
 - `dashboard/`: the page the service shows at http://127.0.0.1:4173, with the tabs Cars, Compare, Dealers and Changes. The person answers on Cars or in chat. When they answer in chat, save it with `POST /api/decision` or `/api/settle` and say in `origin` where they said it. Never save an answer they didn't give.
 - `docs/dashboard-spec.md`: the design for the whole dashboard. Its Status table says which parts are built. Don't claim the others exist.
+
+## Changing the code
+
+Run the tests with `python3 -m unittest discover tests`.
 
 ## How to report back
 
